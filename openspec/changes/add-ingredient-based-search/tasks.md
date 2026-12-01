@@ -18,12 +18,12 @@
 
 ## 3. Sample catalog data
 
-- [ ] 3.1 Author `data/vocabulary.json`: canonical ingredients with Indian and English synonyms (maida, atta, palmolein, jaggery, etc.) and groups (Added sugars, Palm oil and derivatives, Milk and dairy, Millets, Refined flours) with rationale notes; verify the vocabulary tests from 2.3 pass on it
+- [x] 3.1 Author `data/vocabulary.json`: canonical ingredients with Indian and English synonyms (maida, atta, palmolein, jaggery, etc.) and groups (Added sugars, Palm oil and derivatives, Milk and dairy, Millets, Refined flours) with rationale notes; verify the vocabulary tests from 2.3 pass on it
 - [x] 3.2 Write `scripts/import-off.ts` per design decision 11 (barcode list in, product endpoint only, polite User-Agent, ≤1 request/s, skip-and-log incomplete records, field mapping incl. sodium g → mg, ingredient text split with bracketed `contains`, provenance, merge that keeps curated fields); verify unit tests for the mapping and ingredient splitting using saved OFF JSON fixtures (no network in tests)
 - [ ] 3.3 Choose ~40–50 candidate Indian barcodes across ≥5 categories (biscuits, breakfast cereals, snacks, spreads, beverages, instant foods), run `npm run import:off`, and keep 25–40 complete products, including at least one per-100 ml beverage and one with unknown fibre; verify the import log and the product count
 - [ ] 3.4 Curate `data/products.json` (categories, OCR fixes, explicit ids) and extend `vocabulary.json` until `validateCatalog` reports zero errors; write `src/data/README.md` (source, ODbL licence, fetch date, how to re-run)
 - [ ] 3.5 Add a catalog test that runs `validateCatalog` on the bundled data and asserts zero errors, ≥5 categories, 25–40 products, every product has a `gtin` and OFF provenance, and that excluding palm oil, added sugars, refined wheat flour, and milk each leaves some products in and filters some out (and that including millets matches at least one); verify `npm test` passes
-- [ ] 3.6 Implement the `ProductSource` interface and `sampleSource`, plus a test that a stub source with different conforming data yields correct filter results; verify the test passes
+- [x] 3.6 Implement the `ProductSource` interface and `sampleSource`, plus a test that a stub source with different conforming data yields correct filter results; verify the test passes
 
 ## 4. UI: app shell, routing, and state
 

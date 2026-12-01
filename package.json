@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "lint": "oxlint",
     "typecheck": "tsc -b",
-    "import:off": "tsx scripts/import-off.ts"
+    "import:off": "tsx scripts/import-off.ts",
+    "catalog:check": "tsx scripts/check-catalog.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
