@@ -1,0 +1,27 @@
+{
+  "code": "8901058005233",
+  "product_name": "Kitkat mini chocolate coated wafer",
+  "brands": "KitKat, Nestle nutrition",
+  "quantity": "11.9g",
+  "ingredients_text_en": "Sugar, Milk Solids. Fractionated vegetable Fat, Hydrogenated Vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent, Artificial flavouring substance (vanilla), Iodised salt, Flour treatment agent (516) and Nature Identical flavoring substance",
+  "ingredients_text": "Sugar, Milk Solids. Fractionated vegetable Fat, Hydrogenated Vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent, Artificial flavouring substance (vanilla), Iodised salt, Flour treatment agent (516) and Nature Identical flavoring substance",
+  "nutriments": {
+    "added-sugars_100g": 28.9,
+    "alcohol_100g": 0,
+    "carbohydrates_100g": 47.4,
+    "energy-kcal_100g": 438,
+    "energy-kj_100g": 1834,
+    "energy_100g": 1834,
+    "fat_100g": 24.8,
+    "fiber_100g": 0,
+    "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+    "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+    "nova-group_100g": 4,
+    "proteins_100g": 6.4,
+    "salt_100g": 0.2435,
+    "saturated-fat_100g": 24.5,
+    "sodium_100g": 0.0974,
+    "sugars_100g": 35.1,
+    "trans-fat_100g": 0.04
+  }
+}

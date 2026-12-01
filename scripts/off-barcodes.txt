@@ -1,0 +1,56 @@
+# Barcodes imported from Open Food Facts by `npm run import:off`.
+# Format: <barcode> <Category>   # comment
+# Chosen for complete OFF records and for contrast (e.g. palm oil vs other oils, sugar vs sugar-free).
+
+# Biscuits & cakes
+8901719134845 Biscuits        # Parle-G
+8901719135491 Biscuits        # Parle-G Royale
+8901123005403 Biscuits        # Lotte Choco Pie
+
+# Breakfast cereals
+8906113490795 Breakfast cereals   # Tata Soulfull Millet Muesli (no added sugar variant)
+8906113490788 Breakfast cereals   # Tata Soulfull Millet Muesli Crunchy
+8904335604150 Breakfast cereals   # Yoga Bar Millet Muesli
+8901782000726 Breakfast cereals   # Ei8ht Am Millet Muesli
+
+# Instant foods
+8901058022193 Instant foods   # Maggi Masala noodles
+8901058003734 Instant foods   # Maggi Korean noodles
+8901725005887 Instant foods   # Sunfeast Yippee (refined palm oil)
+8909081005251 Instant foods   # Sunfeast Yippee (unspecified vegetable oil)
+
+# Beverages
+8902579103170 Beverages       # Frooti
+8901764092206 Beverages       # Maaza
+
+# Spreads
+8901030831690 Spreads         # Kissan Mixed Fruit Jam
+8901044250197 Spreads         # Mapro Mixed Fruit Jam
+8906021123266 Spreads         # Aachi Mixed Fruit Jam
+
+# Savoury snacks
+8904063218414 Snacks          # Haldiram's Bhujia (cottonseed oil)
+8904063200051 Snacks          # Haldiram's Bhujia (oil blend incl. palmolein)
+8901414000117 Snacks          # Bikano Bhujia
+8901491208291 Snacks          # Kurkure Bikaneri Bhujia (rice bran oil)
+8906043192417 Snacks          # Pramod Aloo Bhujia
+8906210070029 Snacks          # Eat Better Co millet bhujia
+8904063240279 Snacks          # Haldiram's Aloo Bhujia
+
+# Bread
+8901063344617 Breads          # Britannia Atta Bread
+
+# Chocolates
+8901058005233 Chocolates      # KitKat
+8901262070454 Chocolates      # Amul Dark Chocolate
+8901262070546 Chocolates      # Amul Chocominis
+8901262071864 Chocolates      # Amul 99% Cacao
+8901262071048 Chocolates      # Amul Sugar Free
+8901058861921 Chocolates      # Nestlé Milkybar
+8906002484003 Chocolates      # Snickers
+
+# Sauces
+8901030902932 Sauces          # Kissan Fresh Tomato Ketchup
+8901058016222 Sauces          # Maggi Pichkoo Tomato Ketchup
+8901030877131 Sauces          # Hellmann's Real Mayonnaise
+8901595863013 Sauces          # Ching's Schezwan Chutney

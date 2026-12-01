@@ -1,0 +1,27 @@
+{
+  "code": "8901030897542",
+  "product_name": "kissan fresh tomato",
+  "brands": "Kissan",
+  "quantity": "90g",
+  "ingredients_text_en": "water, tomato paste (28%), sugar, iodised salt, acidity regulator-E260, stabilizers - E1422, E415, Preservetive - E211, Onion power, garlic powder, spices and condiments.",
+  "ingredients_text": "water, tomato paste (28%), sugar, iodised salt, acidity regulator-E260, stabilizers - E1422, E415, Preservetive - E211, Onion power, garlic powder, spices and condiments.",
+  "nutriments": {
+    "added-sugars_100g": 26,
+    "carbohydrates_100g": 31,
+    "cholesterol_100g": 0,
+    "energy-kcal_100g": 133,
+    "energy-kj_100g": 557,
+    "energy_100g": 557,
+    "fat_100g": 0.4,
+    "fiber_100g": 0.6,
+    "fruits-vegetables-legumes-estimate-from-ingredients_100g": 28.63,
+    "fruits-vegetables-nuts-estimate-from-ingredients_100g": 28.63,
+    "nova-group_100g": 4,
+    "proteins_100g": 1.1,
+    "salt_100g": 2.37,
+    "saturated-fat_100g": 0.03,
+    "sodium_100g": 0.948,
+    "sugars_100g": 29.2,
+    "trans-fat_100g": 0
+  }
+}

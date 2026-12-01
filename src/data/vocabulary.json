@@ -1,0 +1,1626 @@
+{
+  "ingredients": [
+    {
+      "id": "refined-wheat-flour",
+      "name": "Refined wheat flour",
+      "synonyms": [
+        "maida",
+        "refined flour",
+        "refined wheat flour maida",
+        "wheat flour refined",
+        "refined wheat flour (maida)",
+        "maida refined wheat flour",
+        "wheat flour maida",
+        "enriched wheat flour",
+        "wheat flour",
+        "maida refined wheat flour"
+      ]
+    },
+    {
+      "id": "whole-wheat-flour",
+      "name": "Whole wheat flour",
+      "synonyms": [
+        "atta",
+        "wheat flour atta",
+        "whole wheat atta",
+        "whole wheat flour atta",
+        "wholemeal wheat flour",
+        "wheat flour atta"
+      ]
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "synonyms": [
+        "wheat grains",
+        "whole wheat",
+        "wheat bran"
+      ]
+    },
+    {
+      "id": "whole-wheat-flakes",
+      "name": "Whole wheat flakes",
+      "synonyms": [
+        "wheat flakes",
+        "whole wheat flakes"
+      ]
+    },
+    {
+      "id": "wheat-gluten",
+      "name": "Wheat gluten",
+      "synonyms": [
+        "gluten",
+        "vital gluten",
+        "vital wheat gluten"
+      ]
+    },
+    {
+      "id": "semolina",
+      "name": "Semolina",
+      "synonyms": [
+        "suji",
+        "sooji",
+        "rava"
+      ]
+    },
+    {
+      "id": "oats",
+      "name": "Oats",
+      "synonyms": [
+        "rolled oats",
+        "oat flakes",
+        "whole oats",
+        "whole grain oats",
+        "oat",
+        "jumbo oats"
+      ]
+    },
+    {
+      "id": "corn-meal",
+      "name": "Corn meal",
+      "synonyms": [
+        "maize meal",
+        "corn grits",
+        "corn",
+        "corn flakes",
+        "corn grits"
+      ]
+    },
+    {
+      "id": "corn-starch",
+      "name": "Corn starch",
+      "synonyms": [
+        "maize starch",
+        "cornflour",
+        "corn flour",
+        "white dextrin",
+        "dextrin"
+      ]
+    },
+    {
+      "id": "starch",
+      "name": "Starch",
+      "synonyms": [
+        "edible starch",
+        "modified starch",
+        "native starch",
+        "tapioca starch",
+        "potato starch"
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "synonyms": [
+        "rice meal",
+        "rice flour",
+        "rice grits",
+        "broken rice",
+        "brown rice",
+        "brown rice flakes",
+        "rice flakes",
+        "rice crispy"
+      ]
+    },
+    {
+      "id": "puffed-rice",
+      "name": "Puffed rice",
+      "synonyms": [
+        "murmura",
+        "kurmura"
+      ]
+    },
+    {
+      "id": "rice-crispies",
+      "name": "Rice crispies",
+      "synonyms": [
+        "rice crisps",
+        "crisp rice"
+      ]
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "synonyms": [
+        "potatoes",
+        "potato flakes",
+        "dehydrated potato",
+        "potato powder",
+        "dehydrated potato flakes"
+      ]
+    },
+    {
+      "id": "chickpea-flour",
+      "name": "Chickpea flour",
+      "synonyms": [
+        "besan",
+        "gram flour",
+        "bengal gram flour",
+        "gram meal",
+        "chana flour",
+        "chickpeas flour",
+        "bengal gram flour besan",
+        "gram pulse flour",
+        "husked dew gram flour",
+        "chana dal",
+        "chana dal flour"
+      ]
+    },
+    {
+      "id": "moth-bean-flour",
+      "name": "Moth bean flour",
+      "synonyms": [
+        "moth flour",
+        "matki flour",
+        "moth dal flour",
+        "moth dal flour",
+        "tepary beans flour",
+        "tepary beans moth dal flour",
+        "dew gram flour"
+      ]
+    },
+    {
+      "id": "lentils",
+      "name": "Lentils",
+      "synonyms": [
+        "dal",
+        "lentil",
+        "moong dal",
+        "masoor dal",
+        "urad dal"
+      ]
+    },
+    {
+      "id": "peas",
+      "name": "Peas",
+      "synonyms": [
+        "green peas"
+      ]
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "synonyms": [
+        "groundnuts",
+        "peanut",
+        "groundnut"
+      ]
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "synonyms": [
+        "almond",
+        "sliced almonds",
+        "almond"
+      ]
+    },
+    {
+      "id": "cashews",
+      "name": "Cashews",
+      "synonyms": [
+        "cashew",
+        "cashew nuts",
+        "cashew kernels"
+      ]
+    },
+    {
+      "id": "raisins",
+      "name": "Raisins",
+      "synonyms": [
+        "raisin",
+        "dried grapes",
+        "black raisins"
+      ]
+    },
+    {
+      "id": "dates",
+      "name": "Dates",
+      "synonyms": [
+        "date"
+      ]
+    },
+    {
+      "id": "pumpkin-seeds",
+      "name": "Pumpkin seeds",
+      "synonyms": [
+        "pumpkin"
+      ]
+    },
+    {
+      "id": "flax-seeds",
+      "name": "Flax seeds",
+      "synonyms": [
+        "flaxseeds",
+        "linseed",
+        "alsi",
+        "flax",
+        "flax seed"
+      ]
+    },
+    {
+      "id": "chia-seeds",
+      "name": "Chia seeds",
+      "synonyms": [
+        "chia"
+      ]
+    },
+    {
+      "id": "sesame-seeds",
+      "name": "Sesame seeds",
+      "synonyms": [
+        "sesame",
+        "til"
+      ]
+    },
+    {
+      "id": "ragi",
+      "name": "Ragi",
+      "synonyms": [
+        "finger millet",
+        "ragi flour",
+        "finger millet flour",
+        "nachni",
+        "ragi finger millet"
+      ]
+    },
+    {
+      "id": "jowar",
+      "name": "Jowar",
+      "synonyms": [
+        "sorghum",
+        "jowar flour",
+        "sorghum flour",
+        "jowar soghum",
+        "jowar sorghum"
+      ]
+    },
+    {
+      "id": "bajra",
+      "name": "Bajra",
+      "synonyms": [
+        "pearl millet",
+        "bajra flour",
+        "bajra pearl millet"
+      ]
+    },
+    {
+      "id": "foxtail-millet",
+      "name": "Foxtail millet",
+      "synonyms": [
+        "kangni",
+        "foxtail"
+      ]
+    },
+    {
+      "id": "kodo-millet",
+      "name": "Kodo millet",
+      "synonyms": [
+        "kodo"
+      ]
+    },
+    {
+      "id": "little-millet",
+      "name": "Little millet",
+      "synonyms": [
+        "kutki"
+      ]
+    },
+    {
+      "id": "barnyard-millet",
+      "name": "Barnyard millet",
+      "synonyms": [
+        "sanwa"
+      ]
+    },
+    {
+      "id": "millet",
+      "name": "Millet (unspecified)",
+      "synonyms": [
+        "millet flour",
+        "multi millet",
+        "mixed millets"
+      ]
+    },
+    {
+      "id": "barley",
+      "name": "Barley",
+      "synonyms": [
+        "barley malt"
+      ]
+    },
+    {
+      "id": "malt-extract",
+      "name": "Malt extract",
+      "synonyms": [
+        "malt",
+        "malted barley",
+        "barley malt extract",
+        "malt extract powder",
+        "malted barley extract"
+      ]
+    },
+    {
+      "id": "palm-oil",
+      "name": "Palm oil",
+      "synonyms": [
+        "refined palm oil",
+        "palmolein",
+        "refined palmolein",
+        "palmolein oil",
+        "refined palmolein oil",
+        "palm fat",
+        "edible vegetable fat palm",
+        "hydrogenated vegetable fat palm",
+        "palm",
+        "edible vegetable oil palmolein",
+        "palm oil"
+      ]
+    },
+    {
+      "id": "palm-kernel-oil",
+      "name": "Palm kernel oil",
+      "synonyms": [
+        "hydrogenated edible vegetable oil palm kernel oil"
+      ]
+    },
+    {
+      "id": "sunflower-oil",
+      "name": "Sunflower oil",
+      "synonyms": [
+        "refined sunflower oil",
+        "high oleic sunflower oil",
+        "seasoning oil"
+      ]
+    },
+    {
+      "id": "rice-bran-oil",
+      "name": "Rice bran oil",
+      "synonyms": [
+        "rice bran",
+        "refined rice bran oil",
+        "ricebran oil",
+        "rice brand oil",
+        "rice bran oil"
+      ]
+    },
+    {
+      "id": "cottonseed-oil",
+      "name": "Cottonseed oil",
+      "synonyms": [
+        "cotton seed oil",
+        "refined cottonseed oil",
+        "cotton seed",
+        "refined cotton seed oil"
+      ]
+    },
+    {
+      "id": "groundnut-oil",
+      "name": "Groundnut oil",
+      "synonyms": [
+        "peanut oil",
+        "ground nut"
+      ]
+    },
+    {
+      "id": "soybean-oil",
+      "name": "Soybean oil",
+      "synonyms": [
+        "soyabean oil",
+        "refined soybean oil",
+        "refined soyabean oil",
+        "soya oil"
+      ]
+    },
+    {
+      "id": "sesame-oil",
+      "name": "Sesame oil",
+      "synonyms": [
+        "til oil"
+      ]
+    },
+    {
+      "id": "corn-oil",
+      "name": "Corn oil",
+      "synonyms": []
+    },
+    {
+      "id": "canola-oil",
+      "name": "Canola oil",
+      "synonyms": [
+        "rapeseed oil"
+      ]
+    },
+    {
+      "id": "vegetable-oil",
+      "name": "Vegetable oil (unspecified)",
+      "synonyms": [
+        "edible vegetable oil",
+        "vegetable oil",
+        "edible vegetable oils",
+        "refined vegetable oil",
+        "edible vegetable oils"
+      ]
+    },
+    {
+      "id": "vegetable-fat",
+      "name": "Vegetable fat (unspecified)",
+      "synonyms": [
+        "edible vegetable fat",
+        "vegetable fat",
+        "vegetable fats",
+        "fractionated vegetable fat",
+        "edible vegetable fats",
+        "interesterified vegetable fat",
+        "edible vegetable fats",
+        "interesterified"
+      ]
+    },
+    {
+      "id": "hydrogenated-vegetable-fat",
+      "name": "Hydrogenated vegetable fat",
+      "synonyms": [
+        "hydrogenated vegetable fats",
+        "hydrogenated vegetable oil",
+        "vanaspati",
+        "partially hydrogenated vegetable oil",
+        "hydrogenated edible vegetable oil",
+        "interesterified hydrogenated vegetable fat"
+      ]
+    },
+    {
+      "id": "sal-fat",
+      "name": "Sal fat",
+      "synonyms": []
+    },
+    {
+      "id": "cocoa-butter",
+      "name": "Cocoa butter",
+      "synonyms": []
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "synonyms": []
+    },
+    {
+      "id": "ghee",
+      "name": "Ghee",
+      "synonyms": [
+        "clarified butter"
+      ]
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "synonyms": [
+        "refined sugar",
+        "cane sugar",
+        "sugar syrup",
+        "powdered sugar",
+        "icing sugar",
+        "unrefined sugar"
+      ]
+    },
+    {
+      "id": "invert-sugar",
+      "name": "Invert sugar syrup",
+      "synonyms": [
+        "invert sugar",
+        "invert syrup"
+      ]
+    },
+    {
+      "id": "liquid-glucose",
+      "name": "Liquid glucose",
+      "synonyms": [
+        "glucose syrup",
+        "glucose"
+      ]
+    },
+    {
+      "id": "dextrose",
+      "name": "Dextrose",
+      "synonyms": []
+    },
+    {
+      "id": "maltodextrin",
+      "name": "Maltodextrin",
+      "synonyms": []
+    },
+    {
+      "id": "jaggery",
+      "name": "Jaggery",
+      "synonyms": [
+        "gur",
+        "jaggery powder",
+        "jaggery syrup"
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "synonyms": []
+    },
+    {
+      "id": "brown-sugar",
+      "name": "Brown sugar",
+      "synonyms": []
+    },
+    {
+      "id": "fructose",
+      "name": "Fructose",
+      "synonyms": [
+        "fructose syrup"
+      ]
+    },
+    {
+      "id": "maltitol",
+      "name": "Maltitol",
+      "synonyms": []
+    },
+    {
+      "id": "caramel",
+      "name": "Caramel",
+      "synonyms": [
+        "caramel colour"
+      ]
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "synonyms": [
+        "toned milk",
+        "whole milk",
+        "fresh milk"
+      ]
+    },
+    {
+      "id": "milk-solids",
+      "name": "Milk solids",
+      "synonyms": [
+        "milk powder",
+        "skimmed milk powder",
+        "whole milk powder",
+        "dairy solids",
+        "milk solid",
+        "skim milk powder"
+      ]
+    },
+    {
+      "id": "whey",
+      "name": "Whey",
+      "synonyms": [
+        "whey powder",
+        "whey solids"
+      ]
+    },
+    {
+      "id": "milk-protein",
+      "name": "Milk protein",
+      "synonyms": [
+        "milk protein concentrate",
+        "casein",
+        "caseinate"
+      ]
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "synonyms": [
+        "cheese powder"
+      ]
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "synonyms": []
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "synonyms": [
+        "eggs",
+        "egg yolk",
+        "egg powder"
+      ]
+    },
+    {
+      "id": "cocoa-solids",
+      "name": "Cocoa solids",
+      "synonyms": [
+        "cocoa powder",
+        "cocoa",
+        "cocoa mass",
+        "cocoa liquor"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "name": "Chocolate",
+      "synonyms": [
+        "compound chocolate",
+        "milk chocolate",
+        "choco covering",
+        "choco cream",
+        "milk chocolate coating",
+        "dark chocolate"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "synonyms": []
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "synonyms": [
+        "iodised salt",
+        "iodized salt",
+        "common salt",
+        "edible common salt",
+        "edible salt",
+        "table salt",
+        "himalayan pink salt",
+        "pink salt"
+      ]
+    },
+    {
+      "id": "black-salt",
+      "name": "Black salt",
+      "synonyms": [
+        "kala namak",
+        "rock salt"
+      ]
+    },
+    {
+      "id": "yeast",
+      "name": "Yeast",
+      "synonyms": [
+        "yeast extract",
+        "yeast extract powder"
+      ]
+    },
+    {
+      "id": "spices",
+      "name": "Spices and condiments",
+      "synonyms": [
+        "spices & condiments",
+        "spices and condiments",
+        "spices",
+        "condiments",
+        "mixed spices",
+        "spice",
+        "spices condiments",
+        "mixed spices",
+        "garam masala",
+        "spice extract blend",
+        "curry spice extract blend",
+        "spices and condiments",
+        "spice extract"
+      ]
+    },
+    {
+      "id": "chilli",
+      "name": "Chilli",
+      "synonyms": [
+        "red chilli",
+        "chilli powder",
+        "red chilli powder",
+        "chili",
+        "chillies",
+        "green chilli",
+        "chilli puree",
+        "red chilly powder",
+        "chilli flakes",
+        "chillies"
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "synonyms": [
+        "garlic powder",
+        "garlic paste",
+        "dehydrated garlic",
+        "dried garlic"
+      ]
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "synonyms": [
+        "onion powder",
+        "dehydrated onion",
+        "onions",
+        "toasted onion powder"
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "synonyms": [
+        "ginger powder",
+        "dry ginger",
+        "dried ginger",
+        "dry ginger powder",
+        "dried ginger powder"
+      ]
+    },
+    {
+      "id": "turmeric",
+      "name": "Turmeric",
+      "synonyms": [
+        "turmeric powder",
+        "haldi"
+      ]
+    },
+    {
+      "id": "black-pepper",
+      "name": "Black pepper",
+      "synonyms": [
+        "pepper",
+        "black pepper powder",
+        "black pepper bits",
+        "black pepper seeds and powder",
+        "white pepper"
+      ]
+    },
+    {
+      "id": "cumin",
+      "name": "Cumin",
+      "synonyms": [
+        "jeera",
+        "cumin seeds",
+        "cumin powder"
+      ]
+    },
+    {
+      "id": "coriander",
+      "name": "Coriander",
+      "synonyms": [
+        "coriander powder",
+        "dhania",
+        "coriander seeds and powder"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "synonyms": [
+        "pudina",
+        "mint leaves",
+        "mint leaves powder"
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "synonyms": [
+        "tomato paste",
+        "tomato powder",
+        "tomato puree",
+        "tomatoes",
+        "tomato pulp"
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "synonyms": [
+        "mango pulp",
+        "mango pulp concentrate",
+        "mango concentrate",
+        "mango powder",
+        "dried mango powder"
+      ]
+    },
+    {
+      "id": "fruit",
+      "name": "Fruit (unspecified)",
+      "synonyms": [
+        "dry fruits and nuts",
+        "dry fruits nuts",
+        "mixed fruit",
+        "fruit pulp",
+        "fruits",
+        "mixed fruit pulp",
+        "mixed fruit pulp blend",
+        "mix fruit pulp",
+        "dehydrated fruits",
+        "dry fruits"
+      ]
+    },
+    {
+      "id": "vegetables",
+      "name": "Vegetables (unspecified)",
+      "synonyms": [
+        "vegetables",
+        "dehydrated vegetables",
+        "mixed vegetables",
+        "dehydrated vegetables"
+      ]
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "synonyms": [
+        "natural vinegar",
+        "synthetic vinegar"
+      ]
+    },
+    {
+      "id": "soy-sauce",
+      "name": "Soy sauce",
+      "synonyms": [
+        "soybean sauce",
+        "soya sauce",
+        "soya sauce powder",
+        "soy sauce powder"
+      ]
+    },
+    {
+      "id": "soy",
+      "name": "Soy",
+      "synonyms": [
+        "soya",
+        "soybean",
+        "soya flour",
+        "soy flour",
+        "soya protein",
+        "soy protein",
+        "soya flakes",
+        "defatted soya"
+      ]
+    },
+    {
+      "id": "soy-lecithin",
+      "name": "Soy lecithin",
+      "synonyms": [
+        "soya lecithin",
+        "lecithin"
+      ]
+    },
+    {
+      "id": "protein-isolate",
+      "name": "Protein isolate",
+      "synonyms": [
+        "soy protein isolate",
+        "whey protein isolate"
+      ]
+    },
+    {
+      "id": "dietary-fibre",
+      "name": "Dietary fibre",
+      "synonyms": [
+        "inulin",
+        "oat fibre",
+        "fibre"
+      ]
+    },
+    {
+      "id": "vitamins",
+      "name": "Vitamins",
+      "synonyms": [
+        "vitamin",
+        "vitamins and minerals",
+        "vitamin premix",
+        "vitamins mineral",
+        "vitamins minerals",
+        "fortified with vitamin a d",
+        "vitamin a d"
+      ]
+    },
+    {
+      "id": "minerals",
+      "name": "Minerals",
+      "synonyms": [
+        "mineral",
+        "mineral premix"
+      ]
+    },
+    {
+      "id": "flavouring",
+      "name": "Flavouring",
+      "synonyms": [
+        "flavour",
+        "flavours",
+        "flavouring substances",
+        "natural flavouring substances",
+        "nature identical flavouring substances",
+        "artificial flavouring substances",
+        "artificial flavouring substance",
+        "natural and nature identical flavouring substances",
+        "added flavour",
+        "added flavours",
+        "flavouring",
+        "flavoring",
+        "flavor",
+        "natural flavour",
+        "natural flavours",
+        "natural flavors",
+        "natural flavouring substance",
+        "nature identical flavouring substance",
+        "nature identical flavoring substance",
+        "nature identical flavouring substances mango",
+        "nature identical and natural flavouring substances",
+        "natural flavours and natural flavouring substances",
+        "added natural or nature identical flavouring substances",
+        "mango flavours",
+        "nature identical artificial flavouring substances",
+        "artificial flavour",
+        "dark chocolate flavour"
+      ]
+    },
+    {
+      "id": "emulsifier",
+      "name": "Emulsifier",
+      "synonyms": [
+        "emulsifiers",
+        "permitted emulsifiers",
+        "emulsifying agent"
+      ]
+    },
+    {
+      "id": "raising-agent",
+      "name": "Raising agent",
+      "synonyms": [
+        "raising agents",
+        "leavening agent",
+        "leavening agents"
+      ]
+    },
+    {
+      "id": "acidity-regulator",
+      "name": "Acidity regulator",
+      "synonyms": [
+        "acidity regulators",
+        "acidifier",
+        "citric acid",
+        "citric acid powder"
+      ]
+    },
+    {
+      "id": "stabiliser",
+      "name": "Stabiliser",
+      "synonyms": [
+        "stabilizer",
+        "stabilizers",
+        "stabilisers"
+      ]
+    },
+    {
+      "id": "thickener",
+      "name": "Thickener",
+      "synonyms": [
+        "thickeners"
+      ]
+    },
+    {
+      "id": "preservative",
+      "name": "Preservative",
+      "synonyms": [
+        "preservatives",
+        "class ii preservative"
+      ]
+    },
+    {
+      "id": "antioxidant",
+      "name": "Antioxidant",
+      "synonyms": [
+        "antioxidants",
+        "ascorbic acid",
+        "rosemary extract"
+      ]
+    },
+    {
+      "id": "colour",
+      "name": "Colour",
+      "synonyms": [
+        "colours",
+        "permitted colour",
+        "natural colour",
+        "synthetic food colour",
+        "colour (caramel)",
+        "food colour"
+      ]
+    },
+    {
+      "id": "humectant",
+      "name": "Humectant",
+      "synonyms": [
+        "humectants"
+      ]
+    },
+    {
+      "id": "flavour-enhancer",
+      "name": "Flavour enhancer",
+      "synonyms": [
+        "flavour enhancers",
+        "msg",
+        "monosodium glutamate",
+        "flavou enhancer"
+      ]
+    },
+    {
+      "id": "flour-treatment-agent",
+      "name": "Flour treatment agent",
+      "synonyms": [
+        "flour improver",
+        "improver",
+        "dough conditioner"
+      ]
+    },
+    {
+      "id": "anticaking-agent",
+      "name": "Anticaking agent",
+      "synonyms": [
+        "anti caking agent",
+        "anticaking agents",
+        "silicon dioxide"
+      ]
+    },
+    {
+      "id": "glazing-agent",
+      "name": "Glazing agent",
+      "synonyms": []
+    },
+    {
+      "id": "sweetener",
+      "name": "Sweetener (non-sugar)",
+      "synonyms": [
+        "sweeteners",
+        "artificial sweetener",
+        "sucralose",
+        "stevia"
+      ]
+    },
+    {
+      "id": "vanilla",
+      "name": "Vanilla",
+      "synonyms": []
+    },
+    {
+      "id": "coconut",
+      "name": "Coconut",
+      "synonyms": [
+        "desiccated coconut",
+        "coconut powder"
+      ]
+    },
+    {
+      "id": "nuts",
+      "name": "Nuts (unspecified)",
+      "synonyms": [
+        "mixed nuts",
+        "nut",
+        "nuts"
+      ]
+    },
+    {
+      "id": "noodles",
+      "name": "Noodles",
+      "synonyms": [
+        "instant noodles",
+        "noodls"
+      ]
+    },
+    {
+      "id": "seasoning",
+      "name": "Seasoning mix",
+      "synonyms": [
+        "seasoning",
+        "tastemaker",
+        "masala tastemaker",
+        "masala mix",
+        "sprinkler mix",
+        "sprinkler mix topping",
+        "instant noodle powder",
+        "topping"
+      ]
+    },
+    {
+      "id": "seeds",
+      "name": "Seeds (unspecified)",
+      "synonyms": [
+        "seeds",
+        "mixed seeds",
+        "nuts seeds",
+        "nuts and seeds"
+      ]
+    },
+    {
+      "id": "cereal-mix",
+      "name": "Cereal mix",
+      "synonyms": [
+        "cereal",
+        "cereal products"
+      ]
+    },
+    {
+      "id": "flour-mix",
+      "name": "Flour mix",
+      "synonyms": [
+        "flour blend",
+        "multigrain flour"
+      ]
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "synonyms": []
+    },
+    {
+      "id": "cranberry",
+      "name": "Cranberry",
+      "synonyms": [
+        "sliced cranberry",
+        "sweetened dried cranberry",
+        "dried cranberry"
+      ]
+    },
+    {
+      "id": "date-syrup",
+      "name": "Date syrup",
+      "synonyms": []
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "synonyms": [
+        "papaya pulp",
+        "dehydrated papaya",
+        "dried papaya"
+      ]
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "synonyms": [
+        "banana pulp"
+      ]
+    },
+    {
+      "id": "pear",
+      "name": "Pear",
+      "synonyms": [
+        "pear pulp"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "synonyms": [
+        "apple juice",
+        "apple pulp"
+      ]
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple",
+      "synonyms": [
+        "pineapple juice",
+        "pineapple pulp"
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "synonyms": [
+        "orange juice"
+      ]
+    },
+    {
+      "id": "grape",
+      "name": "Grape",
+      "synonyms": [
+        "grape juice"
+      ]
+    },
+    {
+      "id": "guava",
+      "name": "Guava",
+      "synonyms": [
+        "guava pulp",
+        "gauva pulp"
+      ]
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "synonyms": [
+        "strawberry pulp"
+      ]
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "synonyms": [
+        "lemon juice",
+        "lemon juice concentrate",
+        "lemon powder"
+      ]
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "synonyms": [
+        "carrots"
+      ]
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "synonyms": []
+    },
+    {
+      "id": "beans",
+      "name": "Beans",
+      "synonyms": [
+        "green beans"
+      ]
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "synonyms": []
+    },
+    {
+      "id": "clove",
+      "name": "Clove",
+      "synonyms": [
+        "cloves",
+        "clove powder"
+      ]
+    },
+    {
+      "id": "cardamom",
+      "name": "Cardamom",
+      "synonyms": [
+        "cardamom powder",
+        "green cardamom powder",
+        "elaichi"
+      ]
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "synonyms": [
+        "nutmeg powder"
+      ]
+    },
+    {
+      "id": "mace",
+      "name": "Mace",
+      "synonyms": [
+        "mace powder"
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "synonyms": [
+        "cinnamon powder"
+      ]
+    },
+    {
+      "id": "aniseed",
+      "name": "Aniseed",
+      "synonyms": [
+        "aniseed powder",
+        "star anise powder",
+        "star anise",
+        "saunf"
+      ]
+    },
+    {
+      "id": "fennel",
+      "name": "Fennel",
+      "synonyms": [
+        "fennel powder",
+        "fennel seeds and powder"
+      ]
+    },
+    {
+      "id": "fenugreek",
+      "name": "Fenugreek",
+      "synonyms": [
+        "fenugreek powder",
+        "methi",
+        "methi leaf",
+        "kasuri methi"
+      ]
+    },
+    {
+      "id": "caraway",
+      "name": "Caraway",
+      "synonyms": []
+    },
+    {
+      "id": "asafoetida",
+      "name": "Asafoetida",
+      "synonyms": [
+        "hing"
+      ]
+    },
+    {
+      "id": "bay-leaf",
+      "name": "Bay leaf",
+      "synonyms": [
+        "bay leaves"
+      ]
+    },
+    {
+      "id": "long-pepper",
+      "name": "Long pepper",
+      "synonyms": [
+        "long pepper powder",
+        "pipli"
+      ]
+    },
+    {
+      "id": "ajwain",
+      "name": "Ajwain",
+      "synonyms": [
+        "ajwai seeds and powder",
+        "carom seeds"
+      ]
+    },
+    {
+      "id": "schezwan-pepper",
+      "name": "Sichuan pepper",
+      "synonyms": [
+        "schezwan pepper",
+        "szechuan pepper"
+      ]
+    },
+    {
+      "id": "hydrolysed-vegetable-protein",
+      "name": "Hydrolysed vegetable protein",
+      "synonyms": [
+        "hydrolyzed vegetable protein",
+        "hydrolised vegetable protein",
+        "hvp"
+      ]
+    },
+    {
+      "id": "hydrolysed-groundnut-protein",
+      "name": "Hydrolysed groundnut protein",
+      "synonyms": [
+        "hydrolysed groundnut protein"
+      ]
+    },
+    {
+      "id": "sequestrant",
+      "name": "Sequestrant",
+      "synonyms": [
+        "sequestrant e"
+      ]
+    },
+    {
+      "id": "antifoaming-agent",
+      "name": "Antifoaming agent",
+      "synonyms": [
+        "antifoaming agents"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "added-sugars",
+      "name": "Added sugars",
+      "synonyms": [
+        "sugars"
+      ],
+      "members": [
+        "sugar",
+        "invert-sugar",
+        "liquid-glucose",
+        "dextrose",
+        "maltodextrin",
+        "jaggery",
+        "honey",
+        "brown-sugar",
+        "fructose",
+        "malt-extract",
+        "caramel",
+        "date-syrup"
+      ],
+      "rationale": "Sugars and syrups added during manufacture, including jaggery, honey and malt extract. Maltodextrin is included because it behaves like sugar in the body. Date syrup is counted. Fruit pulp, fruit juice and milk are not."
+    },
+    {
+      "id": "palm-oil-group",
+      "name": "Palm oil and derivatives",
+      "synonyms": [
+        "palm oil derivatives"
+      ],
+      "members": [
+        "palm-oil",
+        "palm-kernel-oil"
+      ],
+      "rationale": "Palm oil, palmolein and palm kernel oil. Unspecified \"vegetable oil/fat\" is not included because the label does not say it is palm."
+    },
+    {
+      "id": "milk-and-dairy",
+      "name": "Milk and dairy",
+      "synonyms": [
+        "dairy",
+        "milk products"
+      ],
+      "members": [
+        "milk",
+        "milk-solids",
+        "whey",
+        "milk-protein",
+        "cheese",
+        "cream",
+        "butter",
+        "ghee"
+      ],
+      "rationale": "Ingredients made from milk. Relevant for lactose or milk-protein avoidance and vegan diets."
+    },
+    {
+      "id": "millets",
+      "name": "Millets",
+      "synonyms": [
+        "millet grains"
+      ],
+      "members": [
+        "ragi",
+        "jowar",
+        "bajra",
+        "foxtail-millet",
+        "kodo-millet",
+        "little-millet",
+        "barnyard-millet",
+        "millet"
+      ],
+      "rationale": "Small-grained cereals promoted as traditional Indian grains."
+    },
+    {
+      "id": "refined-flours",
+      "name": "Refined flours",
+      "synonyms": [
+        "refined grains"
+      ],
+      "members": [
+        "refined-wheat-flour",
+        "corn-starch",
+        "starch",
+        "noodles"
+      ],
+      "rationale": "Refined (non-wholegrain) flours and starches."
+    },
+    {
+      "id": "gluten-sources",
+      "name": "Gluten sources",
+      "synonyms": [
+        "gluten containing cereals"
+      ],
+      "members": [
+        "refined-wheat-flour",
+        "whole-wheat-flour",
+        "wheat",
+        "whole-wheat-flakes",
+        "wheat-gluten",
+        "semolina",
+        "barley",
+        "malt-extract",
+        "noodles"
+      ],
+      "rationale": "Ingredients from wheat or barley. Oats are left out because uncontaminated oats are gluten-free."
+    },
+    {
+      "id": "hydrogenated-fats",
+      "name": "Hydrogenated fats",
+      "synonyms": [
+        "trans fat sources"
+      ],
+      "members": [
+        "hydrogenated-vegetable-fat"
+      ],
+      "rationale": "Hydrogenated fats can contain trans fats."
+    },
+    {
+      "id": "whole-grains",
+      "name": "Whole grains",
+      "synonyms": [
+        "wholegrains"
+      ],
+      "members": [
+        "whole-wheat-flour",
+        "wheat",
+        "whole-wheat-flakes",
+        "oats",
+        "ragi",
+        "jowar",
+        "bajra",
+        "foxtail-millet",
+        "kodo-millet",
+        "little-millet",
+        "barnyard-millet",
+        "millet",
+        "barley"
+      ],
+      "rationale": "Whole cereal grains and their whole flours."
+    },
+    {
+      "id": "nuts-and-peanuts",
+      "name": "Nuts and peanuts",
+      "synonyms": [
+        "tree nuts",
+        "nut allergens"
+      ],
+      "members": [
+        "almonds",
+        "cashews",
+        "peanuts",
+        "nuts",
+        "hydrolysed-groundnut-protein",
+        "groundnut-oil"
+      ],
+      "rationale": "Tree nuts and peanuts, for allergy avoidance."
+    },
+    {
+      "id": "soy-group",
+      "name": "Soy and soy products",
+      "synonyms": [
+        "soy products"
+      ],
+      "members": [
+        "soy",
+        "soy-lecithin",
+        "soy-sauce",
+        "soybean-oil"
+      ],
+      "rationale": "Ingredients from soybeans. Highly refined soybean oil is included to be cautious."
+    },
+    {
+      "id": "additives",
+      "name": "Additives (any)",
+      "synonyms": [
+        "food additives"
+      ],
+      "members": [
+        "emulsifier",
+        "raising-agent",
+        "acidity-regulator",
+        "stabiliser",
+        "thickener",
+        "preservative",
+        "antioxidant",
+        "colour",
+        "humectant",
+        "flavour-enhancer",
+        "flour-treatment-agent",
+        "anticaking-agent",
+        "glazing-agent",
+        "sweetener",
+        "sequestrant",
+        "antifoaming-agent"
+      ],
+      "rationale": "Any additive class listed on the label."
+    }
+  ]
+}

@@ -1,0 +1,3312 @@
+[
+  {
+    "id": "off-8901719134845",
+    "name": "Parle-G Gluco Biscuits",
+    "brand": "Parle",
+    "category": "Biscuits",
+    "netQuantity": {
+      "value": 45,
+      "unit": "g"
+    },
+    "gtin": "8901719134845",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901719134845",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Refined Wheat Flour (Maida) 68%",
+        "contains": [
+          {
+            "text": "Maida"
+          }
+        ]
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Refined Palm Oil"
+      },
+      {
+        "text": "Invert Sugar Syrup (Sugar, Citric Acid)",
+        "contains": [
+          {
+            "text": "Sugar"
+          },
+          {
+            "text": "Citric Acid"
+          }
+        ]
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "RAISING AGENTS [INS 503(ii), 500(ii)]",
+        "id": "raising-agent"
+      },
+      {
+        "text": "Milk Solids"
+      },
+      {
+        "text": "FLOUR TREATMENT AGENTS [INS 1101(ii)] AND EMULSIFIER OF VEGETABLE ORIGIN [INS 472e] CONTAINS ADDED FLAVOURS (ARTIFICIAL FLAVOURING SUBSTANCE - VANILLA)mm",
+        "id": "emulsifier"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 448,
+      "proteinG": 7,
+      "carbsG": 78.4,
+      "totalSugarsG": 25.5,
+      "fatG": 11.8,
+      "satFatG": 6.2,
+      "sodiumMg": 300,
+      "addedSugarsG": 25,
+      "transFatG": 0,
+      "fibreG": 0.7,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901719135491",
+    "name": "Parle-G Royale Biscuits",
+    "brand": "Parle",
+    "category": "Biscuits",
+    "netQuantity": {
+      "value": 360,
+      "unit": "g"
+    },
+    "gtin": "8901719135491",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901719135491",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Refined Wheat Flour (Maida) 61.6%",
+        "contains": [
+          {
+            "text": "Maida"
+          }
+        ]
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Edible Vegetable Oils (Palm Oil, Sunflower Oil)",
+        "contains": [
+          {
+            "text": "Palm Oil"
+          },
+          {
+            "text": "Sunflower Oil"
+          }
+        ]
+      },
+      {
+        "text": "Invert Syrup"
+      },
+      {
+        "text": "Leavening Agents (503(ii), 500(ii))",
+        "id": "raising-agent"
+      },
+      {
+        "text": "Salt"
+      },
+      {
+        "text": "Skimmed Milk Powder"
+      },
+      {
+        "text": "Emulsifiers (322, 471)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "Dough Conditioner (223)",
+        "id": "flour-treatment-agent"
+      },
+      {
+        "text": "Flour Treatment Agent (1100)",
+        "id": "flour-treatment-agent"
+      },
+      {
+        "text": "Artificial Flavouring Substances (Vanilla)",
+        "contains": [
+          {
+            "text": "Vanilla"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 469,
+      "proteinG": 6.4,
+      "carbsG": 73.6,
+      "totalSugarsG": 27.3,
+      "fatG": 16.5,
+      "satFatG": 7.6,
+      "sodiumMg": 268,
+      "addedSugarsG": 26.5,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901123005403",
+    "name": "Choco Pie",
+    "brand": "Lotte",
+    "category": "Biscuits",
+    "netQuantity": {
+      "value": 336,
+      "unit": "g"
+    },
+    "gtin": "8901123005403",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901123005403",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Choco Covering (25%) [Sugar, Hydrogenated Vegetable Fat (Palm), Cocoa Solids, Milk Solids, Emulsifiers (322, 476), Artificial Flavour (Vanilla)]",
+        "id": "chocolate",
+        "contains": [
+          {
+            "text": "Sugar"
+          },
+          {
+            "text": "Hydrogenated Vegetable Fat (Palm)",
+            "id": "hydrogenated-vegetable-fat",
+            "contains": [
+              {
+                "text": "Palm"
+              }
+            ]
+          },
+          {
+            "text": "Cocoa Solids"
+          },
+          {
+            "text": "Milk Solids"
+          },
+          {
+            "text": "Emulsifiers (322, 476)",
+            "id": "emulsifier"
+          },
+          {
+            "text": "Artificial Flavour (Vanilla)",
+            "id": "flavouring",
+            "contains": [
+              {
+                "text": "Vanilla"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "Wheat Flour (Maida)",
+        "id": "refined-wheat-flour"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Liquid Glucose"
+      },
+      {
+        "text": "Interesterified & Hydrogenated Vegetable Fat (Palm)",
+        "id": "hydrogenated-vegetable-fat",
+        "contains": [
+          {
+            "text": "Palm"
+          }
+        ]
+      },
+      {
+        "text": "Humectants (420, 422)",
+        "id": "humectant"
+      },
+      {
+        "text": "Raising Agents (500(ii), 503(ii))",
+        "id": "raising-agent"
+      },
+      {
+        "text": "Milk Solids"
+      },
+      {
+        "text": "Dextrose"
+      },
+      {
+        "text": "Preservatives (202, 281)",
+        "id": "preservative"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Stabilizers (407, 406, 440, 401, 461, 415)",
+        "id": "stabiliser"
+      },
+      {
+        "text": "Acidity Regulator (341(i))",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Artificial Flavour (Milk)",
+        "id": "flavouring"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 434,
+      "proteinG": 3.93,
+      "carbsG": 66.07,
+      "totalSugarsG": 37.14,
+      "fatG": 17.14,
+      "satFatG": 12.86,
+      "sodiumMg": 764,
+      "addedSugarsG": 25,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": [],
+    "notes": "Ingredient list rebuilt by hand from the OFF text, which has OCR damage around additive codes."
+  },
+  {
+    "id": "off-8906113490795",
+    "name": "Millet Muesli",
+    "brand": "Tata Soulfull",
+    "category": "Breakfast cereals",
+    "netQuantity": {
+      "value": 500,
+      "unit": "g"
+    },
+    "gtin": "8906113490795",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906113490795",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Rolled Oats (33.6%)"
+      },
+      {
+        "text": "Millets (20.2%) [Jowar (10.2%), Ragi (10%)]",
+        "contains": [
+          {
+            "text": "Jowar"
+          },
+          {
+            "text": "Ragi"
+          }
+        ],
+        "id": "millet"
+      },
+      {
+        "text": "Brown Rice Flakes (15%)"
+      },
+      {
+        "text": "Seeds (12%) [Flax (8%), Chia (2%), Pumpkin (2%)]",
+        "contains": [
+          {
+            "text": "Flax"
+          },
+          {
+            "text": "Chia"
+          },
+          {
+            "text": "Pumpkin"
+          }
+        ]
+      },
+      {
+        "text": "Corn Flakes (5%)"
+      },
+      {
+        "text": "Rice Flour (4.2%)"
+      },
+      {
+        "text": "Black Raisins (4%)"
+      },
+      {
+        "text": "Almonds (3%)"
+      },
+      {
+        "text": "Refined Rice Bran Oil"
+      },
+      {
+        "text": "Anticaking Agent [INS 170(i)]",
+        "id": "anticaking-agent"
+      },
+      {
+        "text": "Natural Flavour"
+      },
+      {
+        "text": "Antioxidants [INS 307(b), INS 320]",
+        "id": "antioxidant"
+      },
+      {
+        "text": "Acidity Regulator [INS 330]",
+        "id": "acidity-regulator"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 390,
+      "proteinG": 11.5,
+      "carbsG": 59.6,
+      "totalSugarsG": 3.9,
+      "fatG": 11.7,
+      "satFatG": 2.9,
+      "sodiumMg": 65,
+      "addedSugarsG": 0,
+      "transFatG": 0,
+      "fibreG": 7.9,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8906113490788",
+    "name": "Millet Muesli Crunchy",
+    "brand": "Tata Soulfull",
+    "category": "Breakfast cereals",
+    "netQuantity": {
+      "value": 500,
+      "unit": "g"
+    },
+    "gtin": "8906113490788",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906113490788",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Rolled Oats (35%)"
+      },
+      {
+        "text": "Whole Wheat Flakes (20%)"
+      },
+      {
+        "text": "Millets (16%) [Ragi (9.7%), Jowar (6.3%)]",
+        "contains": [
+          {
+            "text": "Ragi"
+          },
+          {
+            "text": "Jowar"
+          }
+        ],
+        "id": "millet"
+      },
+      {
+        "text": "Refined Sugar"
+      },
+      {
+        "text": "Corn Flakes (5%)"
+      },
+      {
+        "text": "Invert Sugar Syrup"
+      },
+      {
+        "text": "Almond (3%)"
+      },
+      {
+        "text": "Raisins (3%)"
+      },
+      {
+        "text": "Honey (1.3%)"
+      },
+      {
+        "text": "Malt Extract"
+      },
+      {
+        "text": "Wheat Bran"
+      },
+      {
+        "text": "Edible Vegetable Oil (Palmolein)",
+        "contains": [
+          {
+            "text": "Palmolein"
+          }
+        ]
+      },
+      {
+        "text": "Emulsifier (INS 322(i))",
+        "id": "emulsifier"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Anticaking Agent (INS 1700)",
+        "id": "anticaking-agent"
+      },
+      {
+        "text": "Natural Flavour"
+      },
+      {
+        "text": "Antioxidant (INS 320)",
+        "id": "antioxidant"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 405,
+      "proteinG": 8.8,
+      "carbsG": 80,
+      "totalSugarsG": 16,
+      "fatG": 5.7,
+      "satFatG": 1.6,
+      "sodiumMg": 185,
+      "transFatG": 0,
+      "fibreG": 8.7
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8904335604150",
+    "name": "Millet Muesli",
+    "brand": "Yoga Bar",
+    "category": "Breakfast cereals",
+    "netQuantity": {
+      "value": 500,
+      "unit": "g"
+    },
+    "gtin": "8904335604150",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8904335604150",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Whole Grains 58.0% (Millets 26.0% (Ragi 16%, Jowar 10%), Rolled Oats 22%, Brown Rice Flakes)",
+        "contains": [
+          {
+            "text": "Millets 26.0% (Ragi 16%, Jowar 10%)",
+            "contains": [
+              {
+                "text": "Ragi 16%"
+              },
+              {
+                "text": "Jowar 10%"
+              }
+            ],
+            "id": "millet"
+          },
+          {
+            "text": "Rolled Oats 22%"
+          },
+          {
+            "text": "Brown Rice Flakes"
+          }
+        ],
+        "id": "cereal-mix"
+      },
+      {
+        "text": "Corn Flakes (Corn Grits, Unrefined Sugar, Iodized Salt, Malt Extract, Soy Lecithin)",
+        "contains": [
+          {
+            "text": "Corn Grits"
+          },
+          {
+            "text": "Unrefined Sugar"
+          },
+          {
+            "text": "Iodized Salt"
+          },
+          {
+            "text": "Malt Extract"
+          },
+          {
+            "text": "Soy Lecithin"
+          }
+        ]
+      },
+      {
+        "text": "Nuts & Seeds 9.5% (Flax, Pumpkin, Almond)",
+        "contains": [
+          {
+            "text": "Flax"
+          },
+          {
+            "text": "Pumpkin"
+          },
+          {
+            "text": "Almond"
+          }
+        ]
+      },
+      {
+        "text": "Rice Crispy"
+      },
+      {
+        "text": "Dehydrated Fruits 4.8% (Raisins, Cranberry)",
+        "contains": [
+          {
+            "text": "Raisins"
+          },
+          {
+            "text": "Cranberry"
+          }
+        ]
+      },
+      {
+        "text": "Jaggery Syrup"
+      },
+      {
+        "text": "Honey"
+      },
+      {
+        "text": "Rice Bran Oil"
+      },
+      {
+        "text": "Natural Flavors (Almond, Rosemary Extract)",
+        "contains": [
+          {
+            "text": "Almond"
+          },
+          {
+            "text": "Rosemary Extract"
+          }
+        ]
+      },
+      {
+        "text": "Himalayan Pink Salt"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 368,
+      "proteinG": 9.25,
+      "carbsG": 73,
+      "totalSugarsG": 12.25,
+      "fatG": 6.25,
+      "satFatG": 1,
+      "sodiumMg": 282,
+      "addedSugarsG": 10,
+      "transFatG": 0,
+      "fibreG": 9.5,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901782000726",
+    "name": "Millet Muesli Chocolate & Cranberry",
+    "brand": "Ei8ht Am",
+    "category": "Breakfast cereals",
+    "netQuantity": {
+      "value": 375,
+      "unit": "g"
+    },
+    "gtin": "8901782000726",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901782000726",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Millets (Ragi-Finger Millet, Jowar-Soghum, Bajra - Pearl Millet, Little Millet, Kodo & Foxtail)",
+        "contains": [
+          {
+            "text": "Ragi-Finger Millet"
+          },
+          {
+            "text": "Jowar-Soghum"
+          },
+          {
+            "text": "Bajra - Pearl Millet"
+          },
+          {
+            "text": "Little Millet"
+          },
+          {
+            "text": "Kodo"
+          },
+          {
+            "text": "Foxtail"
+          }
+        ],
+        "id": "millet"
+      },
+      {
+        "text": "Dark Chocolate"
+      },
+      {
+        "text": "Cereal (Quinoa, Jumbo Oats, Brown Rice)",
+        "contains": [
+          {
+            "text": "Quinoa"
+          },
+          {
+            "text": "Jumbo Oats"
+          },
+          {
+            "text": "Brown Rice"
+          }
+        ]
+      },
+      {
+        "text": "Dry Fruits and Nuts (Sliced Cranberry, Raisins, Sliced Almonds)",
+        "contains": [
+          {
+            "text": "Sliced Cranberry"
+          },
+          {
+            "text": "Raisins"
+          },
+          {
+            "text": "Sliced Almonds"
+          }
+        ]
+      },
+      {
+        "text": "Seeds (Pumpkin, Chia, Flax)",
+        "contains": [
+          {
+            "text": "Pumpkin"
+          },
+          {
+            "text": "Chia"
+          },
+          {
+            "text": "Flax"
+          }
+        ]
+      },
+      {
+        "text": "Soya Flakes"
+      },
+      {
+        "text": "Date Syrup"
+      },
+      {
+        "text": "Jaggery Powder"
+      },
+      {
+        "text": "Rice Bran Oil"
+      },
+      {
+        "text": "Dark Chocolate Flavour"
+      },
+      {
+        "text": "Pink Salt"
+      },
+      {
+        "text": "Antioxidant INS 307b",
+        "id": "antioxidant"
+      },
+      {
+        "text": "Added Natural or Nature Identical Flavouring Substances"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 437,
+      "proteinG": 13.24,
+      "carbsG": 67.83,
+      "totalSugarsG": 11.55,
+      "fatG": 5.56,
+      "satFatG": 0,
+      "sodiumMg": 45,
+      "addedSugarsG": 11.42,
+      "fibreG": 8.58,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901058022193",
+    "name": "Masala Noodles",
+    "brand": "Maggi",
+    "category": "Instant foods",
+    "netQuantity": {
+      "value": 70,
+      "unit": "g"
+    },
+    "gtin": "8901058022193",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901058022193",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Noodles",
+        "contains": [
+          {
+            "text": "refined wheat flour (maida)",
+            "contains": [
+              {
+                "text": "maida"
+              }
+            ]
+          },
+          {
+            "text": "palm oil"
+          },
+          {
+            "text": "iodized salt"
+          },
+          {
+            "text": "wheat gluten"
+          },
+          {
+            "text": "thickeners (508 & 412)",
+            "id": "thickener"
+          },
+          {
+            "text": "acidity regulators (501(i) & 500(ii))",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "humectant (451(i))",
+            "id": "humectant"
+          }
+        ]
+      },
+      {
+        "text": "Masala TASTEMAKER",
+        "contains": [
+          {
+            "text": "mixed spices (26.2%) (onion powder, coriander powder, red chilli powder, turmeric powder, garlic powder, cumin powder, aniseed powder, ginger powder, fenugreek powder, black pepper powder, toasted onion powder, clove powder, green cardamom powder, nutmeg powder)",
+            "contains": [
+              {
+                "text": "onion powder"
+              },
+              {
+                "text": "coriander powder"
+              },
+              {
+                "text": "red chilli powder"
+              },
+              {
+                "text": "turmeric powder"
+              },
+              {
+                "text": "garlic powder"
+              },
+              {
+                "text": "cumin powder"
+              },
+              {
+                "text": "aniseed powder"
+              },
+              {
+                "text": "ginger powder"
+              },
+              {
+                "text": "fenugreek powder"
+              },
+              {
+                "text": "black pepper powder"
+              },
+              {
+                "text": "toasted onion powder"
+              },
+              {
+                "text": "clove powder"
+              },
+              {
+                "text": "green cardamom powder"
+              },
+              {
+                "text": "nutmeg powder"
+              }
+            ]
+          },
+          {
+            "text": "hydrolysed groundnut protein"
+          },
+          {
+            "text": "refined wheat flour (maida)",
+            "contains": [
+              {
+                "text": "maida"
+              }
+            ]
+          },
+          {
+            "text": "sugar"
+          },
+          {
+            "text": "starch"
+          },
+          {
+            "text": "palm oil"
+          },
+          {
+            "text": "iodized salt"
+          },
+          {
+            "text": "thickener (508)",
+            "id": "thickener"
+          },
+          {
+            "text": "acidity regulator (330)",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "flavour enhancer (635)",
+            "id": "flavour-enhancer"
+          },
+          {
+            "text": "colour (150d)",
+            "id": "colour"
+          },
+          {
+            "text": "mineral"
+          },
+          {
+            "text": "wheat gluten"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 384,
+      "proteinG": 8.2,
+      "carbsG": 59.6,
+      "totalSugarsG": 1.8,
+      "fatG": 12.5,
+      "satFatG": 8.2,
+      "sodiumMg": 1000000,
+      "addedSugarsG": 0.22,
+      "transFatG": 0.13
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901058003734",
+    "name": "Korean Noodles",
+    "brand": "Maggi",
+    "category": "Instant foods",
+    "netQuantity": {
+      "value": 90,
+      "unit": "g"
+    },
+    "gtin": "8901058003734",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901058003734",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Noodles",
+        "contains": [
+          {
+            "text": "Refined wheat flour (Maida)",
+            "contains": [
+              {
+                "text": "Maida"
+              }
+            ]
+          },
+          {
+            "text": "Palm oil"
+          },
+          {
+            "text": "Wheat gluten"
+          },
+          {
+            "text": "Iodized salt"
+          },
+          {
+            "text": "Thickeners (508 & 412)",
+            "id": "thickener"
+          },
+          {
+            "text": "Acidity regulators (501(i) & 500 (i))",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "Humectant (451(i))",
+            "id": "humectant"
+          }
+        ]
+      },
+      {
+        "text": "Tastemaker",
+        "contains": [
+          {
+            "text": "Sugar"
+          },
+          {
+            "text": "Soya sauce powder (Soya sauce, Maltodextrin, Iodized salt, Color (150c))",
+            "contains": [
+              {
+                "text": "Soya sauce"
+              },
+              {
+                "text": "Maltodextrin"
+              },
+              {
+                "text": "Iodized salt"
+              },
+              {
+                "text": "Color (150c)",
+                "id": "colour"
+              }
+            ]
+          },
+          {
+            "text": "Garlic powder"
+          },
+          {
+            "text": "Red chilli powder (11%)"
+          },
+          {
+            "text": "Thickener (508)",
+            "id": "thickener"
+          },
+          {
+            "text": "Iodized salt"
+          },
+          {
+            "text": "Flavour enhancer (635)",
+            "id": "flavour-enhancer"
+          },
+          {
+            "text": "Natural flavouring substance"
+          },
+          {
+            "text": "Onion powder"
+          },
+          {
+            "text": "Nature identical flavouring substances"
+          },
+          {
+            "text": "Spice extract blend"
+          },
+          {
+            "text": "Palm oil"
+          },
+          {
+            "text": "Curry spice extract blend"
+          },
+          {
+            "text": "Acidity regulator (330)",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "Black pepper"
+          },
+          {
+            "text": "Cinnamon powder"
+          },
+          {
+            "text": "Star anise powder"
+          },
+          {
+            "text": "Colour (150d)",
+            "id": "colour"
+          },
+          {
+            "text": "Sunflower oil"
+          },
+          {
+            "text": "Rosemary extract"
+          }
+        ]
+      },
+      {
+        "text": "Seasoning Oil",
+        "contains": [
+          {
+            "text": "High oleic sunflower oil"
+          },
+          {
+            "text": "Curry spice extract blend"
+          },
+          {
+            "text": "Spice extract blend"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 321,
+      "proteinG": 8.22,
+      "carbsG": 41.56,
+      "totalSugarsG": 3.22,
+      "fatG": 13.56,
+      "satFatG": 7.56,
+      "sodiumMg": 916,
+      "addedSugarsG": 2.67,
+      "transFatG": 0.14
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901725005887",
+    "name": "Yippee! Noodles (Palm Oil)",
+    "brand": "Sunfeast",
+    "category": "Instant foods",
+    "netQuantity": {
+      "value": 70,
+      "unit": "g"
+    },
+    "gtin": "8901725005887",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901725005887",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Refined Wheat Flour (Maida)(78.4%)",
+        "contains": [
+          {
+            "text": "Maida"
+          }
+        ]
+      },
+      {
+        "text": "Refined Palm Oil"
+      },
+      {
+        "text": "Iodized Salt"
+      },
+      {
+        "text": "Wheat Gluten (0.4%)"
+      },
+      {
+        "text": "Thickeners (INS 508, INS 412)",
+        "id": "thickener"
+      },
+      {
+        "text": "Stabilizers (INS 170(i), INS 339(ii), INS 450(iii), INS 452(i))",
+        "id": "stabiliser"
+      },
+      {
+        "text": "Acidity Regulators (INS 501(i), INS 500(i), INS 330)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Dehydrated Vegetables [Beans (9.5%), Carrot (7.1%), Onion (4.6%) and Cabbage (3.8%)]",
+        "contains": [
+          {
+            "text": "Beans"
+          },
+          {
+            "text": "Carrot"
+          },
+          {
+            "text": "Onion"
+          },
+          {
+            "text": "Cabbage"
+          }
+        ]
+      },
+      {
+        "text": "Instant Noodle Powder {Refined Wheat Flour (Maida) (15.8%), Refined Palm Oil, Iodized Salt, Wheat Gluten (0.07%), Spices and Condiments (17.6%) [Garlic, Coriander, Cumin, Ginger, Chilli, Aniseed, Fenugreek, Black Pepper, Cardamom, Nutmeg, Caraway, Cinnamon, Clove and Turmeric], Sugar, Iodized Salt, Hydrolyzed Vegetable Protein, Natural Flavours and Natural Flavouring Substances, Nature Identical Flavouring Substances, Maltodextrin, Yeast Extract, Acidity Regulator (INS 330), Flavour Enhancers (INS 627, INS 631) and Anticaking Agent (INS 551)",
+        "contains": [
+          {
+            "text": "Refined Wheat Flour (Maida)",
+            "contains": [
+              {
+                "text": "Maida"
+              }
+            ]
+          },
+          {
+            "text": "Refined Palm Oil"
+          },
+          {
+            "text": "Iodized Salt"
+          },
+          {
+            "text": "Wheat Gluten"
+          },
+          {
+            "text": "Spices and Condiments [Garlic, Coriander, Cumin, Ginger, Chilli, Aniseed, Fenugreek, Black Pepper, Cardamom, Nutmeg, Caraway, Cinnamon, Clove and Turmeric]",
+            "contains": [
+              {
+                "text": "Garlic"
+              },
+              {
+                "text": "Coriander"
+              },
+              {
+                "text": "Cumin"
+              },
+              {
+                "text": "Ginger"
+              },
+              {
+                "text": "Chilli"
+              },
+              {
+                "text": "Aniseed"
+              },
+              {
+                "text": "Fenugreek"
+              },
+              {
+                "text": "Black Pepper"
+              },
+              {
+                "text": "Cardamom"
+              },
+              {
+                "text": "Nutmeg"
+              },
+              {
+                "text": "Caraway"
+              },
+              {
+                "text": "Cinnamon"
+              },
+              {
+                "text": "Clove"
+              },
+              {
+                "text": "Turmeric"
+              }
+            ]
+          },
+          {
+            "text": "Sugar"
+          },
+          {
+            "text": "Iodized Salt"
+          },
+          {
+            "text": "Hydrolyzed Vegetable Protein"
+          },
+          {
+            "text": "Natural Flavours and Natural Flavouring Substances"
+          },
+          {
+            "text": "Nature Identical Flavouring Substances"
+          },
+          {
+            "text": "Maltodextrin"
+          },
+          {
+            "text": "Yeast Extract"
+          },
+          {
+            "text": "Acidity Regulator (INS 330)",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "Flavour Enhancers (INS 627, INS 631)",
+            "id": "flavour-enhancer"
+          },
+          {
+            "text": "Anticaking Agent (INS 551",
+            "id": "anticaking-agent"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 459,
+      "proteinG": 9,
+      "carbsG": 62.6,
+      "totalSugarsG": 3,
+      "fatG": 20.1,
+      "satFatG": 10.7,
+      "sodiumMg": 499,
+      "addedSugarsG": 1.6,
+      "transFatG": 0.1,
+      "fibreG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8909081005251",
+    "name": "Yippee! Noodles (Vegetable Oil)",
+    "brand": "Sunfeast",
+    "category": "Instant foods",
+    "netQuantity": {
+      "value": 72.6,
+      "unit": "g"
+    },
+    "gtin": "8909081005251",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8909081005251",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Instant noodles",
+        "contains": [
+          {
+            "text": "maida (refined wheat flour) (78.7%)",
+            "contains": [
+              {
+                "text": "refined wheat flour"
+              }
+            ]
+          },
+          {
+            "text": "edible vegetable oil"
+          },
+          {
+            "text": "iodized salt"
+          },
+          {
+            "text": "wheat gluten (0.4%)"
+          },
+          {
+            "text": "thickeners (508, 412)",
+            "id": "thickener"
+          },
+          {
+            "text": "acidity regulators [501(i), 500(i)]",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "stabilizer [339(ii)]",
+            "id": "stabiliser"
+          }
+        ]
+      },
+      {
+        "text": "Seasoning",
+        "contains": [
+          {
+            "text": "masala mix: dehydrated vegetables [beans (9.5%), carrot (7.1%), onion (4.6%), cabbage (3.8%)]",
+            "contains": [
+              {
+                "text": "dehydrated vegetables [beans, carrot, onion, cabbage]",
+                "contains": [
+                  {
+                    "text": "beans"
+                  },
+                  {
+                    "text": "carrot"
+                  },
+                  {
+                    "text": "onion"
+                  },
+                  {
+                    "text": "cabbage"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "instant noodle powder {maida (refined wheat flour) (15.9%), edible vegetable oil, iodized salt, wheat gluten (0.07%)}",
+            "contains": [
+              {
+                "text": "maida (refined wheat flour)",
+                "contains": [
+                  {
+                    "text": "refined wheat flour"
+                  }
+                ]
+              },
+              {
+                "text": "edible vegetable oil"
+              },
+              {
+                "text": "iodized salt"
+              },
+              {
+                "text": "wheat gluten"
+              }
+            ]
+          },
+          {
+            "text": "spices and condiments (17.6%) [garlic, coriander, cumin, dried ginger, chillies, aniseed, fenugreek, black pepper, cardamom, nutmeg, caraway, cinnamon, cloves, turmeric]",
+            "contains": [
+              {
+                "text": "garlic"
+              },
+              {
+                "text": "coriander"
+              },
+              {
+                "text": "cumin"
+              },
+              {
+                "text": "dried ginger"
+              },
+              {
+                "text": "chillies"
+              },
+              {
+                "text": "aniseed"
+              },
+              {
+                "text": "fenugreek"
+              },
+              {
+                "text": "black pepper"
+              },
+              {
+                "text": "cardamom"
+              },
+              {
+                "text": "nutmeg"
+              },
+              {
+                "text": "caraway"
+              },
+              {
+                "text": "cinnamon"
+              },
+              {
+                "text": "cloves"
+              },
+              {
+                "text": "turmeric"
+              }
+            ]
+          },
+          {
+            "text": "sugar"
+          },
+          {
+            "text": "iodized salt"
+          },
+          {
+            "text": "hydrolyzed vegetable protein (defatted soya, maltodextrin)",
+            "contains": [
+              {
+                "text": "defatted soya"
+              },
+              {
+                "text": "maltodextrin"
+              }
+            ]
+          },
+          {
+            "text": "natural flavours and natural flavouring substances"
+          },
+          {
+            "text": "yeast extract"
+          },
+          {
+            "text": "acidity regulator (330)",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "nature identical flavouring substances"
+          },
+          {
+            "text": "flavour enhancer (635)",
+            "id": "flavour-enhancer"
+          }
+        ]
+      },
+      {
+        "text": "Sprinkler Mix (Topping): Spices & Condiments (67.8%) [Garlic, Chilli Flakes, Black Pepper Bits]",
+        "id": "seasoning",
+        "contains": [
+          {
+            "text": "Spices & Condiments (67.8%) [Garlic, Chilli Flakes, Black Pepper Bits]",
+            "id": "spices",
+            "contains": [
+              {
+                "text": "Garlic"
+              },
+              {
+                "text": "Chilli Flakes"
+              },
+              {
+                "text": "Black Pepper Bits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "dehydrated onion"
+      },
+      {
+        "text": "iodized salt"
+      },
+      {
+        "text": "flavour enhancer (635)",
+        "id": "flavour-enhancer"
+      },
+      {
+        "text": "acidity regulator (330)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "nature identical flavouring substances"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 456,
+      "proteinG": 9.2,
+      "carbsG": 64,
+      "totalSugarsG": 3.2,
+      "fatG": 19.2,
+      "satFatG": 10,
+      "sodiumMg": 1194,
+      "addedSugarsG": 1.6,
+      "transFatG": 0.12
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8902579103170",
+    "name": "Frooti Mango Drink",
+    "brand": "Frooti",
+    "category": "Beverages",
+    "netQuantity": {
+      "value": 600,
+      "unit": "ml"
+    },
+    "gtin": "8902579103170",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8902579103170",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Mango Pulp (11.2%)"
+      },
+      {
+        "text": "ACIDITY REGULATORS [INS 330, INS 331 (iii)]",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Nature - Identical Flavouring Substances (Mango)",
+        "contains": [
+          {
+            "text": "Mango"
+          }
+        ]
+      },
+      {
+        "text": "Stabilizers (Ins 466, Ins 415)",
+        "id": "stabiliser"
+      },
+      {
+        "text": "Preservative (Ins 211)",
+        "id": "preservative"
+      },
+      {
+        "text": "Antioxidant (Ins 300)",
+        "id": "antioxidant"
+      },
+      {
+        "text": "FOOD COLOUR (INS 110) AND ANTIFOAMING AGENT (INS 900a)",
+        "id": "colour",
+        "contains": [
+          {
+            "text": "INS 110) AND ANTIFOAMING AGENT (INS 900a",
+            "id": "antifoaming-agent"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100ml",
+      "energyKcal": 63,
+      "proteinG": 0,
+      "carbsG": 15.7,
+      "totalSugarsG": 15.6,
+      "fatG": 0,
+      "satFatG": 0,
+      "sodiumMg": 25,
+      "addedSugarsG": 14.2,
+      "fibreG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901764092206",
+    "name": "Maaza Mango Drink",
+    "brand": "Maaza",
+    "category": "Beverages",
+    "netQuantity": {
+      "value": 600,
+      "unit": "ml"
+    },
+    "gtin": "8901764092206",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901764092206",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Mango Pulp (19.5%)"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "ACIDITY REGULATORS (330, 331(iii))",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Antioxidant (300)",
+        "id": "antioxidant"
+      },
+      {
+        "text": "Preservative (202)",
+        "id": "preservative"
+      },
+      {
+        "text": "Colour (110)",
+        "id": "colour"
+      },
+      {
+        "text": "Mango Flavours (Natural, Nature-Identical & Artificial Flavouring Substances)",
+        "id": "flavouring"
+      }
+    ],
+    "nutrition": {
+      "basis": "100ml",
+      "energyKcal": 63,
+      "proteinG": 0,
+      "carbsG": 15.8,
+      "totalSugarsG": 14.9,
+      "fatG": 0,
+      "satFatG": 0,
+      "sodiumMg": 25,
+      "addedSugarsG": 13.3,
+      "fibreG": 0
+    },
+    "offers": [],
+    "notes": "Flavouring sub-list kept as one entry."
+  },
+  {
+    "id": "off-8901030831690",
+    "name": "Mixed Fruit Jam",
+    "brand": "Kissan",
+    "category": "Spreads",
+    "netQuantity": {
+      "value": 200,
+      "unit": "g"
+    },
+    "gtin": "8901030831690",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901030831690",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Mixed Fruit Pulp Blend - 60% (Papaya Pulp, Pear Pulp, Apple Juice, Banana Pulp, Pineapple Juice, Orange Juice, Mango Pulp, Grape Juice)",
+        "contains": [
+          {
+            "text": "Papaya Pulp"
+          },
+          {
+            "text": "Pear Pulp"
+          },
+          {
+            "text": "Apple Juice"
+          },
+          {
+            "text": "Banana Pulp"
+          },
+          {
+            "text": "Pineapple Juice"
+          },
+          {
+            "text": "Orange Juice"
+          },
+          {
+            "text": "Mango Pulp"
+          },
+          {
+            "text": "Grape Juice"
+          }
+        ]
+      },
+      {
+        "text": "Acidity Regulator E330",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Thickener E440",
+        "id": "thickener"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Vitamins & Mineral"
+      },
+      {
+        "text": "Preservative-E202",
+        "id": "preservative"
+      },
+      {
+        "text": "Natural Flavouring Substances"
+      },
+      {
+        "text": "Food Colour-E122",
+        "id": "colour"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 285,
+      "proteinG": 0.3,
+      "carbsG": 70.5,
+      "totalSugarsG": 68.1,
+      "fatG": 0.1,
+      "satFatG": 0,
+      "sodiumMg": 51,
+      "addedSugarsG": 50,
+      "fibreG": 0.8
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901044250197",
+    "name": "Mixed Fruit Jam",
+    "brand": "Mapro",
+    "category": "Spreads",
+    "netQuantity": {
+      "value": 500,
+      "unit": "g"
+    },
+    "gtin": "8901044250197",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901044250197",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Mix Fruit PULP (Papaya Pulp, Guava Pulp, Banana Pulp, Mango Pulp, Pineapple Pulp, Apple Pulp, Orange Juice, Strawberry Pulp)",
+        "contains": [
+          {
+            "text": "Papaya Pulp"
+          },
+          {
+            "text": "Guava Pulp"
+          },
+          {
+            "text": "Banana Pulp"
+          },
+          {
+            "text": "Mango Pulp"
+          },
+          {
+            "text": "Pineapple Pulp"
+          },
+          {
+            "text": "Apple Pulp"
+          },
+          {
+            "text": "Orange Juice"
+          },
+          {
+            "text": "Strawberry Pulp"
+          }
+        ]
+      },
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Acidity Regulator (INS-330)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Thickener (INS-440)",
+        "id": "thickener"
+      },
+      {
+        "text": "Preservative (INS-211)",
+        "id": "preservative"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 265,
+      "proteinG": 0.1,
+      "carbsG": 68,
+      "totalSugarsG": 67,
+      "fatG": 0,
+      "satFatG": 0,
+      "sodiumMg": 22,
+      "addedSugarsG": 58.33
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8906021123266",
+    "name": "Mixed Fruit Jam",
+    "brand": "Aachi",
+    "category": "Spreads",
+    "netQuantity": {
+      "value": 100,
+      "unit": "g"
+    },
+    "gtin": "8906021123266",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906021123266",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Mixed Fruit Pulp - (45%)"
+      },
+      {
+        "text": "Thickener - (INS 440)",
+        "id": "thickener"
+      },
+      {
+        "text": "Acidity Regulator - (INS 330)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Contains Permitted Class Ii Preservative (Ins 211)",
+        "id": "preservative"
+      },
+      {
+        "text": "Contains Permitted Synthetic Food Colour - (Ins 122) And Added Artificial Flavouring Substance - Mix Fruit",
+        "id": "colour"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 351,
+      "proteinG": 0.4,
+      "carbsG": 87.3,
+      "totalSugarsG": 54,
+      "fatG": 1,
+      "satFatG": 0.1,
+      "sodiumMg": 12,
+      "addedSugarsG": 54,
+      "transFatG": 0.1,
+      "cholesterolMg": 1
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8904063218414",
+    "name": "Bhujia (Cottonseed Oil)",
+    "brand": "Haldiram's",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 205,
+      "unit": "g"
+    },
+    "gtin": "8904063218414",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8904063218414",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Tepary Beans (Moth Dal) Flour"
+      },
+      {
+        "text": "Refined Cotton Seed Oil"
+      },
+      {
+        "text": "Bengal Gram Flour (Besan)",
+        "contains": [
+          {
+            "text": "Besan"
+          }
+        ]
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Red Chilli Powder"
+      },
+      {
+        "text": "Clove Powder"
+      },
+      {
+        "text": "Black Pepper"
+      },
+      {
+        "text": "Dried Ginger Powder"
+      },
+      {
+        "text": "Cardamom"
+      },
+      {
+        "text": "Bay Leaves"
+      },
+      {
+        "text": "Nutmeg"
+      },
+      {
+        "text": "Cinnamon"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 592,
+      "proteinG": 12.93,
+      "carbsG": 37.14,
+      "totalSugarsG": 0,
+      "fatG": 43.5,
+      "satFatG": 11.5,
+      "sodiumMg": 771,
+      "addedSugarsG": 0,
+      "transFatG": 0,
+      "fibreG": 4.85,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8904063200051",
+    "name": "Bhujia (Oil Blend)",
+    "brand": "Haldiram's",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 200,
+      "unit": "g"
+    },
+    "gtin": "8904063200051",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8904063200051",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Tepary Beans Flour"
+      },
+      {
+        "text": "Edible Vegetable Oil (Cotton Seed, Corn, Palmolein, Ground Nut and Rice Bran)",
+        "contains": [
+          {
+            "text": "Cotton Seed"
+          },
+          {
+            "text": "Corn"
+          },
+          {
+            "text": "Palmolein"
+          },
+          {
+            "text": "Ground Nut"
+          },
+          {
+            "text": "Rice Bran"
+          }
+        ]
+      },
+      {
+        "text": "Gram Pulse Flour"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Spices & Condiments (Red Chilli Powder, Black Pepper Powder, Ginger Powder, Clove Powder, Mace Powder, Nutmeg Powder and Cardamom Powder)",
+        "contains": [
+          {
+            "text": "Red Chilli Powder"
+          },
+          {
+            "text": "Black Pepper Powder"
+          },
+          {
+            "text": "Ginger Powder"
+          },
+          {
+            "text": "Clove Powder"
+          },
+          {
+            "text": "Mace Powder"
+          },
+          {
+            "text": "Nutmeg Powder"
+          },
+          {
+            "text": "Cardamom Powder"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 564,
+      "proteinG": 20,
+      "carbsG": 31,
+      "totalSugarsG": 0,
+      "fatG": 40,
+      "satFatG": 10,
+      "sodiumMg": 560,
+      "addedSugarsG": 0,
+      "fibreG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901414000117",
+    "name": "Bikaneri Bhujia",
+    "brand": "Bikano",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 40,
+      "unit": "g"
+    },
+    "gtin": "8901414000117",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901414000117",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Husked Dew Gram Flour (46%)"
+      },
+      {
+        "text": "Edible Vegetable Oil (contains one or more of the following: Palmolein Oil, Cottonseed Oil and Ricebran Oil)",
+        "contains": [
+          {
+            "text": "Palmolein Oil"
+          },
+          {
+            "text": "Cottonseed Oil"
+          },
+          {
+            "text": "Ricebran Oil"
+          }
+        ]
+      },
+      {
+        "text": "Chickpea Flour"
+      },
+      {
+        "text": "Iodized Salt"
+      },
+      {
+        "text": "Mixed Spices (Red Chilly Powder, Black Pepper Powder, Clove Powder, Dry Ginger Powder, Long Pepper Powder, Mace Powder, Fennel Powder, Nutmeg Powder, Cardamom Powder, Asafoetida)",
+        "contains": [
+          {
+            "text": "Red Chilly Powder"
+          },
+          {
+            "text": "Black Pepper Powder"
+          },
+          {
+            "text": "Clove Powder"
+          },
+          {
+            "text": "Dry Ginger Powder"
+          },
+          {
+            "text": "Long Pepper Powder"
+          },
+          {
+            "text": "Mace Powder"
+          },
+          {
+            "text": "Fennel Powder"
+          },
+          {
+            "text": "Nutmeg Powder"
+          },
+          {
+            "text": "Cardamom Powder"
+          },
+          {
+            "text": "Asafoetida"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 610,
+      "proteinG": 13.5,
+      "carbsG": 33.4,
+      "totalSugarsG": 0,
+      "fatG": 46.9,
+      "satFatG": 11.9,
+      "sodiumMg": 1070,
+      "addedSugarsG": 0,
+      "transFatG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901491208291",
+    "name": "Bikaneri Bhujia",
+    "brand": "Kurkure",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 18,
+      "unit": "g"
+    },
+    "gtin": "8901491208291",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901491208291",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Edible Vegetable Oil (Rice Brand Oil)",
+        "contains": [
+          {
+            "text": "Rice Brand Oil"
+          }
+        ]
+      },
+      {
+        "text": "Moth Dal Flour (44%)"
+      },
+      {
+        "text": "Besan"
+      },
+      {
+        "text": "Salt"
+      },
+      {
+        "text": "Spices & Condiments (Chilli Powder, Garam Masala, Clove Powder, Black Pepper Seeds and Powder, Coriander Seeds and Powder, Ajwain Seeds and Powder, Fennel Seeds and Powder …)",
+        "id": "spices",
+        "contains": [
+          {
+            "text": "Chilli Powder"
+          },
+          {
+            "text": "Garam Masala"
+          },
+          {
+            "text": "Clove Powder"
+          },
+          {
+            "text": "Black Pepper Seeds and Powder"
+          },
+          {
+            "text": "Coriander Seeds and Powder"
+          },
+          {
+            "text": "Ajwai Seeds and Powder"
+          },
+          {
+            "text": "Fennel Seeds and Powder"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 627,
+      "proteinG": 11.8,
+      "carbsG": 33.5,
+      "totalSugarsG": 1,
+      "fatG": 49.5,
+      "satFatG": 11.7,
+      "sodiumMg": 1038,
+      "addedSugarsG": 0,
+      "transFatG": 0.1
+    },
+    "offers": [],
+    "notes": "OFF ingredient text is truncated after the spice list."
+  },
+  {
+    "id": "off-8906043192417",
+    "name": "Aloo Bhujia",
+    "brand": "Pramod",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 35,
+      "unit": "g"
+    },
+    "gtin": "8906043192417",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906043192417",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Gram Flour (22%)"
+      },
+      {
+        "text": "Edible Vegetable Oil (Palmolein Oil, Corn Oil)",
+        "contains": [
+          {
+            "text": "Palmolein Oil"
+          },
+          {
+            "text": "Corn Oil"
+          }
+        ]
+      },
+      {
+        "text": "Potato Flakes (13%)"
+      },
+      {
+        "text": "Maize Starch (6%)"
+      },
+      {
+        "text": "Tepary Beans Flour"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Refined Sugar"
+      },
+      {
+        "text": "Spices & Condiments (Chilli, Cumin, Ginger, Turmeric, Clove, Cinnamon Powder)",
+        "contains": [
+          {
+            "text": "Chilli"
+          },
+          {
+            "text": "Cumin"
+          },
+          {
+            "text": "Ginger"
+          },
+          {
+            "text": "Turmeric"
+          },
+          {
+            "text": "Clove"
+          },
+          {
+            "text": "Cinnamon Powder"
+          }
+        ]
+      },
+      {
+        "text": "Onion"
+      },
+      {
+        "text": "Garlic"
+      },
+      {
+        "text": "Dried Mango Powder"
+      },
+      {
+        "text": "Asafoetida"
+      },
+      {
+        "text": "Maltodextrin"
+      },
+      {
+        "text": "Acidity Regulator (INS 330)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Hydrolised Vegetable Protein"
+      },
+      {
+        "text": "Yeast Extract Powder"
+      },
+      {
+        "text": "Mint"
+      },
+      {
+        "text": "Methi Leaf"
+      },
+      {
+        "text": "Flavour Enhancer (INS 627,631)",
+        "id": "flavour-enhancer"
+      },
+      {
+        "text": "Anticaking Agent (INS 551)",
+        "id": "anticaking-agent"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 565,
+      "proteinG": 5.3,
+      "carbsG": 50.7,
+      "totalSugarsG": 3.1,
+      "fatG": 37.9,
+      "satFatG": 16.3,
+      "sodiumMg": 859,
+      "addedSugarsG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8906210070029",
+    "name": "Millet Bhujia",
+    "brand": "Eat Better Co",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 40,
+      "unit": "g"
+    },
+    "gtin": "8906210070029",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906210070029",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Flour Mix [Chana Dal, Jowar (8.5%), Rice, Ragi (3%)]",
+        "contains": [
+          {
+            "text": "Chana Dal"
+          },
+          {
+            "text": "Jowar"
+          },
+          {
+            "text": "Rice"
+          },
+          {
+            "text": "Ragi"
+          }
+        ]
+      },
+      {
+        "text": "Seasoning [Iodised Salt, Sugar, White Dextrin, Onion Powder, Mint Leaves, Coriander Powder, Red Chilli Powder, Garlic Powder, Turmeric Powder, Mango Powder, Spices & Condiments, Citric Acid (INS 330), Rice Bran Oil …]",
+        "id": "seasoning",
+        "contains": [
+          {
+            "text": "Iodised Salt"
+          },
+          {
+            "text": "Sugar"
+          },
+          {
+            "text": "White Dextrin"
+          },
+          {
+            "text": "Onion Powder"
+          },
+          {
+            "text": "Mint Leaves"
+          },
+          {
+            "text": "Coriander Powder"
+          },
+          {
+            "text": "Red Chilli Powder"
+          },
+          {
+            "text": "Garlic Powder"
+          },
+          {
+            "text": "Turmeric Powder"
+          },
+          {
+            "text": "Mango Powder"
+          },
+          {
+            "text": "Spices & Condiments"
+          },
+          {
+            "text": "Citric Acid (INS 330)",
+            "id": "acidity-regulator"
+          },
+          {
+            "text": "Rice Bran Oil"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 447,
+      "proteinG": 13.24,
+      "carbsG": 71.63,
+      "totalSugarsG": 4.45,
+      "fatG": 11.91,
+      "satFatG": 4.6,
+      "sodiumMg": 718,
+      "addedSugarsG": 1.8,
+      "fibreG": 8.27,
+      "cholesterolMg": 0
+    },
+    "offers": [],
+    "notes": "OFF ingredient text is truncated inside the seasoning list."
+  },
+  {
+    "id": "off-8904063240279",
+    "name": "Aloo Bhujia",
+    "brand": "Haldiram's",
+    "category": "Snacks",
+    "netQuantity": {
+      "value": 1000,
+      "unit": "g"
+    },
+    "gtin": "8904063240279",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8904063240279",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Potatoes"
+      },
+      {
+        "text": "Vegetable Oil"
+      },
+      {
+        "text": "Chickpeas Flour"
+      },
+      {
+        "text": "Tepary Beans Flour"
+      },
+      {
+        "text": "Rice"
+      },
+      {
+        "text": "Potato Starch"
+      },
+      {
+        "text": "Salt"
+      },
+      {
+        "text": "Coriander Powder"
+      },
+      {
+        "text": "Cumin Powder"
+      },
+      {
+        "text": "Mango Powder"
+      },
+      {
+        "text": "Garlic Powder"
+      },
+      {
+        "text": "Onion Powder"
+      },
+      {
+        "text": "Lemon Powder"
+      },
+      {
+        "text": "Red Chilli Powder"
+      },
+      {
+        "text": "Turmeric Powder"
+      },
+      {
+        "text": "Mint Leaves Powder"
+      },
+      {
+        "text": "Citric Acid Powder"
+      },
+      {
+        "text": "Silicon Dioxide"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 600,
+      "proteinG": 11.43,
+      "carbsG": 42.86,
+      "totalSugarsG": 2.86,
+      "fatG": 42.86,
+      "satFatG": 14.29,
+      "sodiumMg": 857,
+      "fibreG": 5.71
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901063344617",
+    "name": "Atta Bread",
+    "brand": "Britannia",
+    "category": "Breads",
+    "netQuantity": {
+      "value": 400,
+      "unit": "g"
+    },
+    "gtin": "8901063344617",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901063344617",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Wheat Flour (atta) (38%)",
+        "contains": [
+          {
+            "text": "atta"
+          }
+        ]
+      },
+      {
+        "text": "Refined Wheat Flour (maida)",
+        "contains": [
+          {
+            "text": "maida"
+          }
+        ]
+      },
+      {
+        "text": "Yeast"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Vital Gluten"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Refined Palmolein Oil"
+      },
+      {
+        "text": "Colour (150a)",
+        "id": "colour"
+      },
+      {
+        "text": "Preservative (282)",
+        "id": "preservative"
+      },
+      {
+        "text": "Emulsifier (472)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "Improver[1100(i)]",
+        "id": "flour-treatment-agent"
+      },
+      {
+        "text": "Acidity Regulator (260)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Vitamins And Flour Treatment Agent (510)",
+        "id": "flour-treatment-agent"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 246,
+      "proteinG": 8.6,
+      "carbsG": 50.7,
+      "totalSugarsG": 1.9,
+      "fatG": 1.7,
+      "satFatG": 0.6,
+      "sodiumMg": 561,
+      "addedSugarsG": 1.8,
+      "transFatG": 0,
+      "fibreG": 3,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901058005233",
+    "name": "KitKat",
+    "brand": "Nestlé",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 11.9,
+      "unit": "g"
+    },
+    "gtin": "8901058005233",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901058005233",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Milk Solids"
+      },
+      {
+        "text": "Fractionated vegetable Fat"
+      },
+      {
+        "text": "Hydrogenated Vegetable fats"
+      },
+      {
+        "text": "Refined Wheat flour (Maida)",
+        "contains": [
+          {
+            "text": "Maida"
+          }
+        ]
+      },
+      {
+        "text": "Cocoa solids (4.5%)"
+      },
+      {
+        "text": "Emulsifier (Soya lecithin)",
+        "id": "emulsifier",
+        "contains": [
+          {
+            "text": "Soya lecithin"
+          }
+        ]
+      },
+      {
+        "text": "Yeast"
+      },
+      {
+        "text": "Raising agent",
+        "id": "raising-agent"
+      },
+      {
+        "text": "Artificial flavouring substance (vanilla)",
+        "contains": [
+          {
+            "text": "vanilla"
+          }
+        ]
+      },
+      {
+        "text": "Iodised salt"
+      },
+      {
+        "text": "Flour treatment agent (516)",
+        "id": "flour-treatment-agent"
+      },
+      {
+        "text": "Nature Identical flavoring substance"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 438,
+      "proteinG": 6.4,
+      "carbsG": 47.4,
+      "totalSugarsG": 35.1,
+      "fatG": 24.8,
+      "satFatG": 24.5,
+      "sodiumMg": 97,
+      "addedSugarsG": 28.9,
+      "transFatG": 0.04,
+      "fibreG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901262070454",
+    "name": "Dark Chocolate",
+    "brand": "Amul",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 40,
+      "unit": "g"
+    },
+    "gtin": "8901262070454",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901262070454",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Cocoa Solids"
+      },
+      {
+        "text": "Cocoa Butter"
+      },
+      {
+        "text": "Permitted Emulsifiers (E322, E476)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "Artificial Flavouring Substances (Cocoa, Vanilla)",
+        "contains": [
+          {
+            "text": "Cocoa"
+          },
+          {
+            "text": "Vanilla"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 521,
+      "proteinG": 6.4,
+      "carbsG": 51.4,
+      "totalSugarsG": 42,
+      "fatG": 33.1,
+      "satFatG": 18.6,
+      "sodiumMg": 38,
+      "addedSugarsG": 43,
+      "transFatG": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901262070546",
+    "name": "Chocominis",
+    "brand": "Amul",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 250,
+      "unit": "g"
+    },
+    "gtin": "8901262070546",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901262070546",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "hydrogenated edible vegetable oil (palm kernel oil)",
+        "contains": [
+          {
+            "text": "palm kernel oil"
+          }
+        ]
+      },
+      {
+        "text": "milk solids"
+      },
+      {
+        "text": "cocoa solids"
+      },
+      {
+        "text": "emulsifiers (492, 322)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "artificial flavouring substances (cocoa, vanilla)",
+        "contains": [
+          {
+            "text": "cocoa"
+          },
+          {
+            "text": "vanilla"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 526,
+      "proteinG": 5.3,
+      "carbsG": 61.1,
+      "totalSugarsG": 56.6,
+      "fatG": 29.3,
+      "satFatG": 28.3,
+      "sodiumMg": 60,
+      "addedSugarsG": 51,
+      "transFatG": 0.1,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901262071864",
+    "name": "99% Cacao Ultimate Dark Chocolate",
+    "brand": "Amul",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 125,
+      "unit": "g"
+    },
+    "gtin": "8901262071864",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901262071864",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Cocoa solids"
+      },
+      {
+        "text": "emulsifiers (322,476)",
+        "id": "emulsifier"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 552,
+      "proteinG": 14.7,
+      "carbsG": 28.4,
+      "totalSugarsG": 1.2,
+      "fatG": 40.8,
+      "satFatG": 23.1,
+      "sodiumMg": 60,
+      "addedSugarsG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901262071048",
+    "name": "Sugar Free Chocolate",
+    "brand": "Amul",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 150,
+      "unit": "g"
+    },
+    "gtin": "8901262071048",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901262071048",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Cocoa solids"
+      },
+      {
+        "text": "maltitol"
+      },
+      {
+        "text": "cocoa butter"
+      },
+      {
+        "text": "emulsifiers (322, 476)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "artificial flavouring substances (cocoa, vanilla)",
+        "contains": [
+          {
+            "text": "cocoa"
+          },
+          {
+            "text": "vanilla"
+          }
+        ]
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 558,
+      "proteinG": 6,
+      "carbsG": 56.7,
+      "totalSugarsG": 0.5,
+      "fatG": 33.8,
+      "satFatG": 20.7,
+      "sodiumMg": 38,
+      "addedSugarsG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901058861921",
+    "name": "Milkybar",
+    "brand": "Nestlé",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 42,
+      "unit": "g"
+    },
+    "gtin": "8901058861921",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901058861921",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Milk solids (35%)"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Hydrogenated vegetable fats"
+      },
+      {
+        "text": "Fractionated vegetable fat"
+      },
+      {
+        "text": "Emulsifier (Soya lecithin)",
+        "id": "emulsifier",
+        "contains": [
+          {
+            "text": "Soya lecithin"
+          }
+        ]
+      },
+      {
+        "text": "Nature-Identical flavouring substance"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 524,
+      "proteinG": 11.1,
+      "carbsG": 50.1,
+      "totalSugarsG": 40.9,
+      "fatG": 30,
+      "satFatG": 28.7,
+      "sodiumMg": 117,
+      "addedSugarsG": 33.9,
+      "transFatG": 0.09
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8906002484003",
+    "name": "Snickers",
+    "brand": "Mars",
+    "category": "Chocolates",
+    "netQuantity": {
+      "value": 12,
+      "unit": "g"
+    },
+    "gtin": "8906002484003",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8906002484003",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Milk Solids"
+      },
+      {
+        "text": "Cocoa Butter"
+      },
+      {
+        "text": "Cocoa Solids"
+      },
+      {
+        "text": "Edible vegetable fats < 5% (Sal fat, Palm oil)",
+        "contains": [
+          {
+            "text": "Sal fat"
+          },
+          {
+            "text": "Palm oil"
+          }
+        ]
+      },
+      {
+        "text": "Dextrose"
+      },
+      {
+        "text": "Emulsifier (E322)",
+        "id": "emulsifier"
+      },
+      {
+        "text": "Liquid Glucose"
+      },
+      {
+        "text": "Peanuts (14%)"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Hydrogenated vegetable oil (Palm oil)",
+        "contains": [
+          {
+            "text": "Palm oil"
+          }
+        ]
+      },
+      {
+        "text": "Milk Solids"
+      },
+      {
+        "text": "Iodized Salt"
+      },
+      {
+        "text": "Cocoa Butter"
+      },
+      {
+        "text": "Cocoa Solids"
+      },
+      {
+        "text": "Edible vegetable fats < 5% (Sal fat, Palm oil)",
+        "contains": [
+          {
+            "text": "Sal fat"
+          },
+          {
+            "text": "Palm oil"
+          }
+        ]
+      },
+      {
+        "text": "Dextrose"
+      },
+      {
+        "text": "Emulsifier (E322)",
+        "id": "emulsifier"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 477,
+      "proteinG": 7.2,
+      "carbsG": 61,
+      "totalSugarsG": 55.9,
+      "fatG": 22.65,
+      "satFatG": 10.2,
+      "sodiumMg": 231,
+      "addedSugarsG": 50.3,
+      "transFatG": 0.11,
+      "cholesterolMg": 5.58
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901030902932",
+    "name": "Fresh Tomato Ketchup",
+    "brand": "Kissan",
+    "category": "Sauces",
+    "netQuantity": {
+      "value": 850,
+      "unit": "g"
+    },
+    "gtin": "8901030902932",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901030902932",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Tomato Paste (28%)"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Iodised Salt Acidity Regulator-E260",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Stabilizers-E1422, E415",
+        "id": "stabiliser"
+      },
+      {
+        "text": "Preservative-E211",
+        "id": "preservative"
+      },
+      {
+        "text": "Onion Powder"
+      },
+      {
+        "text": "Garlic Powder"
+      },
+      {
+        "text": "Spices And Condiments"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 133,
+      "proteinG": 1.33,
+      "carbsG": 30.67,
+      "totalSugarsG": 26,
+      "fatG": 0.67,
+      "satFatG": 0,
+      "sodiumMg": 378667,
+      "addedSugarsG": 0,
+      "fibreG": 0.67
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901058016222",
+    "name": "Rich Tomato Ketchup",
+    "brand": "Maggi",
+    "category": "Sauces",
+    "netQuantity": {
+      "value": 75,
+      "unit": "g"
+    },
+    "gtin": "8901058016222",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901058016222",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Tomato paste (24.5%)"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Iodized salt"
+      },
+      {
+        "text": "Thickeners (E1422 & E415)",
+        "id": "thickener"
+      },
+      {
+        "text": "Acidity regulator (260)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Dehydrated onion"
+      },
+      {
+        "text": "Dried garlic"
+      },
+      {
+        "text": "Preservative (211)",
+        "id": "preservative"
+      },
+      {
+        "text": "Mixed spices"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 76,
+      "proteinG": 0.7,
+      "carbsG": 18.2,
+      "totalSugarsG": 17.2,
+      "fatG": 0,
+      "satFatG": 0,
+      "sodiumMg": 442,
+      "addedSugarsG": 15.1
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901030877131",
+    "name": "Real Mayonnaise",
+    "brand": "Hellmann's",
+    "category": "Sauces",
+    "netQuantity": {
+      "value": 85,
+      "unit": "g"
+    },
+    "gtin": "8901030877131",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901030877131",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Refined Soybean Oil (Fortified with Vitamin A & D)",
+        "id": "soybean-oil",
+        "contains": [
+          {
+            "text": "Fortified with Vitamin A & D",
+            "id": "vitamins"
+          }
+        ]
+      },
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Thickeners-E 1442, E 1450",
+        "id": "thickener"
+      },
+      {
+        "text": "Natural Vinegar"
+      },
+      {
+        "text": "iodised Salt"
+      },
+      {
+        "text": "Spices & Condiments"
+      },
+      {
+        "text": "Lemon Juice Concentrate"
+      },
+      {
+        "text": "Preservative-E 202",
+        "id": "preservative"
+      },
+      {
+        "text": "Nature Identical and Natural Flavouring Substances"
+      },
+      {
+        "text": "Sequestrant-E 385",
+        "id": "sequestrant"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 500,
+      "proteinG": 0,
+      "carbsG": 6.6,
+      "totalSugarsG": 4,
+      "fatG": 52.6,
+      "satFatG": 8.4,
+      "sodiumMg": 722,
+      "addedSugarsG": 4,
+      "transFatG": 0.5,
+      "fibreG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  },
+  {
+    "id": "off-8901595863013",
+    "name": "Schezwan Chutney",
+    "brand": "Ching's",
+    "category": "Sauces",
+    "netQuantity": {
+      "value": 30,
+      "unit": "g"
+    },
+    "gtin": "8901595863013",
+    "provenance": {
+      "source": "openfoodfacts",
+      "url": "https://world.openfoodfacts.org/product/8901595863013",
+      "fetchedAt": "2026-12-01"
+    },
+    "ingredients": [
+      {
+        "text": "Water"
+      },
+      {
+        "text": "Sunflower Oil"
+      },
+      {
+        "text": "Sugar"
+      },
+      {
+        "text": "Iodised Salt"
+      },
+      {
+        "text": "Chilli"
+      },
+      {
+        "text": "Corn Starch"
+      },
+      {
+        "text": "Garlic"
+      },
+      {
+        "text": "Onion"
+      },
+      {
+        "text": "Ginger"
+      },
+      {
+        "text": "Thickener (INS 1422)",
+        "id": "thickener"
+      },
+      {
+        "text": "Flavour Enhancer (INS 635)",
+        "id": "flavour-enhancer"
+      },
+      {
+        "text": "Acidity Regulator (INS 260)",
+        "id": "acidity-regulator"
+      },
+      {
+        "text": "Spices (White Pepper, Schezwan Pepper)",
+        "contains": [
+          {
+            "text": "White Pepper"
+          },
+          {
+            "text": "Schezwan Pepper"
+          }
+        ]
+      },
+      {
+        "text": "Preservatives (INS 202, INS 211)",
+        "id": "preservative"
+      },
+      {
+        "text": "Celery"
+      },
+      {
+        "text": "Soy Sauce Powder (Soybean, Wheat, Salt)",
+        "contains": [
+          {
+            "text": "Soybean"
+          },
+          {
+            "text": "Wheat"
+          },
+          {
+            "text": "Salt"
+          }
+        ]
+      },
+      {
+        "text": "Natural Flavouring Substances"
+      }
+    ],
+    "nutrition": {
+      "basis": "100g",
+      "energyKcal": 176,
+      "proteinG": 2.2,
+      "carbsG": 16.7,
+      "totalSugarsG": 8,
+      "fatG": 11.2,
+      "satFatG": 3.8,
+      "sodiumMg": 2260,
+      "addedSugarsG": 7.6,
+      "transFatG": 0,
+      "cholesterolMg": 0
+    },
+    "offers": []
+  }
+]
