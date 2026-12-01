@@ -27,7 +27,7 @@ The interface SHALL provide an ingredient input with suggestions and a clear way
 - **THEN** the chip disappears and the results update
 
 ### Requirement: Results list
-The interface SHALL show the number of matching products and a list of matching products. Each result SHALL show the product name, brand, net quantity, and price (or "price unavailable"). When the exclude list is not empty, each result SHALL show that it is free of the excluded terms. Results SHALL update as soon as filters change, without a page reload.
+The interface SHALL show the number of matching products and a list of matching products. Each result SHALL show the product name, brand, net quantity, and price (or "price unavailable"). When the exclude list is not empty, each result SHALL show that its label lists none of the excluded terms, worded so it does not read as a guarantee (for example "No palm oil listed"). Results SHALL update as soon as filters change, without a page reload.
 
 #### Scenario: Result count
 - **WHEN** 7 products match the current filters
@@ -35,7 +35,7 @@ The interface SHALL show the number of matching products and a list of matching 
 
 #### Scenario: Free-of indicator
 - **WHEN** the exclude list is ["palm oil"]
-- **THEN** each result shows that it is free of palm oil
+- **THEN** each result shows "No palm oil listed" (or equivalent wording that refers to the label)
 
 #### Scenario: Empty results guidance
 - **WHEN** no products match
@@ -70,6 +70,13 @@ The nutrition table SHALL state its reference amount (per 100 g or per 100 ml) a
 #### Scenario: Unknown nutrient
 - **WHEN** a product's dietary fibre is unknown
 - **THEN** the dietary fibre row shows "—"
+
+### Requirement: Data disclaimer and attribution
+Every view SHALL show a footer stating that product data is sample data that may not match current packs, and crediting Open Food Facts with a link and its licence (ODbL).
+
+#### Scenario: Footer credit
+- **WHEN** the user views the results or a product detail
+- **THEN** the footer shows the sample-data disclaimer and a link crediting Open Food Facts
 
 ### Requirement: Accessibility basics
 All interactive elements SHALL be operable by keyboard and SHALL have accessible names. Include and exclude chips SHALL tell the two apart by text or icon as well as by color. The result count SHALL be announced to assistive technology when it changes.
