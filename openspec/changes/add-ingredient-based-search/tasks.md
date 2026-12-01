@@ -28,22 +28,22 @@
 ## 4. UI: app shell, routing, and state
 
 - [ ] 4.1 Set up hash routing (`#/` results, `#/p/:id` detail) and a catalog provider that loads the source, validates it, indexes products, and logs dropped records; verify in the browser that both routes render placeholder content
-- [ ] 4.2 Implement a filter-state hook that reads and writes the hash query string (with `replace` on edits) and verify a component test: changing filters updates the URL, and loading a URL restores filters with unknown terms ignored
+- [x] 4.2 Implement a filter-state hook that reads and writes the hash query string (with `replace` on edits) and verify a component test: changing filters updates the URL, and loading a URL restores filters with unknown terms ignored
 - [ ] 4.3 Add base CSS (custom properties, mobile-first breakpoints at 768/1200 px, 44 px minimum touch targets, footer with sample-data disclaimer and Open Food Facts/ODbL credit link) and verify at 320 px in browser devtools that there is no horizontal scroll
 
 ## 5. UI: filter builder
 
-- [ ] 5.1 Build the ingredient combobox (ARIA combobox pattern, arrow keys and Enter, group badge, matched-synonym hint, included/excluded state, "no matching ingredient" message) and verify component tests for keyboard-only selection and the unknown-term message
-- [ ] 5.2 Add the Include/Exclude segmented control (default Exclude) wired to the filter operations, and verify a test where picking "Palm oil" with Exclude adds an exclude chip and updates the results
-- [ ] 5.3 Build the chip lists (Include "+" and Exclude "−" glyphs plus color, accessible remove buttons, "Clear all") and verify tests for removing one chip and clearing all; check the chips are still distinguishable in grayscale
+- [x] 5.1 Build the ingredient combobox (ARIA combobox pattern, arrow keys and Enter, group badge, matched-synonym hint, included/excluded state, "no matching ingredient" message) and verify component tests for keyboard-only selection and the unknown-term message
+- [x] 5.2 Add the Include/Exclude segmented control (default Exclude) wired to the filter operations, and verify a test where picking "Palm oil" with Exclude adds an exclude chip and updates the results
+- [x] 5.3 Build the chip lists (Include "+" and Exclude "−" glyphs plus color, accessible remove buttons, "Clear all") and verify tests for removing one chip and clearing all; check the chips are still distinguishable in grayscale
 
 ## 6. UI: results and product detail
 
-- [ ] 6.1 Build the results view: `aria-live` count, product cards (name, brand, net quantity, lowest available price or "Price unavailable", "No <term> listed" badges when the exclude list is not empty), responsive 1/2/3-column grid; verify component tests for the count text and the "No palm oil listed" badge
-- [ ] 6.2 Build the empty state that names the active filters and has a clear-all action, and verify a test with filters that match nothing
-- [ ] 6.3 Build the product detail view: header info, offers (or "Price unavailable"), barcode and "View on Open Food Facts" link, ingredient list in label order with nested sub-ingredients, included-term highlighting; links carry the current query string; verify tests for highlighting and for back navigation keeping the filters
-- [ ] 6.4 Build the nutrition table ("per 100 g"/"per 100 ml" header, units, "—" for unknown) and verify tests for a beverage basis and an unknown-fibre product
-- [ ] 6.5 Add the "Product not found" view for unknown ids with a link back to search, and verify with a test
+- [x] 6.1 Build the results view: `aria-live` count, product cards (name, brand, net quantity, lowest available price or "Price unavailable", "No <term> listed" badges when the exclude list is not empty), responsive 1/2/3-column grid; verify component tests for the count text and the "No palm oil listed" badge
+- [x] 6.2 Build the empty state that names the active filters and has a clear-all action, and verify a test with filters that match nothing
+- [x] 6.3 Build the product detail view: header info, offers (or "Price unavailable"), barcode and "View on Open Food Facts" link, ingredient list in label order with nested sub-ingredients, included-term highlighting; links carry the current query string; verify tests for highlighting and for back navigation keeping the filters
+- [x] 6.4 Build the nutrition table ("per 100 g"/"per 100 ml" header, units, "—" for unknown) and verify tests for a beverage basis and an unknown-fibre product
+- [x] 6.5 Add the "Product not found" view for unknown ids with a link back to search, and verify with a test
 
 ## 7. Verification
 
