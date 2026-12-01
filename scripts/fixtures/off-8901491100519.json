@@ -1,0 +1,26 @@
+{
+  "code": "8901491100519",
+  "product_name": "Kurkure",
+  "brands": "Kurkure",
+  "quantity": "78 g",
+  "ingredients_text_en": "Cereal Products (66%) (Rice Meal (43.5%), Corn Meal (23%)), Edible Vegetable Oil (Palmolein),*Seasoning (~Spices and Condiments, lodised Salt, Sugar, Flavour (Natural and Nature Identical Flavouring Substances), Black Salt, Tomato Powder, Acidity Regulators (330, 296, 334), Colour(160c), Maltodextrin) , Gram Meal (0.5%).",
+  "ingredients_text": "Cereal Products (66%) (Rice Meal (43.5%), Corn Meal (23%)), Edible Vegetable Oil (Palmolein),*Seasoning (~Spices and Condiments, lodised Salt, Sugar, Flavour (Natural and Nature Identical Flavouring Substances), Black Salt, Tomato Powder, Acidity Regulators (330, 296, 334), Colour(160c), Maltodextrin) , Gram Meal (0.5%).",
+  "nutriments": {
+    "added-sugars_100g": 0.8,
+    "carbohydrates_100g": 57.7,
+    "energy-kcal_100g": 557,
+    "energy-kj_100g": 2329.8,
+    "energy_100g": 2329.8,
+    "fat_100g": 33.7,
+    "fiber_100g": 0,
+    "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0.99,
+    "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0.99,
+    "nova-group_100g": 4,
+    "proteins_100g": 6,
+    "salt_100g": 1.99,
+    "saturated-fat_100g": 7.7,
+    "sodium_100g": 0.796,
+    "sugars_100g": 2.2,
+    "trans-fat_100g": 0.1
+  }
+}

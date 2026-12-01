@@ -1,0 +1,25 @@
+{
+  "code": "8901262070454",
+  "product_name": "Amul Dark Chocolate",
+  "brands": "Amul",
+  "quantity": "40g",
+  "ingredients_text_en": "SUGAR, COCOA SOLIDS, COCOA BUTTER, PERMITTED EMULSIFIERS (E322, E476), ARTIFICIAL FLAVOURING SUBSTANCES (COCOA, VANILLA)",
+  "ingredients_text": "SUGAR, COCOA SOLIDS, COCOA BUTTER, PERMITTED EMULSIFIERS (E322, E476), ARTIFICIAL FLAVOURING SUBSTANCES (COCOA, VANILLA)",
+  "nutriments": {
+    "added-sugars_100g": 43,
+    "carbohydrates_100g": 51.4,
+    "energy-kcal_100g": 521,
+    "energy-kj_100g": 2207.3,
+    "energy_100g": 2207.3,
+    "fat_100g": 33.1,
+    "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+    "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+    "nova-group_100g": 4,
+    "proteins_100g": 6.4,
+    "salt_100g": 0.095,
+    "saturated-fat_100g": 18.6,
+    "sodium_100g": 0.038,
+    "sugars_100g": 42,
+    "trans-fat_100g": 0
+  }
+}

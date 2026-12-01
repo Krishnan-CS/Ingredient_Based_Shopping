@@ -1,0 +1,27 @@
+{
+  "code": "8906010500016",
+  "product_name": "Simply Salted",
+  "brands": "Balaji Wafers",
+  "quantity": "30 g",
+  "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+  "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+  "nutriments": {
+    "added-sugars_100g": 0,
+    "carbohydrates_100g": 53.4,
+    "cholesterol_100g": 0.001,
+    "energy-kcal_100g": 554,
+    "energy-kj_100g": 2313.6,
+    "energy_100g": 2313.6,
+    "fat_100g": 32.9,
+    "fiber_100g": 7.2,
+    "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+    "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+    "nova-group_100g": 3,
+    "proteins_100g": 7.7,
+    "salt_100g": 0.9625,
+    "saturated-fat_100g": 15.7,
+    "sodium_100g": 0.385,
+    "sugars_100g": 0.8,
+    "trans-fat_100g": 0.1
+  }
+}
