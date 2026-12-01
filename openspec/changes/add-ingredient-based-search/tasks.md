@@ -1,20 +1,20 @@
 ## 1. Project setup
 
-- [ ] 1.1 Scaffold a Vite + React + TypeScript app at the repo root (strict TS) and verify `npm run dev` serves the default page and `npm run build` succeeds
-- [ ] 1.2 Add Vitest, React Testing Library, jsdom, Zod, and tsx; add `test`, `lint`, `typecheck`, and `import:off` npm scripts; verify `npm test` runs a placeholder test green
-- [ ] 1.3 Create the `src/domain`, `src/sources`, `src/data`, `src/ui` layout from design.md and verify `src/domain` has no React imports (lint rule or a test that greps imports)
+- [x] 1.1 Scaffold a Vite + React + TypeScript app at the repo root (strict TS) and verify `npm run dev` serves the default page and `npm run build` succeeds
+- [x] 1.2 Add Vitest, React Testing Library, jsdom, Zod, and tsx; add `test`, `lint`, `typecheck`, and `import:off` npm scripts; verify `npm test` runs a placeholder test green
+- [x] 1.3 Create the `src/domain`, `src/sources`, `src/data`, `src/ui` layout from design.md and verify `src/domain` has no React imports (lint rule or a test that greps imports)
 
 ## 2. Domain model and validation
 
-- [ ] 2.1 Define types in `domain/types.ts` (Product with optional `gtin` and `provenance`, IngredientEntry with nested `contains`, Nutrition with basis, Offer, Vocabulary, IngredientGroup, Term) and verify `npm run typecheck` passes
-- [ ] 2.2 Implement `normalize()` and verify unit tests cover case, surrounding whitespace, hyphens/punctuation, and diacritics ("  PALM OIL ", "Palm-Oil" → same)
-- [ ] 2.3 Implement the vocabulary builder (normalized name/synonym → id, shared slug namespace for ingredients and groups) and verify tests for synonym lookup ("Maida" → refined-wheat-flour), ambiguous-synonym error, and duplicate-slug error
-- [ ] 2.4 Implement the Zod catalog schemas and `validateCatalog()` returning valid products plus errors, and verify tests for: empty ingredients, duplicate product id, unresolved ingredient text, missing required nutrient, optional nutrient left unknown (not 0), product with no offers accepted
-- [ ] 2.5 Implement composition indexing (flatten `contains` recursively, add group slugs) and verify tests for sub-ingredient containment and group membership (jaggery → added-sugars)
-- [ ] 2.6 Implement the include/exclude predicate as composable predicates, and verify tests for every ingredient-search › Include and exclude filtering scenario (no filters, include-all, exclude-any, combined, sub-ingredient exclude, synonym exclude, no matches)
-- [ ] 2.7 Implement filter-list operations (add to include/exclude with move-between-lists, dedupe, remove one, clear all) and verify tests for the ingredient-search › Terms cannot be in both lists and Clear filters scenarios
-- [ ] 2.8 Implement `suggest()` (prefix-of-any-word over names and synonyms, dedupe to canonical term, ranking per design, limit 8, group flag, current include/exclude state) and verify tests for "maid", "sug", "palm" with palm oil already excluded, and "unobtainium"
-- [ ] 2.9 Implement `urlState` parse/serialize (`in=`, `ex=` comma-separated slugs, unknown slugs dropped, a slug in both lists resolved to one) and verify round-trip and unknown-term tests
+- [x] 2.1 Define types in `domain/types.ts` (Product with optional `gtin` and `provenance`, IngredientEntry with nested `contains`, Nutrition with basis, Offer, Vocabulary, IngredientGroup, Term) and verify `npm run typecheck` passes
+- [x] 2.2 Implement `normalize()` and verify unit tests cover case, surrounding whitespace, hyphens/punctuation, and diacritics ("  PALM OIL ", "Palm-Oil" → same)
+- [x] 2.3 Implement the vocabulary builder (normalized name/synonym → id, shared slug namespace for ingredients and groups) and verify tests for synonym lookup ("Maida" → refined-wheat-flour), ambiguous-synonym error, and duplicate-slug error
+- [x] 2.4 Implement the Zod catalog schemas and `validateCatalog()` returning valid products plus errors, and verify tests for: empty ingredients, duplicate product id, unresolved ingredient text, missing required nutrient, optional nutrient left unknown (not 0), product with no offers accepted
+- [x] 2.5 Implement composition indexing (flatten `contains` recursively, add group slugs) and verify tests for sub-ingredient containment and group membership (jaggery → added-sugars)
+- [x] 2.6 Implement the include/exclude predicate as composable predicates, and verify tests for every ingredient-search › Include and exclude filtering scenario (no filters, include-all, exclude-any, combined, sub-ingredient exclude, synonym exclude, no matches)
+- [x] 2.7 Implement filter-list operations (add to include/exclude with move-between-lists, dedupe, remove one, clear all) and verify tests for the ingredient-search › Terms cannot be in both lists and Clear filters scenarios
+- [x] 2.8 Implement `suggest()` (prefix-of-any-word over names and synonyms, dedupe to canonical term, ranking per design, limit 8, group flag, current include/exclude state) and verify tests for "maid", "sug", "palm" with palm oil already excluded, and "unobtainium"
+- [x] 2.9 Implement `urlState` parse/serialize (`in=`, `ex=` comma-separated slugs, unknown slugs dropped, a slug in both lists resolved to one) and verify round-trip and unknown-term tests
 
 ## 3. Sample catalog data
 
