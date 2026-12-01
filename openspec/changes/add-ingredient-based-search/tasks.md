@@ -66,4 +66,4 @@ Recorded 2026-12-01 against the production build (`npm run build` + `vite previe
 
 - `npm run typecheck`, `npm run lint`, `npm test` (107 tests), `npm run build`: all pass.
 - `openspec validate add-ingredient-based-search --strict`: valid.
-- Sample catalog: 35 Open Food Facts products in 9 categories, 0 validation errors. Seven needed hand fixes because their OFF text was truncated or had OCR errors; each one says so in its `notes`.
+- Sample catalog: 35 Open Food Facts products in 9 categories, 0 validation errors. 11 products needed hand fixes, mostly explicit ids for compound entries such as "Millets [Ragi, Jowar]". The 4 whose OFF text was truncated or OCR-damaged (Lotte Choco Pie, Kurkure Bikaneri Bhujia, Eat Better Co Millet Bhujia, Maaza) explain the fix in `notes`.
