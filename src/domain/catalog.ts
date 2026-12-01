@@ -123,6 +123,11 @@ function resolveEntries(
       if (term?.kind === 'ingredient') id = term.id
     } else {
       id = vocabulary.ingredientLookup.get(normalizeLabelText(entry.text))
+      // A compound such as "Mixed Fruit Pulp (papaya, mango)" or "Noodles: …" is
+      // named by its head; its parts are resolved separately as sub-ingredients.
+      if (id === undefined && entry.contains?.length) {
+        id = vocabulary.ingredientLookup.get(normalizeLabelText(entry.text.split(/[([{:]/)[0]))
+      }
     }
     if (id === undefined) {
       unresolved.push(entry.id !== undefined ? `${entry.text}" (id "${entry.id}` : entry.text)

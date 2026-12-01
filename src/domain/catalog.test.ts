@@ -31,6 +31,12 @@ describe('validateCatalog', () => {
     expect(errors[0].message).toContain('Unobtainium')
   })
 
+  it('resolves a compound entry by its head when it has sub-ingredients', () => {
+    const { products, errors } = validate([makeProduct('c1', [{ text: 'Chocolate (25%) [sugar, cocoa butter]', contains: [{ text: 'sugar' }, { text: 'cocoa butter' }] }])])
+    expect(errors).toEqual([])
+    expect(products[0].ingredients[0].id).toBe('chocolate')
+  })
+
   it('reports an unresolved nested sub-ingredient', () => {
     const { errors } = validate([makeProduct('p3', [{ text: 'Chocolate', contains: [{ text: 'mystery' }] }])])
     expect(errors[0].message).toContain('mystery')

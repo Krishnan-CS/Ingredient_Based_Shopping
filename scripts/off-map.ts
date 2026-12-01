@@ -61,8 +61,8 @@ export function cleanText(s: string): string {
   return (
     s
       .replace(/&(?:amp|lt|gt|quot|apos|#39);/g, (m) => ENTITIES[m])
-      // OCR often reads a capital I as a lowercase l: "lodised", "lodized".
-      .replace(/\bl(odi[sz]ed)\b/gi, (_m, rest: string) => `I${rest.toLowerCase()}`)
+      // OCR often reads a capital I as "l", "1" or "10": "lodised", "1odised", "10DISED".
+      .replace(/\b(?:l|1|10)(odi[sz]ed)\b/gi, (_m, rest: string) => `I${rest.toLowerCase()}`)
       // Footnote markers such as "*Seasoning", "++Seasoning", "~Spices", "Tomato paste*".
       .replace(/[*~+†#]+/g, '')
       .replace(/^\s*ingredients?\s*[:-]\s*/i, '')
@@ -124,6 +124,9 @@ const ADDITIVE_CLASSES: [RegExp, string][] = [
   [/anti ?caking/i, 'anticaking-agent'],
   [/glazing/i, 'glazing-agent'],
   [/sweetener/i, 'sweetener'],
+  [/sequestrant/i, 'sequestrant'],
+  [/antifoaming/i, 'antifoaming-agent'],
+  [/dough conditioner|improver/i, 'flour-treatment-agent'],
 ]
 
 /** Contents that are only additive codes, e.g. "INS 503(ii), 500(ii)" or "E322. E476". */
@@ -154,7 +157,7 @@ export function parseItem(raw: string): IngredientEntryInput {
   // Percentage-only brackets such as "(66%)" carry no ingredients; ignore them when looking for sub-ingredients.
   const shape = text.replace(/\s*[([]\s*\d+(?:[.,]\d+)?\s*%\s*[)\]]/g, '').trim()
   const colon = /^([^:([]{2,40}):\s*(.+)$/.exec(shape)
-  const bracket = /^(.*?)\s*[([](.*)[)\]]\s*(?:\d+(?:[.,]\d+)?\s*%)?\s*$/.exec(shape)
+  const bracket = /^(.*?)\s*[([{](.*)[)\]}]\s*(?:\d+(?:[.,]\d+)?\s*%)?\s*$/.exec(shape)
 
   let head = text
   let inner: string | undefined
@@ -175,12 +178,12 @@ export function parseItem(raw: string): IngredientEntryInput {
 
   // A single bracketed item is kept as a sub-ingredient too. "Edible Vegetable Oil (Palmolein)" must
   // count as containing palm oil; for an alias such as "Refined Wheat Flour (Maida)" it is harmless.
-  const items = mergeBareCodes(splitTopLevel(inner))
+  const items = splitList(inner)
   if (items.length === 0) return additive ? { text, id: additive } : { text }
   return { text, ...(additive ? { id: additive } : {}), contains: items.map(parseItem) }
 }
 
-const BARE_CODE = /^(?:ins|e)?\s*-?\s*\d{3,4}[a-z]?(?:\s*\([ivx]+\))?$/i
+const BARE_CODE = /^(?:ins|e)?\s*-?\s*\d{3,4}[a-z]?(?:\s*\((?:[ivx]+|[a-z]|\d)\))?$/i
 
 /** "Stabilizers - E1422, E415": a bare code after a comma belongs to the previous item. */
 function mergeBareCodes(items: string[]): string[] {
@@ -193,19 +196,80 @@ function mergeBareCodes(items: string[]): string[] {
 }
 
 /**
- * Allergen advisories at the end of a label ("Allergen information: …",
- * "Contains wheat, milk…", "May contain …"). They are not ingredients.
- * "Contains added flavours" is an ingredient statement, so it is kept.
+ * Statements at the end of a label that are not ingredients: allergen advisories
+ * ("Allergen information: …", "Contains wheat, milk…", "May contain …") and
+ * facility or storage notes. "Contains added flavours" is an ingredient
+ * statement, so it is kept.
  */
 const ALLERGEN_TAIL =
-  /(?:^|[.,;]\s*|\s)(?:allergen (?:information|advice|declaration)|may contain\b|contains?\s*:?\s*(?:wheat|milk|soy|soya|nuts?|gluten|peanuts?|tree nuts?|sesame|mustard|cereals?)\b)[^]*$/i
+  /(?:^|[.,;]\s*|\s)(?:allergens?\s*(?:information|advice|declaration|note)?\s*:|allergen (?:information|advice|declaration)|may contain\b|made in a facility|manufactured in a facility|store in a cool|contains?\s*:?\s*(?:wheat|milk|soy|soya|nuts?|gluten|peanuts?|tree nuts?|sesame|mustard|cereals?)\b)[^]*$/i
 
-/** Parse a full ingredient list. Allergen advisories ("Contains wheat, milk") at the end are dropped. */
+/** Items that are label notes rather than ingredients. */
+const NOT_AN_INGREDIENT = /international numbering system|naturally occurring sugars|^used as\b|^as flavouring agent$/i
+
+/** Split at the depth-0 points where `test` matches, keeping brackets intact. */
+function splitAtDepth0(s: string, sep: RegExp): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i]
+    if (OPEN.includes(ch)) depth++
+    else if (CLOSE.includes(ch)) depth = Math.max(0, depth - 1)
+    else if (depth === 0) {
+      sep.lastIndex = i
+      const m = sep.exec(s)
+      if (m && m.index === i) {
+        parts.push(s.slice(start, i))
+        start = i + m[0].length
+        i = start - 1
+      }
+    }
+  }
+  parts.push(s.slice(start))
+  return parts.map((p) => p.trim()).filter(Boolean)
+}
+
+/**
+ * Split the last-item "and": "Onion and Cabbage" → two items. Labels often
+ * use "and"/"&" as the final separator. Phrases that are one ingredient
+ * ("Natural and Nature Identical Flavouring Substances", "Seeds and Powder")
+ * are kept, except where the "and" follows a closing bracket, which always
+ * starts a new item: "Thickeners (508) and Humectant (451)".
+ */
+const KEEP_AND =
+  /flavou?r|seeds (?:and|&) powder|nature.identical|vitamins?\s*(?:and|&)\s*minerals?|vitamins? [a-z]\d?\s*(?:,|&|and)\s*[a-z]\d?\b|spices?\s*(?:and|&)\s*condiments|fruits?\s*(?:and|&)\s*nuts|nuts\s*(?:and|&)\s*seeds|interesterified\s*(?:and|&)\s*hydrogenated/i
+
+function splitAnd(item: string): string[] {
+  const afterBracket = splitAtDepth0(item, /(?<=[)\]}])\s+(?:and|&)\s+/y)
+  return afterBracket.flatMap((part) =>
+    KEEP_AND.test(part) ? [part] : splitAtDepth0(part, /\s+(?:and|&)\s+/y),
+  )
+}
+
+/** Split a comma list into items, handling final "and", bare additive codes, and non-ingredient notes. */
+export function splitList(s: string): string[] {
+  return mergeBareCodes(splitTopLevel(s).flatMap(splitAnd)).filter((item) => !NOT_AN_INGREDIENT.test(item))
+}
+
+/** "NOODLES: a, b" or "Masala Tastemaker: a, b" at the start of a sentence. */
+const SECTION = /^([A-Za-z][^:,.([\]]{1,40}?)\s*:\s*(.+)$/
+
+/**
+ * Parse a full ingredient list. Sections such as "Noodles: …. Tastemaker: …"
+ * become entries with sub-ingredients. Advisories at the end are dropped.
+ */
 export function parseIngredients(raw: string): IngredientEntryInput[] {
-  const cleaned = cleanText(raw)
-    .replace(ALLERGEN_TAIL, '')
-    .trim()
-  return mergeBareCodes(splitTopLevel(cleaned)).map(parseItem)
+  const cleaned = cleanText(raw).replace(ALLERGEN_TAIL, '').trim()
+  // Sentences first (". " at depth 0), so a section header owns everything up to the next full stop.
+  const sentences = splitAtDepth0(cleaned, /\.\s+(?=\S)/y).map((x) => x.replace(/\.$/, ''))
+  return sentences.flatMap((sentence): IngredientEntryInput[] => {
+    const section = SECTION.exec(sentence)
+    if (section && !additiveClassOf(section[1])) {
+      return [{ text: tidyCase(section[1].trim()), contains: splitList(section[2]).map(parseItem) }]
+    }
+    return splitList(sentence).map(parseItem)
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -324,9 +388,9 @@ export function mapOffProduct(p: OffProduct, category: string, fetchedAt: string
 
 /**
  * Merge a freshly imported product into an existing one, keeping curated
- * fields: category, notes, a curated name, and the ingredient list (unless
+ * fields: category, notes, name, brand, and the ingredient list (unless
  * `refreshIngredients`). Label facts that OFF may have corrected (nutrition,
- * quantity, brand) and the fetch date are refreshed.
+ * quantity) and the fetch date are refreshed.
  */
 export function mergeProduct(
   existing: CatalogProductJson | undefined,
@@ -337,6 +401,7 @@ export function mergeProduct(
   return {
     ...fresh,
     name: existing.name,
+    brand: existing.brand,
     category: existing.category,
     ingredients: refreshIngredients ? fresh.ingredients : existing.ingredients,
     ...(existing.notes ? { notes: existing.notes } : {}),

@@ -72,6 +72,40 @@ describe('parseIngredients', () => {
   })
 })
 
+describe('parseIngredients: real label patterns', () => {
+  it('turns "Section: …" sentences into entries with sub-ingredients', () => {
+    const entries = parseIngredients('Noodles: maida, palm oil. Masala TASTEMAKER: mixed spices (onion powder, cumin powder), sugar.')
+    expect(entries.map((e) => [e.text, e.contains?.map((c) => c.text)])).toEqual([
+      ['Noodles', ['maida', 'palm oil']],
+      ['Masala TASTEMAKER', ['mixed spices (onion powder, cumin powder)', 'sugar']],
+    ])
+  })
+
+  it('splits a final "and" but keeps one-ingredient phrases', () => {
+    expect(parseIngredients('Beans, Onion and Cabbage').map((e) => e.text)).toEqual(['Beans', 'Onion', 'Cabbage'])
+    expect(parseIngredients('Sugar, Natural and Nature Identical Flavouring Substances').map((e) => e.text)).toEqual([
+      'Sugar',
+      'Natural and Nature Identical Flavouring Substances',
+    ])
+  })
+
+  it('splits "and" after a closing bracket, even before a flavouring', () => {
+    expect(parseIngredients('Thickeners (508 & 412) and Humectant (451(i)), Flour treatment agent (516) and Nature Identical flavouring substance')).toEqual([
+      { text: 'Thickeners (508 & 412)', id: 'thickener' },
+      { text: 'Humectant (451(i))', id: 'humectant' },
+      { text: 'Flour treatment agent (516)', id: 'flour-treatment-agent' },
+      { text: 'Nature Identical flavouring substance' },
+    ])
+  })
+
+  it('drops storage and facility notes, and fixes "1odised"', () => {
+    expect(parseIngredients('1odised Salt, Sugar. Made in a facility that processes wheat. Store in a cool place').map((e) => e.text)).toEqual([
+      'Iodised Salt',
+      'Sugar',
+    ])
+  })
+})
+
 describe('parseQuantity', () => {
   it.each([
     ['45gm', { value: 45, unit: 'g' }],
@@ -136,9 +170,9 @@ describe('mergeProduct', () => {
   it('keeps curated fields and refreshes label facts', () => {
     const fresh = mapOffProduct(fixture('8906010500016'), 'Snacks', '2026-12-02')
     if (!fresh.ok) throw new Error()
-    const curated = { ...fresh.product, name: 'Simply Salted Wafers', category: 'Chips', notes: 'checked', ingredients: [{ text: 'Potato', id: 'potato' }], provenance: { ...fresh.product.provenance, fetchedAt: '2026-01-01' } }
+    const curated = { ...fresh.product, name: 'Simply Salted Wafers', brand: 'Balaji', category: 'Chips', notes: 'checked', ingredients: [{ text: 'Potato', id: 'potato' }], provenance: { ...fresh.product.provenance, fetchedAt: '2026-01-01' } }
     const merged = mergeProduct(curated, fresh.product)
-    expect(merged).toMatchObject({ name: 'Simply Salted Wafers', category: 'Chips', notes: 'checked', ingredients: [{ text: 'Potato', id: 'potato' }] })
+    expect(merged).toMatchObject({ name: 'Simply Salted Wafers', brand: 'Balaji', category: 'Chips', notes: 'checked', ingredients: [{ text: 'Potato', id: 'potato' }] })
     expect(merged.provenance.fetchedAt).toBe('2026-12-02')
     expect(mergeProduct(curated, fresh.product, true).ingredients).toEqual(fresh.product.ingredients)
   })
