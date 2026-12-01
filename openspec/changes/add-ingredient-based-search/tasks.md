@@ -27,9 +27,9 @@
 
 ## 4. UI: app shell, routing, and state
 
-- [ ] 4.1 Set up hash routing (`#/` results, `#/p/:id` detail) and a catalog provider that loads the source, validates it, indexes products, and logs dropped records; verify in the browser that both routes render placeholder content
+- [x] 4.1 Set up hash routing (`#/` results, `#/p/:id` detail) and a catalog provider that loads the source, validates it, indexes products, and logs dropped records; verify in the browser that both routes render placeholder content
 - [x] 4.2 Implement a filter-state hook that reads and writes the hash query string (with `replace` on edits) and verify a component test: changing filters updates the URL, and loading a URL restores filters with unknown terms ignored
-- [ ] 4.3 Add base CSS (custom properties, mobile-first breakpoints at 768/1200 px, 44 px minimum touch targets, footer with sample-data disclaimer and Open Food Facts/ODbL credit link) and verify at 320 px in browser devtools that there is no horizontal scroll
+- [x] 4.3 Add base CSS (custom properties, mobile-first breakpoints at 768/1200 px, 44 px minimum touch targets, footer with sample-data disclaimer and Open Food Facts/ODbL credit link) and verify at 320 px in browser devtools that there is no horizontal scroll
 
 ## 5. UI: filter builder
 
@@ -47,6 +47,23 @@
 
 ## 7. Verification
 
-- [ ] 7.1 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`, and verify all pass
-- [ ] 7.2 Manual mobile check in browser devtools at 320, 375, and 1280 px: build an include+exclude search with keyboard only, share the URL in a new tab and confirm the same results, open a detail view and go back; record the results in the change notes
-- [ ] 7.3 Run `openspec validate add-ingredient-based-search --strict` and verify it passes
+- [x] 7.1 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`, and verify all pass
+- [x] 7.2 Manual mobile check in browser devtools at 320, 375, and 1280 px: build an include+exclude search with keyboard only, share the URL in a new tab and confirm the same results, open a detail view and go back; record the results in the change notes
+- [x] 7.3 Run `openspec validate add-ingredient-based-search --strict` and verify it passes
+
+## Verification notes
+
+Recorded 2026-12-01 against the production build (`npm run build` + `vite preview`), headless Chromium:
+
+| Check | 320 px | 375 px | 1280 px |
+|---|---|---|---|
+| Horizontal overflow (results, detail) | none | none | none |
+| Keyboard only: exclude "palm" → Enter, Tab to Include, "mille" → Enter | 4 products, `#/?in=millets&ex=palm-oil` | same | same |
+| Same URL opened in a new tab | 4 products | 4 products | 4 products |
+| Open detail, then browser Back | filters and 4 results kept | same | same |
+| Controls smaller than 44 × 44 px | none | none | none |
+| Console errors | none | none | none |
+
+- `npm run typecheck`, `npm run lint`, `npm test` (107 tests), `npm run build`: all pass.
+- `openspec validate add-ingredient-based-search --strict`: valid.
+- Sample catalog: 35 Open Food Facts products in 9 categories, 0 validation errors. Seven needed hand fixes because their OFF text was truncated or had OCR errors; each one says so in its `notes`.

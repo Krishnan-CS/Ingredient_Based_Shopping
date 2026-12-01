@@ -65,8 +65,8 @@ export function ProductDetail({ id }: { id: string }) {
           <p className="provenance">
             <a href={product.provenance.url} target="_blank" rel="noreferrer">
               View on Open Food Facts
-            </a>{' '}
-            · label data fetched {product.provenance.fetchedAt}
+            </a>
+            <span>· label data fetched {product.provenance.fetchedAt}</span>
           </p>
         )}
       </header>

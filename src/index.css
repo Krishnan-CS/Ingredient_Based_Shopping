@@ -237,6 +237,7 @@ a {
 
 .segment {
   flex: 1;
+  white-space: nowrap;
   min-height: var(--touch);
   padding: 0 16px;
   font: inherit;
@@ -529,6 +530,10 @@ a {
 }
 
 .provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5ch;
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
