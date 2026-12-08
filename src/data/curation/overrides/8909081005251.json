@@ -1,0 +1,209 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Yippee! Noodles (Vegetable Oil)",
+  "category": "Instant foods",
+  "ingredients": [
+    {
+      "text": "Instant noodles",
+      "contains": [
+        {
+          "text": "maida (refined wheat flour) (78.7%)",
+          "contains": [
+            {
+              "text": "refined wheat flour"
+            }
+          ]
+        },
+        {
+          "text": "edible vegetable oil"
+        },
+        {
+          "text": "iodized salt"
+        },
+        {
+          "text": "wheat gluten (0.4%)"
+        },
+        {
+          "text": "thickeners (508, 412)",
+          "id": "thickener"
+        },
+        {
+          "text": "acidity regulators [501(i), 500(i)]",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "stabilizer [339(ii)]",
+          "id": "stabiliser"
+        }
+      ]
+    },
+    {
+      "text": "Seasoning",
+      "contains": [
+        {
+          "text": "masala mix: dehydrated vegetables [beans (9.5%), carrot (7.1%), onion (4.6%), cabbage (3.8%)]",
+          "contains": [
+            {
+              "text": "dehydrated vegetables [beans, carrot, onion, cabbage]",
+              "contains": [
+                {
+                  "text": "beans"
+                },
+                {
+                  "text": "carrot"
+                },
+                {
+                  "text": "onion"
+                },
+                {
+                  "text": "cabbage"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "instant noodle powder {maida (refined wheat flour) (15.9%), edible vegetable oil, iodized salt, wheat gluten (0.07%)}",
+          "contains": [
+            {
+              "text": "maida (refined wheat flour)",
+              "contains": [
+                {
+                  "text": "refined wheat flour"
+                }
+              ]
+            },
+            {
+              "text": "edible vegetable oil"
+            },
+            {
+              "text": "iodized salt"
+            },
+            {
+              "text": "wheat gluten"
+            }
+          ]
+        },
+        {
+          "text": "spices and condiments (17.6%) [garlic, coriander, cumin, dried ginger, chillies, aniseed, fenugreek, black pepper, cardamom, nutmeg, caraway, cinnamon, cloves, turmeric]",
+          "contains": [
+            {
+              "text": "garlic"
+            },
+            {
+              "text": "coriander"
+            },
+            {
+              "text": "cumin"
+            },
+            {
+              "text": "dried ginger"
+            },
+            {
+              "text": "chillies"
+            },
+            {
+              "text": "aniseed"
+            },
+            {
+              "text": "fenugreek"
+            },
+            {
+              "text": "black pepper"
+            },
+            {
+              "text": "cardamom"
+            },
+            {
+              "text": "nutmeg"
+            },
+            {
+              "text": "caraway"
+            },
+            {
+              "text": "cinnamon"
+            },
+            {
+              "text": "cloves"
+            },
+            {
+              "text": "turmeric"
+            }
+          ]
+        },
+        {
+          "text": "sugar"
+        },
+        {
+          "text": "iodized salt"
+        },
+        {
+          "text": "hydrolyzed vegetable protein (defatted soya, maltodextrin)",
+          "contains": [
+            {
+              "text": "defatted soya"
+            },
+            {
+              "text": "maltodextrin"
+            }
+          ]
+        },
+        {
+          "text": "natural flavours and natural flavouring substances"
+        },
+        {
+          "text": "yeast extract"
+        },
+        {
+          "text": "acidity regulator (330)",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "nature identical flavouring substances"
+        },
+        {
+          "text": "flavour enhancer (635)",
+          "id": "flavour-enhancer"
+        }
+      ]
+    },
+    {
+      "text": "Sprinkler Mix (Topping): Spices & Condiments (67.8%) [Garlic, Chilli Flakes, Black Pepper Bits]",
+      "id": "seasoning",
+      "contains": [
+        {
+          "text": "Spices & Condiments (67.8%) [Garlic, Chilli Flakes, Black Pepper Bits]",
+          "id": "spices",
+          "contains": [
+            {
+              "text": "Garlic"
+            },
+            {
+              "text": "Chilli Flakes"
+            },
+            {
+              "text": "Black Pepper Bits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "dehydrated onion"
+    },
+    {
+      "text": "iodized salt"
+    },
+    {
+      "text": "flavour enhancer (635)",
+      "id": "flavour-enhancer"
+    },
+    {
+      "text": "acidity regulator (330)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "nature identical flavouring substances"
+    }
+  ]
+}

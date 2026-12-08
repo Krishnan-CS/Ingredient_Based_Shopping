@@ -1,0 +1,28 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Spreads",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Mixed Fruit Pulp - (45%)"
+    },
+    {
+      "text": "Thickener - (INS 440)",
+      "id": "thickener"
+    },
+    {
+      "text": "Acidity Regulator - (INS 330)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Contains Permitted Class Ii Preservative (Ins 211)",
+      "id": "preservative"
+    },
+    {
+      "text": "Contains Permitted Synthetic Food Colour - (Ins 122) And Added Artificial Flavouring Substance - Mix Fruit",
+      "id": "colour"
+    }
+  ]
+}

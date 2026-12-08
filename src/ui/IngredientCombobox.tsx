@@ -1,21 +1,34 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react'
+import { EMPTY_FILTERS } from '../domain/filters'
 import { suggest, type Suggestion } from '../domain/suggest'
-import type { FilterState } from '../domain/types'
+import type { TermId } from '../domain/types'
 import { useCatalog } from './catalogContext'
 
-interface Props {
-  filters: FilterState
-  onPick: (s: Suggestion) => void
+/** Which list a suggested term is already in, as a badge: `kind` styles it, `label` is its text. */
+export interface TermState {
+  kind: string
+  label: string
 }
 
-const STATE_LABEL = { include: 'Included', exclude: 'Excluded' } as const
+interface Props {
+  onPick: (s: Suggestion) => void
+  stateOf: (id: TermId) => TermState | null
+  /** Accessible name of the search box. */
+  label?: string
+  placeholder?: string
+}
 
 /**
  * Ingredient search box with suggestions, following the ARIA combobox pattern
  * (list autocomplete, arrow keys to move, Enter to pick, Escape to close).
  * Only suggested terms can be picked; free text is never added.
  */
-export function IngredientCombobox({ filters, onPick }: Props) {
+export function IngredientCombobox({
+  onPick,
+  stateOf,
+  label = 'Ingredient',
+  placeholder = 'Search an ingredient, e.g. palm oil, maida',
+}: Props) {
   const { vocabulary, counts } = useCatalog()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -23,7 +36,7 @@ export function IngredientCombobox({ filters, onPick }: Props) {
   const id = useId()
   const listId = `${id}-list`
 
-  const suggestions = useMemo(() => suggest(vocabulary, query, filters, counts), [vocabulary, query, filters, counts])
+  const suggestions = useMemo(() => suggest(vocabulary, query, EMPTY_FILTERS, counts), [vocabulary, query, counts])
   const hasQuery = query.trim().length > 0
   const expanded = open && suggestions.length > 0
   const activeIndex = Math.min(active, suggestions.length - 1)
@@ -58,14 +71,14 @@ export function IngredientCombobox({ filters, onPick }: Props) {
   return (
     <div className="combobox">
       <label htmlFor={`${id}-input`} className="visually-hidden">
-        Ingredient
+        {label}
       </label>
       <input
         id={`${id}-input`}
         className="combobox-input"
         type="text"
         role="combobox"
-        placeholder="Search an ingredient, e.g. palm oil, maida"
+        placeholder={placeholder}
         autoComplete="off"
         spellCheck={false}
         aria-autocomplete="list"
@@ -102,7 +115,7 @@ export function IngredientCombobox({ filters, onPick }: Props) {
               {s.matchedSynonym && <span className="option-synonym"> — {s.matchedSynonym}</span>}
             </span>
             {s.kind === 'group' && <span className="badge badge-group">group</span>}
-            {s.state && <span className={`badge badge-${s.state}`}>{STATE_LABEL[s.state]}</span>}
+            <StateBadge state={stateOf(s.id)} />
           </li>
         ))}
       </ul>
@@ -111,4 +124,8 @@ export function IngredientCombobox({ filters, onPick }: Props) {
       </p>
     </div>
   )
+}
+
+function StateBadge({ state }: { state: TermState | null }) {
+  return state && <span className={`badge badge-${state.kind}`}>{state.label}</span>
 }

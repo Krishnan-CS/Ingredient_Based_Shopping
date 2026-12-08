@@ -1,0 +1,51 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Snacks",
+  "notes": "OFF ingredient text is truncated after the spice list.",
+  "ingredients": [
+    {
+      "text": "Edible Vegetable Oil (Rice Brand Oil)",
+      "contains": [
+        {
+          "text": "Rice Brand Oil"
+        }
+      ]
+    },
+    {
+      "text": "Moth Dal Flour (44%)"
+    },
+    {
+      "text": "Besan"
+    },
+    {
+      "text": "Salt"
+    },
+    {
+      "text": "Spices & Condiments (Chilli Powder, Garam Masala, Clove Powder, Black Pepper Seeds and Powder, Coriander Seeds and Powder, Ajwain Seeds and Powder, Fennel Seeds and Powder …)",
+      "id": "spices",
+      "contains": [
+        {
+          "text": "Chilli Powder"
+        },
+        {
+          "text": "Garam Masala"
+        },
+        {
+          "text": "Clove Powder"
+        },
+        {
+          "text": "Black Pepper Seeds and Powder"
+        },
+        {
+          "text": "Coriander Seeds and Powder"
+        },
+        {
+          "text": "Ajwai Seeds and Powder"
+        },
+        {
+          "text": "Fennel Seeds and Powder"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,76 @@
 {
   "components": {
     "schemas": {
+      "Alternatives": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "viewedEligible": {
+            "title": "Viewedeligible",
+            "type": "boolean"
+          },
+          "viewedScore": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Viewedscore"
+          }
+        },
+        "required": [
+          "items",
+          "viewedEligible",
+          "viewedScore"
+        ],
+        "title": "Alternatives",
+        "type": "object"
+      },
+      "BrokenRule": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "label",
+              "diet",
+              "avoid-ingredient",
+              "avoid-text",
+              "avoid-allergen",
+              "avoid-trace"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "termId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Termid"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "BrokenRule",
+        "type": "object"
+      },
       "CreatedProfile": {
         "properties": {
           "id": {
@@ -22,6 +92,76 @@
           "preferences"
         ],
         "title": "CreatedProfile",
+        "type": "object"
+      },
+      "Diets": {
+        "properties": {
+          "eggetarian": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "title": "Eggetarian",
+            "type": "string"
+          },
+          "jain": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "title": "Jain",
+            "type": "string"
+          },
+          "vegan": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "title": "Vegan",
+            "type": "string"
+          },
+          "vegetarian": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ],
+            "title": "Vegetarian",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vegetarian",
+          "eggetarian",
+          "vegan",
+          "jain"
+        ],
+        "title": "Diets",
+        "type": "object"
+      },
+      "Fit": {
+        "description": "How the product fits the profile's hard rules (only with a profile that has preferences).",
+        "properties": {
+          "brokenRules": {
+            "items": {
+              "$ref": "#/components/schemas/BrokenRule"
+            },
+            "title": "Brokenrules",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "eligible",
+          "brokenRules"
+        ],
+        "title": "Fit",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -47,8 +187,15 @@
             "type": "array"
           },
           "id": {
-            "title": "Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
           },
           "text": {
             "title": "Text",
@@ -366,6 +513,13 @@
       },
       "Product": {
         "properties": {
+          "allergens": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allergens",
+            "type": "array"
+          },
           "brand": {
             "title": "Brand",
             "type": "string"
@@ -380,6 +534,19 @@
             },
             "title": "Composition",
             "type": "array"
+          },
+          "diets": {
+            "$ref": "#/components/schemas/Diets"
+          },
+          "fit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fit"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "gtin": {
             "anyOf": [
@@ -403,12 +570,28 @@
             "title": "Ingredients",
             "type": "array"
           },
+          "labelStatus": {
+            "enum": [
+              "complete",
+              "partial",
+              "missing"
+            ],
+            "title": "Labelstatus",
+            "type": "string"
+          },
           "name": {
             "title": "Name",
             "type": "string"
           },
           "netQuantity": {
-            "$ref": "#/components/schemas/NetQuantity"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetQuantity"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "notes": {
             "anyOf": [
@@ -421,8 +604,23 @@
             ],
             "title": "Notes"
           },
+          "novaGroup": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Novagroup"
+          },
           "nutrition": {
             "$ref": "#/components/schemas/Nutrition"
+          },
+          "nutritionComplete": {
+            "title": "Nutritioncomplete",
+            "type": "boolean"
           },
           "offers": {
             "items": {
@@ -440,6 +638,23 @@
                 "type": "null"
               }
             ]
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Recommendation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "traces": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Traces",
+            "type": "array"
           }
         },
         "required": [
@@ -454,7 +669,13 @@
           "nutrition",
           "offers",
           "notes",
-          "composition"
+          "composition",
+          "labelStatus",
+          "nutritionComplete",
+          "allergens",
+          "traces",
+          "diets",
+          "novaGroup"
         ],
         "title": "Product",
         "type": "object"
@@ -474,6 +695,17 @@
             },
             "title": "Items",
             "type": "array"
+          },
+          "leftOut": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leftout"
           },
           "limit": {
             "title": "Limit",
@@ -561,6 +793,124 @@
           "fetchedAt"
         ],
         "title": "Provenance",
+        "type": "object"
+      },
+      "Reason": {
+        "description": "One reason a product was recommended or suggested; `text` is ready to show, the rest is for checking.",
+        "properties": {
+          "basis": {
+            "anyOf": [
+              {
+                "enum": [
+                  "100g",
+                  "100ml"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basis"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "kind": {
+            "enum": [
+              "diet",
+              "avoid",
+              "prefer",
+              "limit",
+              "goal-met",
+              "goal-missed"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "otherValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Othervalue"
+          },
+          "termId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Termid"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "Reason",
+        "type": "object"
+      },
+      "Recommendation": {
+        "properties": {
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score",
+          "reasons"
+        ],
+        "title": "Recommendation",
         "type": "object"
       },
       "ValidationError": {
@@ -782,6 +1132,18 @@
             }
           },
           {
+            "description": "Only products whose label status is complete (every ingredient recognised)",
+            "in": "query",
+            "name": "complete",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only products whose label status is complete (every ingredient recognised)",
+              "title": "Complete",
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Page size; at most 100",
             "in": "query",
             "name": "limit",
@@ -803,6 +1165,22 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            }
+          },
+          {
+            "description": "recommended: only products eligible for your profile, by score (needs a profile token)",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "name",
+              "description": "recommended: only products eligible for your profile, by score (needs a profile token)",
+              "enum": [
+                "name",
+                "recommended"
+              ],
+              "title": "Order",
+              "type": "string"
             }
           }
         ],
@@ -828,6 +1206,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Products matching include/exclude lists",
         "tags": [
           "catalog"
@@ -870,7 +1253,59 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "One product with all its fields",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/products/{product_id}/alternatives": {
+      "get": {
+        "operationId": "get_alternatives_api_v1_products__product_id__alternatives_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "title": "Product Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alternatives"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Better choices in the same category for your profile",
         "tags": [
           "catalog"
         ]

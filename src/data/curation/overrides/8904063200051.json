@@ -1,0 +1,62 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Bhujia (Oil Blend)",
+  "category": "Snacks",
+  "ingredients": [
+    {
+      "text": "Tepary Beans Flour"
+    },
+    {
+      "text": "Edible Vegetable Oil (Cotton Seed, Corn, Palmolein, Ground Nut and Rice Bran)",
+      "contains": [
+        {
+          "text": "Cotton Seed"
+        },
+        {
+          "text": "Corn"
+        },
+        {
+          "text": "Palmolein"
+        },
+        {
+          "text": "Ground Nut"
+        },
+        {
+          "text": "Rice Bran"
+        }
+      ]
+    },
+    {
+      "text": "Gram Pulse Flour"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Spices & Condiments (Red Chilli Powder, Black Pepper Powder, Ginger Powder, Clove Powder, Mace Powder, Nutmeg Powder and Cardamom Powder)",
+      "contains": [
+        {
+          "text": "Red Chilli Powder"
+        },
+        {
+          "text": "Black Pepper Powder"
+        },
+        {
+          "text": "Ginger Powder"
+        },
+        {
+          "text": "Clove Powder"
+        },
+        {
+          "text": "Mace Powder"
+        },
+        {
+          "text": "Nutmeg Powder"
+        },
+        {
+          "text": "Cardamom Powder"
+        }
+      ]
+    }
+  ]
+}

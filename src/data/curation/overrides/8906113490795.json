@@ -1,0 +1,68 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Breakfast cereals",
+  "ingredients": [
+    {
+      "text": "Rolled Oats (33.6%)"
+    },
+    {
+      "text": "Millets (20.2%) [Jowar (10.2%), Ragi (10%)]",
+      "id": "millet",
+      "contains": [
+        {
+          "text": "Jowar"
+        },
+        {
+          "text": "Ragi"
+        }
+      ]
+    },
+    {
+      "text": "Brown Rice Flakes (15%)"
+    },
+    {
+      "text": "Seeds (12%) [Flax (8%), Chia (2%), Pumpkin (2%)]",
+      "contains": [
+        {
+          "text": "Flax"
+        },
+        {
+          "text": "Chia"
+        },
+        {
+          "text": "Pumpkin"
+        }
+      ]
+    },
+    {
+      "text": "Corn Flakes (5%)"
+    },
+    {
+      "text": "Rice Flour (4.2%)"
+    },
+    {
+      "text": "Black Raisins (4%)"
+    },
+    {
+      "text": "Almonds (3%)"
+    },
+    {
+      "text": "Refined Rice Bran Oil"
+    },
+    {
+      "text": "Anticaking Agent [INS 170(i)]",
+      "id": "anticaking-agent"
+    },
+    {
+      "text": "Natural Flavour"
+    },
+    {
+      "text": "Antioxidants [INS 307(b), INS 320]",
+      "id": "antioxidant"
+    },
+    {
+      "text": "Acidity Regulator [INS 330]",
+      "id": "acidity-regulator"
+    }
+  ]
+}

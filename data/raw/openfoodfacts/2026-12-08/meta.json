@@ -1,0 +1,44 @@
+{
+  "source": "Open Food Facts",
+  "dataset": "openfoodfacts/product-database",
+  "url": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet",
+  "revision": "a9df5ff3511fbaa7a6cb6ffd1e9c3166d0e9e1d0",
+  "exportedAt": "2026-12-08T09:01:35.000Z",
+  "extractedAt": "2026-12-08T09:56:01+00:00",
+  "licence": "Open Database License (ODbL) 1.0, \u00a9 Open Food Facts contributors",
+  "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "https://world.openfoodfacts.org",
+  "filter": "list_contains(countries_tags, 'en:india') AND NOT coalesce(obsolete, false)",
+  "counts": {
+    "indiaTagged": 25841,
+    "obsolete": 0,
+    "extracted": 25841
+  },
+  "files": {
+    "products": "india.parquet",
+    "taxonomy": "ingredients-taxonomy.json.gz"
+  },
+  "columns": [
+    "code",
+    "lang",
+    "product_name",
+    "brands",
+    "quantity",
+    "product_quantity",
+    "product_quantity_unit",
+    "ingredients_text",
+    "ingredients",
+    "ingredients_tags",
+    "ingredients_analysis_tags",
+    "allergens_tags",
+    "traces_tags",
+    "nutriments",
+    "nutrition_data_per",
+    "nova_group",
+    "categories_tags",
+    "countries_tags",
+    "unique_scans_n",
+    "popularity_key",
+    "last_modified_t"
+  ]
+}

@@ -25,7 +25,9 @@ class Provenance(Model):
 
 class IngredientEntry(Model):
     text: str
-    id: str
+    """As printed on the label."""
+    id: str | None
+    """The canonical ingredient, or null when the entry is not recognised."""
     contains: list[IngredientEntry]
 
 
@@ -55,12 +57,58 @@ class Offer(Model):
     updated_at: str | None
 
 
+LabelStatus = Literal["complete", "partial", "missing"]
+DietValue = Literal["yes", "no", "unknown"]
+
+
+class Diets(Model):
+    vegetarian: DietValue
+    eggetarian: DietValue
+    vegan: DietValue
+    jain: DietValue
+
+
+class Reason(Model):
+    """One reason a product was recommended or suggested; `text` is ready to show, the rest is for checking."""
+
+    kind: Literal["diet", "avoid", "prefer", "limit", "goal-met", "goal-missed"]
+    text: str
+    term_id: str | None = None
+    goal: str | None = None
+    value: float | None = None
+    """This product's value, per 100 g or 100 ml (see `basis`)."""
+    other_value: float | None = None
+    """For an alternative: the viewed product's value."""
+    unit: str | None = None
+    basis: Literal["100g", "100ml"] | None = None
+
+
+class Recommendation(Model):
+    score: int
+    reasons: list[Reason]
+
+
+class BrokenRule(Model):
+    kind: Literal["label", "diet", "avoid-ingredient", "avoid-text", "avoid-allergen", "avoid-trace"]
+    text: str
+    term_id: str | None = None
+
+
+class Fit(Model):
+    """How the product fits the profile's hard rules (only with a profile that has preferences)."""
+
+    eligible: bool
+    broken_rules: list[BrokenRule]
+
+
 class Product(Model):
     id: str
     name: str
     brand: str
+    """"Unknown brand" when the source gives none."""
     category: str
-    net_quantity: NetQuantity
+    """"Other" when the source category maps to none of ours."""
+    net_quantity: NetQuantity | None
     gtin: str | None
     provenance: Provenance | None
     ingredients: list[IngredientEntry]
@@ -68,7 +116,22 @@ class Product(Model):
     offers: list[Offer]
     notes: str | None
     composition: list[str]
-    """Every ingredient id (including sub-ingredients) plus the groups they belong to."""
+    """Every recognised ingredient id (including sub-ingredients) plus the groups they belong to."""
+    label_status: LabelStatus
+    """complete: every entry recognised; partial: some entry not recognised; missing: no ingredient list."""
+    nutrition_complete: bool
+    """All seven core nutrients are known."""
+    allergens: list[str]
+    """Declared allergens, as vocabulary terms (with their groups)."""
+    traces: list[str]
+    """"May contain", as vocabulary terms (with their groups). Never part of the composition."""
+    diets: Diets
+    nova_group: int | None
+    """NOVA processing group 1-4, or null when unknown."""
+    recommendation: Recommendation | None = None
+    """Score and reasons, in recommended order and in alternatives."""
+    fit: Fit | None = None
+    """On product detail, when the request carries a profile token with preferences."""
 
 
 class ProductPage(Model):
@@ -79,6 +142,16 @@ class ProductPage(Model):
     next_offset: int | None
     ignored_terms: list[str]
     """Requested term ids that are not in the vocabulary; they were not applied."""
+    left_out: int | None = None
+    """In recommended order: matching products left out because they break the profile's hard rules."""
+
+
+class Alternatives(Model):
+    items: list[Product]
+    """At most five, eligible, same category, ordered by score; each with comparison reasons."""
+    viewed_eligible: bool
+    viewed_score: int | None
+    """The viewed product's score when it is eligible."""
 
 
 class VocabularyIngredient(Model):

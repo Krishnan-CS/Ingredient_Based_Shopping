@@ -14,6 +14,8 @@
   --exclude: #a3341f;
   --exclude-bg: #f8e4dd;
   --accent: #2b4c7e;
+  --warn: #7a5300;
+  --warn-bg: #f6ebcf;
   --focus: #2b62d9;
   --radius: 10px;
   --touch: 44px;
@@ -42,6 +44,8 @@
     --exclude: #f19a85;
     --exclude-bg: #3d221b;
     --accent: #9dbbf0;
+    --warn: #f0c96a;
+    --warn-bg: #3a2f14;
     --focus: #8fb0ff;
   }
 }
@@ -485,6 +489,193 @@ a {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button-danger {
+  background: var(--exclude);
+}
+
+.badge-warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  white-space: normal;
+}
+
+/* Results tools, paging and reasons --------------------------------------- */
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+}
+
+.results-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.results-tools .segmented {
+  align-self: auto;
+}
+
+.results-tools .segment[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.invitation,
+.left-out {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.left-out {
+  margin-bottom: 10px;
+}
+
+.card-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-top: 6px;
+  font-size: 0.85rem;
+  border-top: 1px dotted var(--rule);
+}
+
+.reason::before {
+  content: '✓ ';
+  color: var(--include);
+  font-weight: 700;
+}
+
+.reason-limit::before,
+.reason-goal-missed::before {
+  content: '! ';
+  color: var(--warn);
+}
+
+.show-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.show-more-count {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.show-more-error {
+  margin: 0;
+  color: var(--exclude);
+}
+
+/* Preferences ------------------------------------------------------------- */
+
+.preferences {
+  max-width: 720px;
+  padding-top: 8px;
+}
+
+.pref-group {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.pref-group legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.pref-group .chip-list {
+  margin-top: 10px;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.pref-hint {
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.pref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.pref-message:empty {
+  display: none;
+}
+
+.pref-delete {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Avoid chips are dashed like exclude chips; limit dotted; prefer solid like include. */
+.chip-avoid,
+.badge-avoid {
+  color: var(--exclude);
+  background: var(--exclude-bg);
+}
+
+.chip-avoid {
+  border-style: dashed;
+}
+
+.chip-limit,
+.badge-limit {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.chip-limit {
+  border-style: dotted;
+}
+
+.chip-prefer,
+.badge-prefer {
+  color: var(--include);
+  background: var(--include-bg);
+}
+
 /* Product detail ---------------------------------------------------------- */
 
 .detail {
@@ -617,6 +808,76 @@ a {
 }
 
 /* Wider screens ----------------------------------------------------------- */
+
+/* Fit, diets, traces, better choices ---------------------------------------- */
+
+.diet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-diet {
+  border: 1px solid currentColor;
+}
+
+.badge-diet-yes {
+  color: var(--include);
+}
+
+.badge-diet-no {
+  color: var(--exclude);
+}
+
+.badge-diet-unknown {
+  color: var(--ink-soft);
+  border-style: dashed;
+}
+
+.fit {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+}
+
+.fit-yes {
+  background: var(--include-bg);
+}
+
+.fit-no {
+  background: var(--exclude-bg);
+  border-left: 4px solid var(--exclude);
+}
+
+.fit-no h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.fit-no ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.ingredient-unrecognised .badge {
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+
+.traces {
+  margin: 12px 0 0;
+}
+
+.better-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 @media (min-width: 768px) {
   .masthead,

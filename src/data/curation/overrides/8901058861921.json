@@ -1,0 +1,31 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Milkybar",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Milk solids (35%)"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Hydrogenated vegetable fats"
+    },
+    {
+      "text": "Fractionated vegetable fat"
+    },
+    {
+      "text": "Emulsifier (Soya lecithin)",
+      "id": "emulsifier",
+      "contains": [
+        {
+          "text": "Soya lecithin"
+        }
+      ]
+    },
+    {
+      "text": "Nature-Identical flavouring substance"
+    }
+  ]
+}

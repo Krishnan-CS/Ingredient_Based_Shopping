@@ -1,0 +1,155 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Yippee! Noodles (Palm Oil)",
+  "category": "Instant foods",
+  "ingredients": [
+    {
+      "text": "Refined Wheat Flour (Maida)(78.4%)",
+      "contains": [
+        {
+          "text": "Maida"
+        }
+      ]
+    },
+    {
+      "text": "Refined Palm Oil"
+    },
+    {
+      "text": "Iodized Salt"
+    },
+    {
+      "text": "Wheat Gluten (0.4%)"
+    },
+    {
+      "text": "Thickeners (INS 508, INS 412)",
+      "id": "thickener"
+    },
+    {
+      "text": "Stabilizers (INS 170(i), INS 339(ii), INS 450(iii), INS 452(i))",
+      "id": "stabiliser"
+    },
+    {
+      "text": "Acidity Regulators (INS 501(i), INS 500(i), INS 330)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Dehydrated Vegetables [Beans (9.5%), Carrot (7.1%), Onion (4.6%) and Cabbage (3.8%)]",
+      "contains": [
+        {
+          "text": "Beans"
+        },
+        {
+          "text": "Carrot"
+        },
+        {
+          "text": "Onion"
+        },
+        {
+          "text": "Cabbage"
+        }
+      ]
+    },
+    {
+      "text": "Instant Noodle Powder {Refined Wheat Flour (Maida) (15.8%), Refined Palm Oil, Iodized Salt, Wheat Gluten (0.07%), Spices and Condiments (17.6%) [Garlic, Coriander, Cumin, Ginger, Chilli, Aniseed, Fenugreek, Black Pepper, Cardamom, Nutmeg, Caraway, Cinnamon, Clove and Turmeric], Sugar, Iodized Salt, Hydrolyzed Vegetable Protein, Natural Flavours and Natural Flavouring Substances, Nature Identical Flavouring Substances, Maltodextrin, Yeast Extract, Acidity Regulator (INS 330), Flavour Enhancers (INS 627, INS 631) and Anticaking Agent (INS 551)",
+      "contains": [
+        {
+          "text": "Refined Wheat Flour (Maida)",
+          "contains": [
+            {
+              "text": "Maida"
+            }
+          ]
+        },
+        {
+          "text": "Refined Palm Oil"
+        },
+        {
+          "text": "Iodized Salt"
+        },
+        {
+          "text": "Wheat Gluten"
+        },
+        {
+          "text": "Spices and Condiments [Garlic, Coriander, Cumin, Ginger, Chilli, Aniseed, Fenugreek, Black Pepper, Cardamom, Nutmeg, Caraway, Cinnamon, Clove and Turmeric]",
+          "contains": [
+            {
+              "text": "Garlic"
+            },
+            {
+              "text": "Coriander"
+            },
+            {
+              "text": "Cumin"
+            },
+            {
+              "text": "Ginger"
+            },
+            {
+              "text": "Chilli"
+            },
+            {
+              "text": "Aniseed"
+            },
+            {
+              "text": "Fenugreek"
+            },
+            {
+              "text": "Black Pepper"
+            },
+            {
+              "text": "Cardamom"
+            },
+            {
+              "text": "Nutmeg"
+            },
+            {
+              "text": "Caraway"
+            },
+            {
+              "text": "Cinnamon"
+            },
+            {
+              "text": "Clove"
+            },
+            {
+              "text": "Turmeric"
+            }
+          ]
+        },
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "Iodized Salt"
+        },
+        {
+          "text": "Hydrolyzed Vegetable Protein"
+        },
+        {
+          "text": "Natural Flavours and Natural Flavouring Substances"
+        },
+        {
+          "text": "Nature Identical Flavouring Substances"
+        },
+        {
+          "text": "Maltodextrin"
+        },
+        {
+          "text": "Yeast Extract"
+        },
+        {
+          "text": "Acidity Regulator (INS 330)",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "Flavour Enhancers (INS 627, INS 631)",
+          "id": "flavour-enhancer"
+        },
+        {
+          "text": "Anticaking Agent (INS 551",
+          "id": "anticaking-agent"
+        }
+      ]
+    }
+  ]
+}

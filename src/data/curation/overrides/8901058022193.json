@@ -1,0 +1,138 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Masala Noodles",
+  "category": "Instant foods",
+  "ingredients": [
+    {
+      "text": "Noodles",
+      "contains": [
+        {
+          "text": "refined wheat flour (maida)",
+          "contains": [
+            {
+              "text": "maida"
+            }
+          ]
+        },
+        {
+          "text": "palm oil"
+        },
+        {
+          "text": "iodized salt"
+        },
+        {
+          "text": "wheat gluten"
+        },
+        {
+          "text": "thickeners (508 & 412)",
+          "id": "thickener"
+        },
+        {
+          "text": "acidity regulators (501(i) & 500(ii))",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "humectant (451(i))",
+          "id": "humectant"
+        }
+      ]
+    },
+    {
+      "text": "Masala TASTEMAKER",
+      "contains": [
+        {
+          "text": "mixed spices (26.2%) (onion powder, coriander powder, red chilli powder, turmeric powder, garlic powder, cumin powder, aniseed powder, ginger powder, fenugreek powder, black pepper powder, toasted onion powder, clove powder, green cardamom powder, nutmeg powder)",
+          "contains": [
+            {
+              "text": "onion powder"
+            },
+            {
+              "text": "coriander powder"
+            },
+            {
+              "text": "red chilli powder"
+            },
+            {
+              "text": "turmeric powder"
+            },
+            {
+              "text": "garlic powder"
+            },
+            {
+              "text": "cumin powder"
+            },
+            {
+              "text": "aniseed powder"
+            },
+            {
+              "text": "ginger powder"
+            },
+            {
+              "text": "fenugreek powder"
+            },
+            {
+              "text": "black pepper powder"
+            },
+            {
+              "text": "toasted onion powder"
+            },
+            {
+              "text": "clove powder"
+            },
+            {
+              "text": "green cardamom powder"
+            },
+            {
+              "text": "nutmeg powder"
+            }
+          ]
+        },
+        {
+          "text": "hydrolysed groundnut protein"
+        },
+        {
+          "text": "refined wheat flour (maida)",
+          "contains": [
+            {
+              "text": "maida"
+            }
+          ]
+        },
+        {
+          "text": "sugar"
+        },
+        {
+          "text": "starch"
+        },
+        {
+          "text": "palm oil"
+        },
+        {
+          "text": "iodized salt"
+        },
+        {
+          "text": "thickener (508)",
+          "id": "thickener"
+        },
+        {
+          "text": "acidity regulator (330)",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "flavour enhancer (635)",
+          "id": "flavour-enhancer"
+        },
+        {
+          "text": "colour (150d)",
+          "id": "colour"
+        },
+        {
+          "text": "mineral"
+        },
+        {
+          "text": "wheat gluten"
+        }
+      ]
+    }
+  ]
+}

@@ -100,7 +100,7 @@ export function validateCatalog(raw: RawCatalog): ValidatedCatalog {
       }
       return
     }
-    products.push({ ...p, ingredients })
+    products.push({ ...p, ingredients, labelStatus: 'complete' })
   })
 
   return { products, vocabulary, errors }

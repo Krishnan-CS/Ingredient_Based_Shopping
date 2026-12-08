@@ -1,0 +1,87 @@
+"""OFF record mapping (catalog-ingestion, "Field mapping"), from shared/test-vectors/off-map/."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from app.ingest.categories import load_category_map
+from app.ingest.off_map import (
+    MappedProduct,
+    OffEntry,
+    Skipped,
+    map_record,
+    nutrition_complete,
+    record_from_api,
+    record_from_row,
+)
+
+from .test_vectors import load
+
+API_RECORDS = load("off-map/api-records.json")
+ROWS = load("off-map/rows.json")
+RULES = load_category_map()
+
+
+def entry_json(e: OffEntry) -> dict[str, Any]:
+    out: dict[str, Any] = {"text": e.text}
+    if e.off_id:
+        out["offId"] = e.off_id
+    if e.contains:
+        out["contains"] = [entry_json(c) for c in e.contains]
+    return out
+
+
+def as_json(p: MappedProduct) -> dict[str, Any]:
+    return {
+        "id": p.id,
+        "gtin": p.gtin,
+        "name": p.name,
+        "brand": p.brand,
+        "category": p.category,
+        "netQuantity": None if p.net_quantity is None else {"value": p.net_quantity[0], "unit": p.net_quantity[1]},
+        "nutrition": p.nutrition,
+        "nutritionComplete": nutrition_complete(p.nutrition),
+        "entries": None if p.entries is None else [entry_json(e) for e in p.entries],
+        "ingredientsText": p.ingredients_text,
+        "allergens": p.allergens,
+        "traces": p.traces,
+        "novaGroup": p.nova_group,
+        "popularity": p.popularity,
+        "url": p.url,
+        "droppedFragments": p.dropped_fragments,
+    }
+
+
+def assert_subset(got: Any, want: Any, path: str = "") -> None:
+    """Every key in `want` must match; extra keys in `got` are fine."""
+    if isinstance(want, dict):
+        assert isinstance(got, dict), path
+        for key, value in want.items():
+            assert key in got, f"{path}.{key} missing"
+            assert_subset(got[key], value, f"{path}.{key}")
+    else:
+        assert got == want, f"{path}: {got!r} != {want!r}"
+
+
+@pytest.mark.parametrize("case", API_RECORDS, ids=lambda c: c["name"])
+def test_api_record_matches_typescript(case: dict[str, Any]) -> None:
+    result = map_record(record_from_api(case["product"]), "2026-12-01")
+    assert isinstance(result, MappedProduct)
+    got = as_json(result)
+    # The TypeScript importer omits optional nutrients it does not know; we keep them as None.
+    nutrition = {k: v for k, v in got["nutrition"].items() if v is not None}
+    assert_subset({**got, "nutrition": nutrition}, case["expected"])
+    assert nutrition.keys() == case["expected"]["nutrition"].keys()
+
+
+@pytest.mark.parametrize("case", ROWS, ids=lambda c: c["name"])
+def test_export_row(case: dict[str, Any]) -> None:
+    result = map_record(record_from_row(case["row"]), "2026-12-01", RULES)
+    if "skipped" in case["expected"]:
+        assert isinstance(result, Skipped)
+        assert result.reason == case["expected"]["skipped"]
+        return
+    assert isinstance(result, MappedProduct)
+    assert_subset(as_json(result), case["expected"])

@@ -1,0 +1,101 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Millet Muesli Chocolate & Cranberry",
+  "category": "Breakfast cereals",
+  "ingredients": [
+    {
+      "text": "Millets (Ragi-Finger Millet, Jowar-Soghum, Bajra - Pearl Millet, Little Millet, Kodo & Foxtail)",
+      "id": "millet",
+      "contains": [
+        {
+          "text": "Ragi-Finger Millet"
+        },
+        {
+          "text": "Jowar-Soghum"
+        },
+        {
+          "text": "Bajra - Pearl Millet"
+        },
+        {
+          "text": "Little Millet"
+        },
+        {
+          "text": "Kodo"
+        },
+        {
+          "text": "Foxtail"
+        }
+      ]
+    },
+    {
+      "text": "Dark Chocolate"
+    },
+    {
+      "text": "Cereal (Quinoa, Jumbo Oats, Brown Rice)",
+      "contains": [
+        {
+          "text": "Quinoa"
+        },
+        {
+          "text": "Jumbo Oats"
+        },
+        {
+          "text": "Brown Rice"
+        }
+      ]
+    },
+    {
+      "text": "Dry Fruits and Nuts (Sliced Cranberry, Raisins, Sliced Almonds)",
+      "contains": [
+        {
+          "text": "Sliced Cranberry"
+        },
+        {
+          "text": "Raisins"
+        },
+        {
+          "text": "Sliced Almonds"
+        }
+      ]
+    },
+    {
+      "text": "Seeds (Pumpkin, Chia, Flax)",
+      "contains": [
+        {
+          "text": "Pumpkin"
+        },
+        {
+          "text": "Chia"
+        },
+        {
+          "text": "Flax"
+        }
+      ]
+    },
+    {
+      "text": "Soya Flakes"
+    },
+    {
+      "text": "Date Syrup"
+    },
+    {
+      "text": "Jaggery Powder"
+    },
+    {
+      "text": "Rice Bran Oil"
+    },
+    {
+      "text": "Dark Chocolate Flavour"
+    },
+    {
+      "text": "Pink Salt"
+    },
+    {
+      "text": "Antioxidant INS 307b",
+      "id": "antioxidant"
+    },
+    {
+      "text": "Added Natural or Nature Identical Flavouring Substances"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "KitKat",
+  "brand": "Nestlé",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Milk Solids"
+    },
+    {
+      "text": "Fractionated vegetable Fat"
+    },
+    {
+      "text": "Hydrogenated Vegetable fats"
+    },
+    {
+      "text": "Refined Wheat flour (Maida)",
+      "contains": [
+        {
+          "text": "Maida"
+        }
+      ]
+    },
+    {
+      "text": "Cocoa solids (4.5%)"
+    },
+    {
+      "text": "Emulsifier (Soya lecithin)",
+      "id": "emulsifier",
+      "contains": [
+        {
+          "text": "Soya lecithin"
+        }
+      ]
+    },
+    {
+      "text": "Yeast"
+    },
+    {
+      "text": "Raising agent",
+      "id": "raising-agent"
+    },
+    {
+      "text": "Artificial flavouring substance (vanilla)",
+      "contains": [
+        {
+          "text": "vanilla"
+        }
+      ]
+    },
+    {
+      "text": "Iodised salt"
+    },
+    {
+      "text": "Flour treatment agent (516)",
+      "id": "flour-treatment-agent"
+    },
+    {
+      "text": "Nature Identical flavoring substance"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "name": "vegetarian product",
+    "ingredients": [
+      "Refined wheat flour",
+      "Sugar",
+      "Palm oil"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "yes",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "milk solids rule out vegan on a complete label",
+    "ingredients": [
+      "Sugar",
+      "Milk solids"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "milk solids rule out vegan on a partial label",
+    "ingredients": [
+      "Milk solids"
+    ],
+    "status": "partial",
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "no",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "onion powder rules out Jain only",
+    "ingredients": [
+      "Rice",
+      "Onion powder"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "yes",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "egg allowed for eggetarian",
+    "ingredients": [
+      "Refined wheat flour",
+      "Egg"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "chicken rules out every diet",
+    "ingredients": [
+      "Chicken",
+      "Salt"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "gelatine rules out vegetarian",
+    "ingredients": [
+      "Sugar",
+      "Gelatine"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "honey rules out vegan and Jain",
+    "ingredients": [
+      "Oats",
+      "Honey"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "whey protein isolate is dairy",
+    "ingredients": [
+      "Whey protein isolate"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "milk chocolate is dairy",
+    "ingredients": [
+      "Wheat flour",
+      "Milk chocolate"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "partial label is unknown",
+    "ingredients": [
+      "Sugar"
+    ],
+    "status": "partial",
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "missing label is unknown",
+    "ingredients": [],
+    "status": "missing",
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "OFF says non-vegan: vegan becomes unknown",
+    "ingredients": [
+      "Sugar",
+      "Salt"
+    ],
+    "status": "complete",
+    "off": [
+      "en:non-vegan",
+      "en:vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "unknown",
+      "jain": "yes"
+    },
+    "disagreements": [
+      "vegan"
+    ]
+  },
+  {
+    "name": "OFF says non-vegetarian: every yes becomes unknown",
+    "ingredients": [
+      "Sugar",
+      "Salt"
+    ],
+    "status": "complete",
+    "off": [
+      "en:non-vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "unknown",
+      "jain": "unknown"
+    },
+    "disagreements": [
+      "vegetarian",
+      "eggetarian",
+      "vegan",
+      "jain"
+    ]
+  },
+  {
+    "name": "OFF disagreement never upgrades a no",
+    "ingredients": [
+      "Milk"
+    ],
+    "status": "complete",
+    "off": [
+      "en:vegan"
+    ],
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "yes"
+    }
+  }
+]

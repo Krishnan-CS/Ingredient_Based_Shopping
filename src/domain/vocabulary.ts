@@ -2,11 +2,56 @@ import { normalize } from './normalize'
 import type { CatalogError, Term, TermId, Vocabulary } from './types'
 
 export interface VocabularyInput {
-  ingredients: { id: string; name: string; synonyms?: string[] }[]
-  groups: { id: string; name: string; synonyms?: string[]; members: string[]; rationale?: string }[]
+  ingredients: { id: string; name: string; synonyms?: string[]; offIds?: string[]; offAllergenIds?: string[] }[]
+  groups: {
+    id: string
+    name: string
+    synonyms?: string[]
+    members: string[]
+    rationale?: string
+    offIds?: string[]
+    offAllergenIds?: string[]
+  }[]
+  /** Broad Open Food Facts taxonomy parents never used to resolve an entry (used by the backend importer). */
+  offStopList?: string[]
 }
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const OFF_ID = /^[a-z]{2,3}:\S+$/
+
+/**
+ * Open Food Facts taxonomy ids and allergen tags must each point to exactly one term.
+ * Only the backend importer resolves through them; validation is mirrored here so both sides agree.
+ */
+function checkOffIds(input: VocabularyInput, errors: CatalogError[]) {
+  const offOwner = new Map<string, string>()
+  const allergenOwner = new Map<string, string>()
+  const check = (owner: Map<string, string>, label: string, termId: string, ids: string[] | undefined) => {
+    for (const offId of ids ?? []) {
+      if (!OFF_ID.test(offId)) {
+        errors.push({ message: `${label} "${offId}" on "${termId}" is not of the form "en:name"` })
+        continue
+      }
+      const existing = owner.get(offId)
+      if (existing !== undefined && existing !== termId) {
+        errors.push({ message: `${label} "${offId}" maps to both "${existing}" and "${termId}"` })
+        continue
+      }
+      owner.set(offId, termId)
+    }
+  }
+  const seen = new Set<string>()
+  for (const t of [...input.ingredients, ...input.groups]) {
+    if (seen.has(t.id)) continue // duplicate slugs are reported elsewhere
+    seen.add(t.id)
+    if ('members' in t && t.offIds?.length) {
+      errors.push({ message: `Group "${t.id}" lists taxonomy ids; only ingredients may` })
+    } else {
+      check(offOwner, 'Taxonomy id', t.id, t.offIds)
+    }
+    check(allergenOwner, 'Allergen tag', t.id, t.offAllergenIds)
+  }
+}
 
 /**
  * Build lookup structures from the vocabulary JSON. Ingredients and groups
@@ -75,6 +120,8 @@ export function buildVocabulary(input: VocabularyInput): { vocabulary: Vocabular
       groupsOf.set(m, [...(groupsOf.get(m) ?? []), term.id])
     }
   }
+
+  checkOffIds(input, errors)
 
   return { vocabulary: { terms, ingredientLookup, groupsOf }, errors }
 }

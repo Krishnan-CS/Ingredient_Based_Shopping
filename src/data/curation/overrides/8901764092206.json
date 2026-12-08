@@ -1,0 +1,38 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Maaza Mango Drink",
+  "brand": "Maaza",
+  "category": "Beverages",
+  "notes": "Flavouring sub-list kept as one entry.",
+  "ingredients": [
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Mango Pulp (19.5%)"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "ACIDITY REGULATORS (330, 331(iii))",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Antioxidant (300)",
+      "id": "antioxidant"
+    },
+    {
+      "text": "Preservative (202)",
+      "id": "preservative"
+    },
+    {
+      "text": "Colour (110)",
+      "id": "colour"
+    },
+    {
+      "text": "Mango Flavours (Natural, Nature-Identical & Artificial Flavouring Substances)",
+      "id": "flavouring"
+    }
+  ]
+}

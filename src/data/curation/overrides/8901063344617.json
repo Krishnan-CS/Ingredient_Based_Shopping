@@ -1,0 +1,62 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Atta Bread",
+  "category": "Breads",
+  "ingredients": [
+    {
+      "text": "Wheat Flour (atta) (38%)",
+      "contains": [
+        {
+          "text": "atta"
+        }
+      ]
+    },
+    {
+      "text": "Refined Wheat Flour (maida)",
+      "contains": [
+        {
+          "text": "maida"
+        }
+      ]
+    },
+    {
+      "text": "Yeast"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Vital Gluten"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Refined Palmolein Oil"
+    },
+    {
+      "text": "Colour (150a)",
+      "id": "colour"
+    },
+    {
+      "text": "Preservative (282)",
+      "id": "preservative"
+    },
+    {
+      "text": "Emulsifier (472)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "Improver[1100(i)]",
+      "id": "flour-treatment-agent"
+    },
+    {
+      "text": "Acidity Regulator (260)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Vitamins And Flour Treatment Agent (510)",
+      "id": "flour-treatment-agent"
+    }
+  ]
+}

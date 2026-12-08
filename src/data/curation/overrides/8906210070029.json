@@ -1,0 +1,71 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Millet Bhujia",
+  "category": "Snacks",
+  "notes": "OFF ingredient text is truncated inside the seasoning list.",
+  "ingredients": [
+    {
+      "text": "Flour Mix [Chana Dal, Jowar (8.5%), Rice, Ragi (3%)]",
+      "contains": [
+        {
+          "text": "Chana Dal"
+        },
+        {
+          "text": "Jowar"
+        },
+        {
+          "text": "Rice"
+        },
+        {
+          "text": "Ragi"
+        }
+      ]
+    },
+    {
+      "text": "Seasoning [Iodised Salt, Sugar, White Dextrin, Onion Powder, Mint Leaves, Coriander Powder, Red Chilli Powder, Garlic Powder, Turmeric Powder, Mango Powder, Spices & Condiments, Citric Acid (INS 330), Rice Bran Oil …]",
+      "id": "seasoning",
+      "contains": [
+        {
+          "text": "Iodised Salt"
+        },
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "White Dextrin"
+        },
+        {
+          "text": "Onion Powder"
+        },
+        {
+          "text": "Mint Leaves"
+        },
+        {
+          "text": "Coriander Powder"
+        },
+        {
+          "text": "Red Chilli Powder"
+        },
+        {
+          "text": "Garlic Powder"
+        },
+        {
+          "text": "Turmeric Powder"
+        },
+        {
+          "text": "Mango Powder"
+        },
+        {
+          "text": "Spices & Condiments"
+        },
+        {
+          "text": "Citric Acid (INS 330)",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "Rice Bran Oil"
+        }
+      ]
+    }
+  ]
+}

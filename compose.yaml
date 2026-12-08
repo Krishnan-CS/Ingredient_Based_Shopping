@@ -2,7 +2,8 @@
 # Settings come from .env (copy .env.example). Then open http://localhost:5173 (WEB_PORT)
 #
 #   db       PostgreSQL 18, data kept in the pgdata volume
-#   migrate  one-shot: apply migrations, then load the sample catalog (idempotent; profiles untouched)
+#   migrate  one-shot: apply migrations, then load the catalog named by CATALOG_SOURCE (sample by default;
+#            off-india loads the latest snapshot in data/raw/openfoodfacts). Idempotent; profiles untouched.
 #   api      FastAPI on :8000, reloads on changes to backend/app
 #   web      Vite dev server on :5173, proxies /api to the api service
 name: ibs
@@ -16,11 +17,14 @@ x-backend: &backend
   user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
   volumes:
     - .:/app
+    # Open Food Facts export (~7.8 GB), kept out of the checkout and out of git.
+    - offdata:/offdata
   environment:
     LOADER_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ibs}:${POSTGRES_PASSWORD:-ibs}@db:5432/${POSTGRES_DB:-ibs}
     DATABASE_URL: postgresql+psycopg://ibs_api:${API_DB_PASSWORD:-ibs_api}@db:5432/${POSTGRES_DB:-ibs}
     API_DB_PASSWORD: ${API_DB_PASSWORD:-ibs_api}
     API_LOG_LEVEL: ${API_LOG_LEVEL:-info}
+    CATALOG_SOURCE: ${CATALOG_SOURCE:-sample}
 
 services:
   db:
@@ -42,7 +46,7 @@ services:
 
   migrate:
     <<: *backend
-    command: ["sh", "-c", "alembic upgrade head && python -m app.ingest.load --source sample"]
+    command: ["sh", "-c", "alembic upgrade head && python -m app.ingest.load --source \"$${CATALOG_SOURCE}\""]
     depends_on:
       db:
         condition: service_healthy
@@ -80,3 +84,4 @@ services:
 
 volumes:
   pgdata:
+  offdata:

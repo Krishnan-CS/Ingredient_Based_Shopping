@@ -58,7 +58,7 @@ def test_invalid_catalog_loads_nothing(clean_db: Engine) -> None:
 def test_cli_exits_non_zero_on_invalid_data(clean_db: Engine, monkeypatch: pytest.MonkeyPatch) -> None:
     broken = read_sample()
     broken["products"].append(copy.deepcopy(broken["products"][0]))
-    monkeypatch.setitem(load_module.SOURCES, "sample", lambda: broken)
+    monkeypatch.setattr(load_module, "read_sample", lambda: broken)
     monkeypatch.setattr(load_module, "loader_engine", lambda: clean_db)
     assert load_module.main(["--source", "sample"]) == 1
     assert _ids(clean_db) == []
@@ -126,3 +126,19 @@ def test_new_synonym_changes_composition_on_reload(clean_db: Engine) -> None:
     with clean_db.connect() as conn:
         comp = conn.execute(text("SELECT composition FROM catalog.product WHERE id = 'test-gur'")).scalar_one()
     assert {"jaggery", "added-sugars"} <= set(comp)
+
+
+def test_every_sample_product_is_complete(sample_db: Engine) -> None:
+    """The sample goes through the same pipeline as the India catalog, and every product is fully recognised."""
+    with sample_db.connect() as conn:
+        statuses = conn.execute(text("SELECT label_status, count(*) FROM catalog.product GROUP BY 1")).all()
+        unrecognised = conn.execute(
+            text("SELECT count(*) FROM catalog.product WHERE unrecognised <> '[]'")
+        ).scalar_one()
+        eligible = conn.execute(text("SELECT count(*) FROM catalog.product_features WHERE eligible_base")).scalar_one()
+        load = conn.execute(text("SELECT source, summary FROM catalog.catalog_load")).one()
+    assert statuses == [("complete", 35)]
+    assert unrecognised == 0
+    assert eligible == 35
+    assert load.source == "sample"
+    assert load.summary["labelStatus"] == {"complete": 35, "partial": 0, "missing": 0}

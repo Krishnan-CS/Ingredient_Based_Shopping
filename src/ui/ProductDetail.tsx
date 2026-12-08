@@ -1,10 +1,12 @@
 import { entryMatchesTerm } from '../domain/match'
-import type { IngredientEntry, Nutrition, Vocabulary } from '../domain/types'
+import type { Diet, DietValue, IngredientEntry, LabelStatus, Nutrition, TermId, Vocabulary } from '../domain/types'
+import { useProfile } from '../profile/profileContext'
+import type { Fit, ProductView } from '../sources/CatalogService'
 import { useCatalog } from './catalogContext'
-import { formatInr, formatQuantity, resultsHref } from './format'
+import { formatInr, formatQuantity, productHref, resultsHref } from './format'
 import { LoadError } from './LoadError'
 import { useFilters } from './useFilters'
-import { useProduct } from './useProducts'
+import { useAlternatives, useProduct } from './useProducts'
 
 export function ProductDetail({ id }: { id: string }) {
   const { vocabulary } = useCatalog()
@@ -71,6 +73,10 @@ export function ProductDetail({ id }: { id: string }) {
             </div>
           )}
           <div>
+            <dt>Label</dt>
+            <dd>{LABEL_STATUS[product.labelStatus]}</dd>
+          </div>
+          <div>
             <dt>Price</dt>
             <dd>
               {offers.length === 0
@@ -91,19 +97,140 @@ export function ProductDetail({ id }: { id: string }) {
             <span>· label data fetched {product.provenance.fetchedAt}</span>
           </p>
         )}
+        {product.diets && <DietBadges diets={product.diets} />}
       </header>
+
+      {product.fit && <FitStatement fit={product.fit} />}
 
       <section aria-labelledby="ingredients-heading">
         <h2 id="ingredients-heading">Ingredients</h2>
-        <p className="section-note">As printed on the label, in label order.</p>
-        <IngredientList entries={product.ingredients} include={filters.include} vocabulary={vocabulary} />
+        {product.labelStatus === 'missing' || product.ingredients.length === 0 ? (
+          <p className="section-note">No ingredient list is available for this product. Check the pack.</p>
+        ) : (
+          <>
+            <p className="section-note">As printed on the label, in label order.</p>
+            <IngredientList entries={product.ingredients} include={filters.include} vocabulary={vocabulary} />
+          </>
+        )}
+        <Traces product={product} vocabulary={vocabulary} />
       </section>
 
       <section aria-labelledby="nutrition-heading">
         <h2 id="nutrition-heading">Nutrition</h2>
         <NutritionTable nutrition={product.nutrition} />
       </section>
+
+      <BetterChoices id={product.id} category={product.category} query={query} />
     </article>
+  )
+}
+
+const LABEL_STATUS: Record<LabelStatus, string> = {
+  complete: 'All ingredients recognised',
+  partial: 'Some ingredients not recognised',
+  missing: 'No ingredient list',
+}
+
+/** Diet names as used mid-sentence ("Jain" is a proper noun). */
+const DIET_NAMES: Record<Diet, string> = { vegetarian: 'vegetarian', eggetarian: 'eggetarian', vegan: 'vegan', jain: 'Jain' }
+const capitalise = (s: string) => s[0].toUpperCase() + s.slice(1)
+const DIET_TEXT: Record<DietValue, (name: string) => string> = {
+  yes: (name) => capitalise(name),
+  no: (name) => `Not ${name}`,
+  unknown: (name) => `Not known to be ${name}`,
+}
+
+/** Diet compatibility as read from the label (catalog-ingestion, diet rules). */
+function DietBadges({ diets }: { diets: Record<Diet, DietValue> }) {
+  return (
+    <ul className="diet-badges" aria-label="Diet, from the label">
+      {(Object.keys(DIET_NAMES) as Diet[]).map((d) => (
+        <li key={d} className={`badge badge-diet badge-diet-${diets[d]}`}>
+          {DIET_TEXT[diets[d]](DIET_NAMES[d])}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function FitStatement({ fit }: { fit: Fit }) {
+  if (fit.eligible) {
+    return (
+      <p className="fit fit-yes">
+        <strong>Fits your preferences.</strong> Nothing on its label breaks your rules.
+      </p>
+    )
+  }
+  return (
+    <section className="fit fit-no" aria-labelledby="fit-heading">
+      <h2 id="fit-heading">Doesn't fit your preferences</h2>
+      <ul>
+        {fit.brokenRules.map((r, i) => (
+          <li key={i}>{r.text}</li>
+        ))}
+      </ul>
+      <a href="#/preferences">Review your preferences</a>
+    </section>
+  )
+}
+
+/** "May contain" names, leaving out a group when one of its members is listed (peanuts, not also "nuts and peanuts"). */
+function traceNames(traces: TermId[], vocabulary: Vocabulary): string[] {
+  return traces
+    .filter((id) => {
+      const term = vocabulary.terms.get(id)
+      if (term?.kind !== 'group') return true
+      return !traces.some((other) => other !== id && (vocabulary.groupsOf.get(other) ?? []).includes(id))
+    })
+    .map((id) => (vocabulary.terms.get(id)?.name ?? id).toLowerCase())
+}
+
+function Traces({ product, vocabulary }: { product: ProductView; vocabulary: Vocabulary }) {
+  const names = traceNames(product.traces ?? [], vocabulary)
+  if (names.length === 0) return null
+  return (
+    <p className="traces">
+      <strong>May contain:</strong> {names.join(', ')}
+    </p>
+  )
+}
+
+/** product-browsing, "Better choices on product detail". */
+function BetterChoices({ id, category, query }: { id: string; category: string; query: string }) {
+  const profile = useProfile()
+  const { state, retry, enabled } = useAlternatives(id)
+  if (!enabled || !profile.hasPreferences) return null
+  return (
+    <section aria-labelledby="better-heading" className="better-choices">
+      <h2 id="better-heading">Better choices</h2>
+      {state.status === 'loading' && <p role="status">Looking for better choices…</p>}
+      {state.status === 'error' && <LoadError onRetry={retry} />}
+      {state.status === 'ready' &&
+        (state.data === null || state.data.items.length === 0 ? (
+          <p className="section-note">No better choices in {category.toLowerCase()} for your preferences.</p>
+        ) : (
+          <>
+            <p className="section-note">In {category.toLowerCase()}, compared with this product for your preferences.</p>
+            <ol className="better-list">
+              {state.data.items.map((p) => (
+                <li key={p.id}>
+                  <a className="card" href={productHref(p.id, query)}>
+                    <span className="card-brand">{p.brand}</span>
+                    <span className="card-name">{p.name}</span>
+                    <span className="card-reasons">
+                      {p.recommendation?.reasons.map((r, i) => (
+                        <span key={i} className={`reason reason-${r.kind}`}>
+                          {r.text}
+                        </span>
+                      ))}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        ))}
+    </section>
   )
 }
 
@@ -114,7 +241,11 @@ function IngredientList({ entries, include, vocabulary }: { entries: IngredientE
         const matched = include.some((t) => entryMatchesTerm(e.id, t, vocabulary))
         return (
           <li key={i}>
-            {matched ? (
+            {e.id === null ? (
+              <span className="ingredient-unrecognised">
+                {e.text} <span className="badge badge-warn">not recognised</span>
+              </span>
+            ) : matched ? (
               <mark className="ingredient-match">
                 {e.text}
                 <span className="visually-hidden"> (matches your include list)</span>

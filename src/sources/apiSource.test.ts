@@ -45,6 +45,22 @@ describe('apiService', () => {
     expect(calls[0].searchParams.get('limit')).toBe('100')
     expect(page.total).toBe(1)
     expect(page.items[0].composition.has('oats')).toBe(true)
+    expect(calls[0].searchParams.has('complete')).toBe(false)
+  })
+
+  it('sends complete=1 for "Only fully recognised labels"', async () => {
+    const calls = mockFetch(() => ({ body: { items: [], total: 0, limit: 10, offset: 0, nextOffset: null, ignoredTerms: [] } }))
+    await apiService.searchProducts({ include: [], exclude: ['palm-oil'], completeOnly: true }, { limit: 10, offset: 0 })
+    expect(calls[0].searchParams.get('complete')).toBe('1')
+  })
+
+  it('maps label status, diets and an unknown quantity', () => {
+    const p = toProduct({ ...apiProduct, netQuantity: null, labelStatus: 'partial', novaGroup: 3 })
+    expect(p.netQuantity).toBeUndefined()
+    expect(p.labelStatus).toBe('partial')
+    expect(p.diets?.vegan).toBe('yes')
+    expect(p.novaGroup).toBe(3)
+    expect(toProduct(apiProduct).novaGroup).toBeUndefined()
   })
 
   it('maps nulls to absent fields but keeps unknown nutrients as null', () => {

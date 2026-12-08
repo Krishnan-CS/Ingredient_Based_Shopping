@@ -20,13 +20,51 @@ docker compose up
 Then open http://localhost:5173. On first start the stack:
 
 1. starts PostgreSQL (data is kept in the `pgdata` volume),
-2. runs the one-off `migrate` service, which applies the database migrations and loads the sample catalog (35 products),
+2. runs the one-off `migrate` service, which applies the database migrations and loads the catalog: the 35-product sample by default, or every Open Food Facts product tagged for India with `CATALOG_SOURCE=off-india` in `.env` (see [Full India catalog](#full-india-catalog)),
 3. starts the API on http://localhost:8000 (interactive docs at http://localhost:8000/api/v1/docs),
 4. starts the Vite dev server, which forwards `/api` to the API.
 
 Restarting is safe. Reloading the catalog is idempotent and never touches preference profiles. To start from an empty database, run `docker compose down -v`. That deletes the volumes, including every profile.
 
 If ports 5173, 8000 or 5432 are taken, change `WEB_PORT`, `API_PORT` or `POSTGRES_PORT` in `.env`.
+
+## Full India catalog
+
+The full catalog is about 22,500 products tagged for India on [Open Food Facts](https://world.openfoodfacts.org), loaded from a dated snapshot in `data/raw/openfoodfacts/<export-date>/`. Snapshots are committed, so loading needs no network:
+
+```sh
+# in .env
+CATALOG_SOURCE=off-india
+# then
+docker compose up        # or, while the stack runs: docker compose run --rm migrate
+```
+
+Making a new snapshot downloads OFF's 7.8 GB export once, into the `offdata` volume:
+
+```sh
+docker compose run --rm migrate python -m app.ingest.off_export download
+docker compose run --rm migrate python -m app.ingest.off_export extract
+```
+
+About two thirds of India products have no ingredient list on Open Food Facts, and some list ingredients the vocabulary doesn't recognise. Every product therefore has a label status, "complete", "partial" or "missing", and the app says which. `src/data/README.md` covers snapshots, curation, coverage figures and the spot-check.
+
+## Recommendations
+
+With preferences saved (`#/preferences`), results can be shown in "Recommended for you" order, and product pages show "Better choices". Hard rules decide which products can be recommended:
+- complete label;
+- "yes" for the chosen diet;
+- nothing to avoid in the ingredients, unrecognised text, declared allergens or "may contain".
+
+Eligible products are then scored on preferred and limited ingredients and nutrition goals, and every result comes with the reasons for its place. Weights are in `backend/app/recommend/weights.py`. Products that break a hard rule are counted as "left out", never silently dropped.
+
+Measured on the compose stack with the full catalog (200 mixed requests, one at a time):
+
+| Requests | Median | p95 |
+|---|---:|---:|
+| Search (80) | 11.4 ms | 19.6 ms |
+| Recommended order (70) | 17.6 ms | 39.0 ms |
+| Better choices (50) | 18.2 ms | 26.0 ms |
+| All (200) | 16.5 ms | 34.6 ms |
 
 ## Local development without containers (conda)
 
@@ -89,6 +127,9 @@ All settings come from environment variables; `.env.example` lists them with saf
 | `API_DB_PASSWORD` | migrations | Password set for the `ibs_api` role |
 | `DATABASE_URL_TEST` | backend tests | Test database, wiped by the tests |
 | `API_LOG_LEVEL` | API | Log level |
+| `CATALOG_SOURCE` | compose `migrate` | Catalog loaded on start: `sample` (default) or `off-india` |
+| `OFF_EXPORT_DIR` | `off_export` | Where the full OFF export is downloaded (`data/off-export`, or the `offdata` volume in compose) |
+| `RAW_DATA_DIR`, `REPORT_DIR` | ingestion | Snapshot and coverage-report folders (default `data/raw/openfoodfacts`, `data/reports`) |
 | `WEB_PORT`, `API_PORT` | compose | Host ports |
 | `HOST_UID`, `HOST_GID` | compose | Run backend containers as you, so files they write stay yours |
 
@@ -96,9 +137,9 @@ All settings come from environment variables; `.env.example` lists them with saf
 
 | Layer | Where | What |
 |---|---|---|
-| Raw snapshots | `data/raw/<source>/<fetch-date>/` | Source responses exactly as received, never edited. The 35 sample products' Open Food Facts records are committed. Bulk exports (`*.parquet`, `*.jsonl`, `*.gz`) are git-ignored. |
-| Curation | `src/data/` (git) | The ingredient vocabulary and the curated sample catalog: the human-edited layer. See `src/data/README.md`. |
-| Serving | PostgreSQL schema `catalog` | Products, vocabulary, offers and term counts. Rebuilt by the loader in one transaction; read-only to the API. |
+| Raw snapshots | `data/raw/<source>/<fetch-date>/` | Source data exactly as received, never edited. Committed: the 35 sample products' Open Food Facts records, and each India extract snapshot (`india.parquet`, the OFF ingredient taxonomy and `meta.json`, a few MB). The full export and other bulk files are git-ignored. |
+| Curation | `src/data/` (git) | The ingredient vocabulary, the curated sample catalog, and India curation (per-product overrides and the category map): the human-edited layer. See `src/data/README.md`. |
+| Serving | PostgreSQL schema `catalog` | Products (with label status, diets and allergens), vocabulary, offers, term counts and recommendation features. Rebuilt by the loader in one transaction; read-only to the API. |
 | User data | PostgreSQL schema `userdata` | Anonymous preference profiles. Never touched by the loader. |
 
 The catalog can always be rebuilt offline from the snapshots and curation files.
@@ -109,4 +150,4 @@ Profiles are anonymous: `POST /api/v1/profiles` returns an id and a secret token
 
 ## Data licence
 
-Product data comes from [Open Food Facts](https://world.openfoodfacts.org) contributors, under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). See `src/data/README.md`.
+Product data comes from [Open Food Facts](https://world.openfoodfacts.org) contributors, under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). The snapshots and the loaded catalog are derived databases under the same licence. If the app is offered publicly, the derived database must also be offered under the ODbL. See `src/data/README.md`.

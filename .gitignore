@@ -15,7 +15,16 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Raw source snapshots: small per-product JSON snapshots are committed; bulk exports are not.
+# Raw source snapshots: small per-product JSON snapshots and the India extract snapshots (a few MB each) are
+# committed, so the catalog rebuilds offline; other bulk files are not.
 data/raw/**/*.parquet
 data/raw/**/*.gz
 data/raw/**/*.jsonl
+!data/raw/openfoodfacts/*/india.parquet
+!data/raw/openfoodfacts/*/ingredients-taxonomy.json.gz
+
+# Coverage reports written by each catalog load (the figures that matter are kept in src/data/README.md)
+data/reports/
+
+# Open Food Facts bulk export (multi-GB), downloaded by app.ingest.off_export
+data/off-export/

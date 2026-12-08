@@ -17,6 +17,10 @@ class Term:
     synonyms: tuple[str, ...] = ()
     members: tuple[TermId, ...] = ()
     rationale: str | None = None
+    off_ids: tuple[str, ...] = ()
+    """Open Food Facts ingredient-taxonomy ids that mean this ingredient (e.g. "en:palm-olein")."""
+    off_allergen_ids: tuple[str, ...] = ()
+    """Open Food Facts allergen tags that mean this term (e.g. "en:milk")."""
 
 
 @dataclass
@@ -26,6 +30,12 @@ class Vocabulary:
     """Normalised ingredient name or synonym → ingredient id (groups excluded)."""
     groups_of: dict[TermId, list[TermId]]
     """Ingredient id → ids of the groups it belongs to."""
+    off_lookup: dict[str, TermId] = field(default_factory=dict)
+    """OFF ingredient-taxonomy id → ingredient id."""
+    off_allergen_lookup: dict[str, TermId] = field(default_factory=dict)
+    """OFF allergen tag → term id (ingredient or group)."""
+    off_stop_list: frozenset[str] = frozenset()
+    """Broad OFF taxonomy parents never used to resolve an entry."""
 
 
 @dataclass

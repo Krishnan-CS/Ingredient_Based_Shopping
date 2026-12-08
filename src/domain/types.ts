@@ -23,12 +23,21 @@ export interface IngredientEntryInput {
   contains?: IngredientEntryInput[]
 }
 
-/** An ingredient entry after validation: always resolved to a canonical ingredient. */
+/**
+ * An ingredient entry after validation. `id` is the canonical ingredient, or null when the entry was not
+ * recognised (possible in the India catalog; every entry of the bundled sample is recognised).
+ */
 export interface IngredientEntry {
   text: string
-  id: TermId
+  id: TermId | null
   contains: IngredientEntry[]
 }
+
+/** complete: every entry recognised; partial: some entry not recognised; missing: no ingredient list. */
+export type LabelStatus = 'complete' | 'partial' | 'missing'
+
+export type DietValue = 'yes' | 'no' | 'unknown'
+export type Diet = 'vegetarian' | 'eggetarian' | 'vegan' | 'jain'
 
 export type NutritionBasis = '100g' | '100ml'
 
@@ -74,9 +83,12 @@ export interface Provenance {
 export interface Product {
   id: string
   name: string
+  /** "Unknown brand" when the source gives none. */
   brand: string
+  /** "Other" when the source category maps to none of ours. */
   category: string
-  netQuantity: NetQuantity
+  /** Absent when the source's quantity could not be read. */
+  netQuantity?: NetQuantity
   /** Barcode (EAN/GTIN). Used to join retailer offers to label data. */
   gtin?: string
   provenance?: Provenance
@@ -84,12 +96,27 @@ export interface Product {
   nutrition: Nutrition
   offers: Offer[]
   notes?: string
+  labelStatus: LabelStatus
+  /** All seven core nutrients are known. */
+  nutritionComplete?: boolean
+  /** Declared allergens, as vocabulary terms (with their groups). */
+  allergens?: TermId[]
+  /** "May contain", as vocabulary terms (with their groups). Never part of the composition. */
+  traces?: TermId[]
+  diets?: Record<Diet, DietValue>
+  /** NOVA processing group 1–4, absent when unknown. */
+  novaGroup?: number
 }
 
 /** A product with its precomputed composition, ready for filtering. */
 export interface IndexedProduct extends Product {
-  /** Every ingredient id (including nested sub-ingredients) plus every group they belong to. */
+  /** Every recognised ingredient id (including nested sub-ingredients) plus every group they belong to. */
   composition: ReadonlySet<TermId>
+  /**
+   * Terms whose name or synonym appears as a whole word in the text of unrecognised entries. A safety net
+   * for exclusions only (computed by the backend at load time; empty for the bundled sample).
+   */
+  textHits: ReadonlySet<TermId>
 }
 
 export type TermKind = 'ingredient' | 'group'
@@ -122,6 +149,10 @@ export interface CatalogError {
 export interface FilterState {
   include: TermId[]
   exclude: TermId[]
+  /** "Only fully recognised labels": hide partial and missing labels. Off when absent. */
+  completeOnly?: boolean
+  /** "Recommended for you" order (needs preferences); name order when absent. Not a filter: it never hides a product. */
+  order?: 'recommended'
 }
 
-export type FilterList = keyof FilterState
+export type FilterList = 'include' | 'exclude'

@@ -1,0 +1,40 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Rich Tomato Ketchup",
+  "category": "Sauces",
+  "ingredients": [
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Tomato paste (24.5%)"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Iodized salt"
+    },
+    {
+      "text": "Thickeners (E1422 & E415)",
+      "id": "thickener"
+    },
+    {
+      "text": "Acidity regulator (260)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Dehydrated onion"
+    },
+    {
+      "text": "Dried garlic"
+    },
+    {
+      "text": "Preservative (211)",
+      "id": "preservative"
+    },
+    {
+      "text": "Mixed spices"
+    }
+  ]
+}

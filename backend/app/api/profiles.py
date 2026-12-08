@@ -28,6 +28,7 @@ from app.api.deps import Conn
 from app.api.errors import ApiError
 from app.api.schemas import Model
 from app.db import tables as t
+from app.recommend.profile import RecProfile
 
 router = APIRouter()
 
@@ -85,6 +86,23 @@ def current_profile(
 
 
 ProfileId = Annotated[uuid.UUID, Depends(current_profile)]
+
+
+def optional_profile(
+    conn: Conn, credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)]
+) -> uuid.UUID | None:
+    """No token: None. A token that is wrong or whose profile is gone: 401, so the client can forget it."""
+    return None if credentials is None else current_profile(conn, credentials)
+
+
+OptionalProfileId = Annotated[uuid.UUID | None, Depends(optional_profile)]
+
+
+def rec_profile(conn: Connection, profile_id: uuid.UUID | None) -> RecProfile | None:
+    if profile_id is None:
+        return None
+    p = _read(conn, profile_id).preferences
+    return RecProfile.from_preferences(p.diet, p.avoid, p.limit, p.prefer, list(p.nutrition_goals))
 
 
 @router.post("/profiles", status_code=201, response_model=CreatedProfile, summary="Create an anonymous profile")

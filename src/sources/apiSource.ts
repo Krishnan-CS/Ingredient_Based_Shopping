@@ -1,11 +1,14 @@
 import { buildVocabulary } from '../domain/vocabulary'
 import type { FilterState, IndexedProduct, Product } from '../domain/types'
 import type { components } from '../api/schema'
-import type { CatalogService } from './CatalogService'
+import type { Alternatives, CatalogService, ProductPage, ProductView, ResultItem } from './CatalogService'
+import { ProfileLostError } from '../profile/ProfileService'
 
 type ApiProduct = components['schemas']['Product']
 type ApiProductPage = components['schemas']['ProductPage']
 type ApiVocabulary = components['schemas']['VocabularyResponse']
+type ApiAlternatives = components['schemas']['Alternatives']
+type ApiReason = components['schemas']['Reason']
 
 /** Base URL of the catalog API. The page's own origin by default: the dev server and nginx proxy /api. */
 export const API_BASE: string = import.meta.env.VITE_API_BASE ?? '/api/v1'
@@ -13,27 +16,49 @@ export const API_BASE: string = import.meta.env.VITE_API_BASE ?? '/api/v1'
 /** A failed API call. `status` is 0 when the server could not be reached at all. */
 export class ApiRequestError extends Error {
   status: number
-  constructor(status: number, message: string) {
+  /** The problem's machine-readable code, e.g. "preferences-required". */
+  code?: string
+  constructor(status: number, message: string, code?: string) {
     super(message)
     this.name = 'ApiRequestError'
     this.status = status
+    this.code = code
   }
 }
 
-async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+interface RequestOptions {
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+  body?: unknown
+  /** A profile token, sent as `Authorization: Bearer <token>`. */
+  token?: string | null
+  signal?: AbortSignal
+}
+
+/** Call the API and parse its JSON. A 204 resolves to undefined. */
+export async function requestJson<T>(path: string, { method = 'GET', body, token, signal }: RequestOptions = {}): Promise<T> {
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (token) headers.Authorization = `Bearer ${token}`
   let res: Response
   try {
-    res = await fetch(`${API_BASE}${path}`, { headers: { Accept: 'application/json' }, signal })
+    res = await fetch(`${API_BASE}${path}`, {
+      method,
+      headers,
+      signal,
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    })
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e
     throw new ApiRequestError(0, 'The catalog service could not be reached.')
   }
   if (!res.ok) {
-    const problem = (await res.json().catch(() => null)) as { detail?: string } | null
-    throw new ApiRequestError(res.status, problem?.detail ?? `Request failed with status ${res.status}.`)
+    const problem = (await res.json().catch(() => null)) as { detail?: string; code?: string } | null
+    throw new ApiRequestError(res.status, problem?.detail ?? `Request failed with status ${res.status}.`, problem?.code)
   }
-  return (await res.json()) as T
+  return (res.status === 204 ? undefined : await res.json()) as T
 }
+
+const getJson = <T,>(path: string, signal?: AbortSignal) => requestJson<T>(path, { signal })
 
 /** API records use null for "not given"; the domain types use absent fields. Unknown nutrients stay null. */
 export function toProduct(p: ApiProduct): IndexedProduct {
@@ -42,7 +67,7 @@ export function toProduct(p: ApiProduct): IndexedProduct {
     name: p.name,
     brand: p.brand,
     category: p.category,
-    netQuantity: p.netQuantity,
+    ...(p.netQuantity ? { netQuantity: p.netQuantity } : {}),
     ...(p.gtin ? { gtin: p.gtin } : {}),
     ...(p.provenance ? { provenance: p.provenance } : {}),
     ingredients: p.ingredients,
@@ -57,8 +82,55 @@ export function toProduct(p: ApiProduct): IndexedProduct {
       ...(o.updatedAt != null ? { updatedAt: o.updatedAt } : {}),
     })),
     ...(p.notes ? { notes: p.notes } : {}),
+    labelStatus: p.labelStatus,
+    nutritionComplete: p.nutritionComplete,
+    allergens: p.allergens,
+    traces: p.traces,
+    diets: p.diets,
+    ...(p.novaGroup != null ? { novaGroup: p.novaGroup } : {}),
   }
-  return { ...product, composition: new Set(p.composition) }
+  // The server has already applied text hits; the browser never filters API results again.
+  return { ...product, composition: new Set(p.composition), textHits: new Set() }
+}
+
+/** Drop null fields of a reason or broken rule. */
+function compact<T extends object>(o: T): { [K in keyof T]: Exclude<T[K], null> } {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null)) as { [K in keyof T]: Exclude<T[K], null> }
+}
+
+function toResultItem(p: ApiProduct): ResultItem {
+  const item: ResultItem = toProduct(p)
+  if (p.recommendation) {
+    item.recommendation = { score: p.recommendation.score, reasons: p.recommendation.reasons.map((r: ApiReason) => compact(r)) }
+  }
+  return item
+}
+
+/** A 401 on a call that sent a token means the profile is gone: the caller forgets it. */
+export async function withToken<T>(call: () => Promise<T>): Promise<T> {
+  try {
+    return await call()
+  } catch (e) {
+    if (e instanceof ApiRequestError && e.status === 401) throw new ProfileLostError()
+    throw e
+  }
+}
+
+function filterParams(filters: FilterState, limit: number, offset: number): URLSearchParams {
+  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  if (filters.include.length) params.set('in', filters.include.join(','))
+  if (filters.exclude.length) params.set('ex', filters.exclude.join(','))
+  if (filters.completeOnly) params.set('complete', '1')
+  return params
+}
+
+function toPage(body: ApiProductPage): ProductPage {
+  return {
+    items: body.items.map(toResultItem),
+    total: body.total,
+    nextOffset: body.nextOffset,
+    ...(body.leftOut != null ? { leftOut: body.leftOut } : {}),
+  }
 }
 
 export const apiService: CatalogService = {
@@ -73,18 +145,28 @@ export const apiService: CatalogService = {
     return { vocabulary, counts: new Map(Object.entries(body.counts)) }
   },
   async searchProducts(filters: FilterState, { limit, offset }, signal) {
-    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
-    if (filters.include.length) params.set('in', filters.include.join(','))
-    if (filters.exclude.length) params.set('ex', filters.exclude.join(','))
-    const body = await getJson<ApiProductPage>(`/products?${params}`, signal)
-    return { items: body.items.map(toProduct), total: body.total, nextOffset: body.nextOffset }
+    return toPage(await getJson<ApiProductPage>(`/products?${filterParams(filters, limit, offset)}`, signal))
   },
-  async getProduct(id, signal) {
+  async getProduct(id, signal, token) {
     try {
-      return toProduct(await getJson<ApiProduct>(`/products/${encodeURIComponent(id)}`, signal))
+      const body = await withToken(() => requestJson<ApiProduct>(`/products/${encodeURIComponent(id)}`, { signal, token }))
+      const product: ProductView = toProduct(body)
+      if (body.fit) product.fit = { eligible: body.fit.eligible, brokenRules: body.fit.brokenRules.map((r) => compact(r)) }
+      return product
     } catch (e) {
       if (e instanceof ApiRequestError && e.status === 404) return null
       throw e
     }
+  },
+  async recommend(filters, { limit, offset }, token, signal) {
+    const params = filterParams(filters, limit, offset)
+    params.set('order', 'recommended')
+    return toPage(await withToken(() => requestJson<ApiProductPage>(`/products?${params}`, { signal, token })))
+  },
+  async alternatives(id, token, signal): Promise<Alternatives> {
+    const body = await withToken(() =>
+      requestJson<ApiAlternatives>(`/products/${encodeURIComponent(id)}/alternatives`, { signal, token }),
+    )
+    return { items: body.items.map(toResultItem), viewedEligible: body.viewedEligible }
   },
 }

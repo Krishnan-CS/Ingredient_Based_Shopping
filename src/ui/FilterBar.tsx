@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { addTerm, clearAll, hasFilters, removeTerm } from '../domain/filters'
+import { addTerm, clearAll, hasFilters, listOf, removeTerm } from '../domain/filters'
 import type { FilterList, FilterState } from '../domain/types'
 import { useCatalog } from './catalogContext'
 import { IngredientCombobox } from './IngredientCombobox'
@@ -11,6 +11,7 @@ interface Props {
 
 const LIST_LABEL: Record<FilterList, string> = { include: 'Include', exclude: 'Exclude' }
 const GLYPH: Record<FilterList, string> = { include: '+', exclude: '−' }
+const STATE_LABEL: Record<FilterList, string> = { include: 'Included', exclude: 'Excluded' }
 
 /** Search box, Include/Exclude choice (defaults to Exclude, the main use case), and chips. */
 export function FilterBar({ filters, setFilters }: Props) {
@@ -19,7 +20,13 @@ export function FilterBar({ filters, setFilters }: Props) {
   return (
     <section className="filter-bar" aria-label="Ingredient filters">
       <div className="filter-row">
-        <IngredientCombobox filters={filters} onPick={(s) => setFilters(addTerm(filters, mode, s.id))} />
+        <IngredientCombobox
+          onPick={(s) => setFilters(addTerm(filters, mode, s.id))}
+          stateOf={(id) => {
+            const list = listOf(filters, id)
+            return list && { kind: list, label: STATE_LABEL[list] }
+          }}
+        />
         <div className="segmented" role="group" aria-label="Add picked ingredient to">
           {(['exclude', 'include'] as const).map((list) => (
             <button
@@ -74,7 +81,7 @@ function ChipLists({ filters, setFilters }: Props) {
             </div>
           ),
       )}
-      <button type="button" className="clear-all" onClick={() => setFilters(clearAll())}>
+      <button type="button" className="clear-all" onClick={() => setFilters(clearAll(filters))}>
         Clear all
       </button>
     </div>

@@ -1,0 +1,61 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Biscuits",
+  "ingredients": [
+    {
+      "text": "Refined Wheat Flour (Maida) 61.6%",
+      "contains": [
+        {
+          "text": "Maida"
+        }
+      ]
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Edible Vegetable Oils (Palm Oil, Sunflower Oil)",
+      "contains": [
+        {
+          "text": "Palm Oil"
+        },
+        {
+          "text": "Sunflower Oil"
+        }
+      ]
+    },
+    {
+      "text": "Invert Syrup"
+    },
+    {
+      "text": "Leavening Agents (503(ii), 500(ii))",
+      "id": "raising-agent"
+    },
+    {
+      "text": "Salt"
+    },
+    {
+      "text": "Skimmed Milk Powder"
+    },
+    {
+      "text": "Emulsifiers (322, 471)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "Dough Conditioner (223)",
+      "id": "flour-treatment-agent"
+    },
+    {
+      "text": "Flour Treatment Agent (1100)",
+      "id": "flour-treatment-agent"
+    },
+    {
+      "text": "Artificial Flavouring Substances (Vanilla)",
+      "contains": [
+        {
+          "text": "Vanilla"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Choco Pie",
+  "category": "Biscuits",
+  "notes": "Ingredient list rebuilt by hand from the OFF text, which has OCR damage around additive codes.",
+  "ingredients": [
+    {
+      "text": "Choco Covering (25%) [Sugar, Hydrogenated Vegetable Fat (Palm), Cocoa Solids, Milk Solids, Emulsifiers (322, 476), Artificial Flavour (Vanilla)]",
+      "id": "chocolate",
+      "contains": [
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "Hydrogenated Vegetable Fat (Palm)",
+          "id": "hydrogenated-vegetable-fat",
+          "contains": [
+            {
+              "text": "Palm"
+            }
+          ]
+        },
+        {
+          "text": "Cocoa Solids"
+        },
+        {
+          "text": "Milk Solids"
+        },
+        {
+          "text": "Emulsifiers (322, 476)",
+          "id": "emulsifier"
+        },
+        {
+          "text": "Artificial Flavour (Vanilla)",
+          "id": "flavouring",
+          "contains": [
+            {
+              "text": "Vanilla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Wheat Flour (Maida)",
+      "id": "refined-wheat-flour"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Liquid Glucose"
+    },
+    {
+      "text": "Interesterified & Hydrogenated Vegetable Fat (Palm)",
+      "id": "hydrogenated-vegetable-fat",
+      "contains": [
+        {
+          "text": "Palm"
+        }
+      ]
+    },
+    {
+      "text": "Humectants (420, 422)",
+      "id": "humectant"
+    },
+    {
+      "text": "Raising Agents (500(ii), 503(ii))",
+      "id": "raising-agent"
+    },
+    {
+      "text": "Milk Solids"
+    },
+    {
+      "text": "Dextrose"
+    },
+    {
+      "text": "Preservatives (202, 281)",
+      "id": "preservative"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Stabilizers (407, 406, 440, 401, 461, 415)",
+      "id": "stabiliser"
+    },
+    {
+      "text": "Acidity Regulator (341(i))",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Artificial Flavour (Milk)",
+      "id": "flavouring"
+    }
+  ]
+}

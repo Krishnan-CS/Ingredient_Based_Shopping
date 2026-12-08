@@ -1,0 +1,48 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Bhujia (Cottonseed Oil)",
+  "category": "Snacks",
+  "ingredients": [
+    {
+      "text": "Tepary Beans (Moth Dal) Flour"
+    },
+    {
+      "text": "Refined Cotton Seed Oil"
+    },
+    {
+      "text": "Bengal Gram Flour (Besan)",
+      "contains": [
+        {
+          "text": "Besan"
+        }
+      ]
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Red Chilli Powder"
+    },
+    {
+      "text": "Clove Powder"
+    },
+    {
+      "text": "Black Pepper"
+    },
+    {
+      "text": "Dried Ginger Powder"
+    },
+    {
+      "text": "Cardamom"
+    },
+    {
+      "text": "Bay Leaves"
+    },
+    {
+      "text": "Nutmeg"
+    },
+    {
+      "text": "Cinnamon"
+    }
+  ]
+}

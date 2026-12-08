@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Minimal hash router: `#/` (results) and `#/p/:id` (detail), each with an
+ * Minimal hash router: `#/` (results), `#/p/:id` (detail) and `#/preferences`, each with an
  * optional query string, e.g. `#/?in=oats&ex=palm-oil`. Hash routing works on
  * any static host without rewrite rules.
  */
