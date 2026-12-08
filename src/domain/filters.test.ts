@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addTerm, clearAll, EMPTY_FILTERS, removeTerm } from './filters'
+import { addTerm, clearAll, EMPTY_FILTERS, hasFilters, removeTerm, setBound, setShelf } from './filters'
+import type { FilterState } from './types'
 import { parseFilters, serializeFilters } from './urlState'
 import { loadTestCatalog } from '../test/fixtures'
 
@@ -45,5 +46,33 @@ describe('URL state', () => {
 
   it('resolves a term in both lists to exclude, and dedupes', () => {
     expect(parseFilters('in=sugar,oats,oats&ex=sugar', vocabulary)).toEqual({ include: ['oats'], exclude: ['sugar'] })
+  })
+})
+
+describe('shelf and nutrient thresholds', () => {
+  const full: FilterState = {
+    include: ['oats'],
+    exclude: [],
+    order: 'recommended',
+    shelf: 'oats',
+    nutrients: { protein_min: 10 },
+  }
+
+  it('clear-all removes the shelf and thresholds but keeps the order', () => {
+    expect(clearAll(full)).toEqual({ include: [], exclude: [], order: 'recommended' })
+  })
+
+  it('counts a shelf or a threshold as a filter', () => {
+    expect(hasFilters({ include: [], exclude: [], shelf: 'oats' })).toBe(true)
+    expect(hasFilters({ include: [], exclude: [], nutrients: { sodium_max: 120 } })).toBe(true)
+    expect(hasFilters({ include: [], exclude: [], completeOnly: true })).toBe(false)
+  })
+
+  it('sets and removes a threshold, dropping the empty set', () => {
+    const one = setBound(full, 'sodium_max', 120)
+    expect(one.nutrients).toEqual({ protein_min: 10, sodium_max: 120 })
+    const none = setBound(setBound(one, 'sodium_max', undefined), 'protein_min', undefined)
+    expect(none).not.toHaveProperty('nutrients')
+    expect(setShelf(full, undefined)).not.toHaveProperty('shelf')
   })
 })

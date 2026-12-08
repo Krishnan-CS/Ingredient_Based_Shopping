@@ -60,6 +60,8 @@ class OffRecord:
     allergens: list[str] = field(default_factory=list)
     traces: list[str] = field(default_factory=list)
     analysis: list[str] = field(default_factory=list)
+    labels: list[str] = field(default_factory=list)
+    """OFF label tags; only the diet marks among them are used (see DIET_MARKS)."""
     categories: list[str] = field(default_factory=list)
     nova_group: int | None = None
     popularity: int | None = None
@@ -81,6 +83,8 @@ class MappedProduct:
     allergens: list[str]
     traces: list[str]
     analysis: list[str]
+    diet_marks: list[str]
+    """Diet marks on the pack, from DIET_MARKS: "vegetarian", "non-vegetarian", "vegan"."""
     off_categories: list[str]
     nova_group: int | None
     popularity: int | None
@@ -137,6 +141,7 @@ def record_from_row(row: Mapping[str, Any]) -> OffRecord:
         allergens=list(row.get("allergens_tags") or ()),
         traces=list(row.get("traces_tags") or ()),
         analysis=list(row.get("ingredients_analysis_tags") or ()),
+        labels=list(row.get("labels_tags") or ()),
         categories=list(row.get("categories_tags") or ()),
         nova_group=nova if nova in (1, 2, 3, 4) else None,
         popularity=_int(row.get("unique_scans_n")),
@@ -179,6 +184,7 @@ def record_from_api(product: Mapping[str, Any]) -> OffRecord:
         allergens=list(product.get("allergens_tags") or ()),
         traces=list(product.get("traces_tags") or ()),
         analysis=list(product.get("ingredients_analysis_tags") or ()),
+        labels=list(product.get("labels_tags") or ()),
         categories=list(product.get("categories_tags") or ()),
         nova_group=nova if nova in (1, 2, 3, 4) else None,
         popularity=_int(product.get("unique_scans_n")),
@@ -375,6 +381,22 @@ def map_entries(r: OffRecord, dropped: list[str] | None = None) -> tuple[list[Of
 # ---------------------------------------------------------------------------
 
 
+# OFF label tags that are diet marks on the pack (product-catalog, "Diet marks on the pack"). The FSSAI
+# symbols are the green dot (vegetarian) and the brown dot (non-vegetarian). "en:green-dot" is not one: it is
+# the European packaging-recycling mark (Der Grüne Punkt).
+DIET_MARKS = {
+    "en:green-dot-india": "vegetarian",
+    "en:vegetarian": "vegetarian",
+    "en:brown-dot-india": "non-vegetarian",
+    "en:non-vegetarian": "non-vegetarian",
+    "en:vegan": "vegan",
+}
+
+
+def diet_marks(labels: Iterable[str]) -> list[str]:
+    return sorted({DIET_MARKS[tag] for tag in labels if tag in DIET_MARKS})
+
+
 def map_record(
     r: OffRecord, fetched_at: str, category_rules: Mapping[str, CategoryRule] | None = None
 ) -> MappedProduct | Skipped:
@@ -401,6 +423,7 @@ def map_record(
         allergens=r.allergens,
         traces=r.traces,
         analysis=r.analysis,
+        diet_marks=diet_marks(r.labels),
         off_categories=r.categories,
         nova_group=r.nova_group,
         popularity=r.popularity,

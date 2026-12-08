@@ -1,0 +1,401 @@
+{
+  "$comment": [
+    "Curation for the additive terms that scripts/build-vocabulary.py generates from the Open Food Facts additives taxonomy saved in the latest snapshot.",
+    "Only additives that appear in the India snapshot are generated. Everything here overrides OFF.",
+    "classGroups: the additive class groups. offClasses maps OFF additives_classes onto a group; codes lists members by code (used when OFF's class is missing or wrong); general names hand-written class terms that also belong to the group; inRange is the INS number range used only when an additive has no class at all.",
+    "skip: codes that a hand-written term already owns (the reason is the term id).",
+    "names: display names that replace OFF's common name. synonyms: extra names for a code.",
+    "dietOrigin: overrides OFF's vegetarian/vegan flags. 'no' always rules the diet out; 'maybe' makes it unknown unless the label states a plant source or, for vegetarian, the pack has a vegetarian mark. null clears OFF's flag.",
+    "dietOrigin e626 and e630 (guanylic and inosinic acid): OFF says 'no', but both are made from yeast or by fermentation as well as from fish or meat, so their origin is 'maybe', like their salts E627 and E631.",
+    "extraGroups: diet or allergen groups an additive also belongs to, so the existing diet rules cover it."
+  ],
+  "classGroups": [
+    {
+      "id": "emulsifier-additives",
+      "name": "Emulsifier additives",
+      "offClasses": [
+        "en:emulsifier"
+      ],
+      "codes": [],
+      "general": [
+        "emulsifier",
+        "soy-lecithin"
+      ],
+      "rationale": "Additives that keep oil and water mixed, such as lecithins (E322) and mono- and diglycerides (E471)."
+    },
+    {
+      "id": "raising-agent-additives",
+      "name": "Raising agent additives",
+      "offClasses": [
+        "en:raising-agent"
+      ],
+      "codes": [
+        "e500",
+        "e500i",
+        "e500ii",
+        "e503",
+        "e503i",
+        "e503ii",
+        "e450",
+        "e450i",
+        "e341",
+        "e341i",
+        "e575"
+      ],
+      "general": [
+        "raising-agent"
+      ],
+      "rationale": "Additives that make dough rise, such as baking soda (E500ii) and ammonium bicarbonate (E503ii). OFF classes many of them as stabilisers; they are listed here by code."
+    },
+    {
+      "id": "acidity-regulator-additives",
+      "name": "Acidity regulator additives",
+      "offClasses": [
+        "en:acidity-regulator",
+        "en:acid"
+      ],
+      "codes": [
+        "e330",
+        "e296",
+        "e334",
+        "e260",
+        "e270",
+        "e331",
+        "e331iii",
+        "e338",
+        "e339",
+        "e501",
+        "e501i",
+        "e501ii"
+      ],
+      "general": [
+        "acidity-regulator"
+      ],
+      "inRange": [
+        [
+          500,
+          549
+        ]
+      ],
+      "rationale": "Acids and their salts that set sourness or acidity, such as citric acid (E330) and malic acid (E296)."
+    },
+    {
+      "id": "antioxidant-additives",
+      "name": "Antioxidant additives",
+      "offClasses": [
+        "en:antioxidant"
+      ],
+      "codes": [],
+      "general": [
+        "antioxidant"
+      ],
+      "inRange": [
+        [
+          300,
+          321
+        ]
+      ],
+      "rationale": "Additives that slow fats going rancid, such as ascorbic acid (E300), TBHQ (E319) and tocopherols (E306-E309)."
+    },
+    {
+      "id": "preservative-additives",
+      "name": "Preservative additives",
+      "offClasses": [
+        "en:preservative"
+      ],
+      "codes": [],
+      "general": [
+        "preservative"
+      ],
+      "inRange": [
+        [
+          200,
+          299
+        ]
+      ],
+      "rationale": "Additives that stop microbes growing, such as sodium benzoate (E211) and potassium sorbate (E202). Unspecified \"preservative\" on a label is included."
+    },
+    {
+      "id": "thickener-stabiliser-additives",
+      "name": "Thickener and stabiliser additives",
+      "offClasses": [
+        "en:thickener",
+        "en:stabiliser",
+        "en:gelling-agent"
+      ],
+      "codes": [],
+      "general": [
+        "thickener",
+        "stabiliser"
+      ],
+      "inRange": [
+        [
+          400,
+          499
+        ]
+      ],
+      "rationale": "Gums, starches and gels that thicken or keep texture, such as xanthan gum (E415) and guar gum (E412)."
+    },
+    {
+      "id": "flavour-enhancer-additives",
+      "name": "Flavour enhancer additives",
+      "offClasses": [
+        "en:flavour-enhancer"
+      ],
+      "codes": [
+        "e620",
+        "e621",
+        "e622",
+        "e623",
+        "e624",
+        "e625",
+        "e626",
+        "e627",
+        "e628",
+        "e629",
+        "e630",
+        "e631",
+        "e632",
+        "e633",
+        "e634",
+        "e635"
+      ],
+      "general": [
+        "flavour-enhancer"
+      ],
+      "inRange": [
+        [
+          620,
+          640
+        ]
+      ],
+      "rationale": "Glutamates and ribonucleotides that strengthen savoury taste, such as MSG (E621), E627 and E631. Unspecified \"flavour enhancer\" on a label is included."
+    },
+    {
+      "id": "artificial-sweeteners",
+      "name": "Artificial sweeteners",
+      "offClasses": [],
+      "codes": [
+        "e950",
+        "e951",
+        "e952",
+        "e954",
+        "e955",
+        "e961",
+        "e962",
+        "e969"
+      ],
+      "general": [
+        "sweetener"
+      ],
+      "rationale": "Non-sugar sweeteners made by chemical synthesis: acesulfame K, aspartame, cyclamate, saccharin, sucralose, neotame, aspartame-acesulfame salt and advantame. Unspecified \"sweetener\" on a label is included because the label does not say which. Steviol glycosides (E960) and polyols such as sorbitol are not artificial sweeteners and are left out."
+    },
+    {
+      "id": "artificial-colours",
+      "name": "Artificial colours",
+      "offClasses": [],
+      "codes": [
+        "e102",
+        "e104",
+        "e110",
+        "e122",
+        "e123",
+        "e124",
+        "e127",
+        "e129",
+        "e131",
+        "e132",
+        "e133",
+        "e142",
+        "e143",
+        "e151",
+        "e155"
+      ],
+      "general": [
+        "colour"
+      ],
+      "rationale": "Synthetic dyes, such as tartrazine (E102), sunset yellow (E110), carmoisine (E122) and brilliant blue (E133). Unspecified or synthetic \"colour\" on a label is included because the label does not say it is natural. Caramel colours (E150a-d) count as natural colours."
+    },
+    {
+      "id": "natural-colours",
+      "name": "Natural colour additives",
+      "offClasses": [
+        "en:colour"
+      ],
+      "codes": [],
+      "general": [
+        "natural-colour"
+      ],
+      "inRange": [
+        [
+          100,
+          199
+        ]
+      ],
+      "rationale": "Colours from plant, mineral or caramelised sources, such as curcumin (E100), paprika extract (E160c) and caramel (E150a-d). Colours listed as artificial are excluded from this group."
+    },
+    {
+      "id": "glazing-agent-additives",
+      "name": "Glazing agent additives",
+      "offClasses": [
+        "en:glazing-agent"
+      ],
+      "codes": [
+        "e901",
+        "e903",
+        "e904",
+        "e905"
+      ],
+      "general": [
+        "glazing-agent"
+      ],
+      "inRange": [
+        [
+          900,
+          909
+        ]
+      ],
+      "rationale": "Coatings that give a shine, such as beeswax (E901), carnauba wax (E903) and shellac (E904)."
+    }
+  ],
+  "skip": {
+    "e441": "gelatin",
+    "e428": "gelatin"
+  },
+  "names": {
+    "e500ii": "Sodium bicarbonate",
+    "e503ii": "Ammonium bicarbonate",
+    "e621": "Monosodium glutamate (MSG)",
+    "e960": "Steviol glycosides (stevia)",
+    "e322": "Lecithins",
+    "e322i": "Lecithin",
+    "e150": "Caramel colour"
+  },
+  "synonyms": {
+    "e500ii": [
+      "baking soda",
+      "sodium bicarbonate",
+      "sodium hydrogen carbonate",
+      "bicarbonate of soda",
+      "soda bicarb"
+    ],
+    "e503ii": [
+      "ammonium bicarbonate",
+      "ammonium hydrogen carbonate"
+    ],
+    "e330": [
+      "citric acid",
+      "citric acid powder"
+    ],
+    "e300": [
+      "ascorbic acid",
+      "vitamin c ascorbic acid"
+    ],
+    "e621": [
+      "msg",
+      "monosodium glutamate",
+      "mono sodium glutamate"
+    ],
+    "e551": [
+      "silicon dioxide",
+      "silica"
+    ],
+    "e955": [
+      "sucralose"
+    ],
+    "e960": [
+      "stevia",
+      "stevia extract",
+      "steviol glycosides",
+      "stevia leaf extract"
+    ],
+    "e322": [
+      "lecithin",
+      "lecithins"
+    ],
+    "e415": [
+      "xanthan gum",
+      "xanthan"
+    ],
+    "e412": [
+      "guar gum",
+      "guar"
+    ],
+    "e471": [
+      "mono and diglycerides of fatty acids",
+      "mono and diglycerides",
+      "mono and di glycerides of fatty acids"
+    ],
+    "e211": [
+      "sodium benzoate"
+    ],
+    "e202": [
+      "potassium sorbate"
+    ],
+    "e319": [
+      "tbhq",
+      "tertiary butylhydroquinone"
+    ],
+    "e150": [
+      "caramel colour",
+      "caramel color",
+      "colour caramel",
+      "colour (caramel)"
+    ]
+  },
+  "dietOrigin": {
+    "e542": {
+      "vegetarian": "no",
+      "vegan": "no"
+    },
+    "e904": {
+      "vegetarian": "no",
+      "vegan": "no"
+    },
+    "e120": {
+      "vegetarian": "no",
+      "vegan": "no"
+    },
+    "e901": {
+      "vegan": "no"
+    },
+    "e913": {
+      "vegan": "no"
+    },
+    "e920": {
+      "vegetarian": "maybe",
+      "vegan": "maybe"
+    },
+    "e966": {
+      "vegan": "no"
+    },
+    "e1105": {
+      "vegan": "no"
+    },
+    "e626": {
+      "vegetarian": "maybe",
+      "vegan": "maybe"
+    },
+    "e630": {
+      "vegetarian": "maybe",
+      "vegan": "maybe"
+    }
+  },
+  "extraGroups": {
+    "e901": [
+      "bee-products"
+    ],
+    "e1105": [
+      "eggs"
+    ],
+    "e966": [
+      "milk-and-dairy"
+    ],
+    "e322": [
+      "soy-group"
+    ],
+    "e322i": [
+      "soy-group"
+    ]
+  }
+}

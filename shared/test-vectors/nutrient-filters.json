@@ -1,0 +1,169 @@
+{
+  "$comment": "Nutrient thresholds (ingredient-search, 'Nutrient thresholds'). Values per 100 g or 100 ml; sodium in mg. null or absent = not stated. Run by backend/tests/test_vectors.py and src/domain/vectors.test.ts; the API's SQL is checked against the same rule in backend/tests/test_api_labels.py.",
+  "products": [
+    {
+      "id": "a",
+      "note": "high protein, everything stated",
+      "nutrition": {
+        "proteinG": 22,
+        "fibreG": 8,
+        "totalSugarsG": 4,
+        "addedSugarsG": 2,
+        "sodiumMg": 100,
+        "satFatG": 1
+      }
+    },
+    {
+      "id": "b",
+      "note": "protein exactly 10, sodium exactly 120",
+      "nutrition": {
+        "proteinG": 10,
+        "fibreG": 2,
+        "totalSugarsG": 12,
+        "addedSugarsG": 10,
+        "sodiumMg": 120,
+        "satFatG": 5
+      }
+    },
+    {
+      "id": "c",
+      "note": "sodium, fibre and added sugars not stated",
+      "nutrition": {
+        "proteinG": 15,
+        "fibreG": null,
+        "totalSugarsG": 3,
+        "addedSugarsG": null,
+        "sodiumMg": null,
+        "satFatG": 1.5
+      }
+    },
+    {
+      "id": "d",
+      "note": "low protein, high sodium",
+      "nutrition": {
+        "proteinG": 4,
+        "fibreG": 1,
+        "totalSugarsG": 30,
+        "addedSugarsG": 28,
+        "sodiumMg": 600,
+        "satFatG": 9
+      }
+    },
+    {
+      "id": "e",
+      "note": "nothing stated",
+      "nutrition": {}
+    }
+  ],
+  "cases": [
+    {
+      "name": "no bounds: everything passes",
+      "bounds": {},
+      "expected": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "leftOutNutrition": []
+    },
+    {
+      "name": "minimum is inclusive",
+      "bounds": {
+        "protein_min": 10
+      },
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "leftOutNutrition": [
+        "e"
+      ]
+    },
+    {
+      "name": "maximum is inclusive",
+      "bounds": {
+        "sodium_max": 120
+      },
+      "expected": [
+        "a",
+        "b"
+      ],
+      "leftOutNutrition": [
+        "c",
+        "e"
+      ]
+    },
+    {
+      "name": "unstated nutrient never passes",
+      "bounds": {
+        "fibre_min": 0
+      },
+      "expected": [
+        "a",
+        "b",
+        "d"
+      ],
+      "leftOutNutrition": [
+        "c",
+        "e"
+      ]
+    },
+    {
+      "name": "bounds combine",
+      "bounds": {
+        "protein_min": 10,
+        "sugar_max": 5
+      },
+      "expected": [
+        "a",
+        "c"
+      ],
+      "leftOutNutrition": [
+        "e"
+      ]
+    },
+    {
+      "name": "left out only when every stated nutrient passes",
+      "bounds": {
+        "protein_min": 20,
+        "sodium_max": 120
+      },
+      "expected": [
+        "a"
+      ],
+      "leftOutNutrition": [
+        "e"
+      ]
+    },
+    {
+      "name": "missing one bound, meeting the other",
+      "bounds": {
+        "protein_min": 12,
+        "added_sugar_max": 5
+      },
+      "expected": [
+        "a"
+      ],
+      "leftOutNutrition": [
+        "c",
+        "e"
+      ]
+    },
+    {
+      "name": "saturated fat maximum",
+      "bounds": {
+        "satfat_max": 1.5
+      },
+      "expected": [
+        "a",
+        "c"
+      ],
+      "leftOutNutrition": [
+        "e"
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ data/raw/**/*.gz
 data/raw/**/*.jsonl
 !data/raw/openfoodfacts/*/india.parquet
 !data/raw/openfoodfacts/*/ingredients-taxonomy.json.gz
+!data/raw/openfoodfacts/*/additives-taxonomy.json.gz
 
 # Coverage reports written by each catalog load (the figures that matter are kept in src/data/README.md)
 data/reports/

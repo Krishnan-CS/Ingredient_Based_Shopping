@@ -19,6 +19,7 @@ from app.ingest.off_export import RemoteInfo, extract
 from .off_fixture import write_fixture
 
 TAXONOMY = {"en:palm-olein": {"parents": ["en:palm-oil"]}}
+ADDITIVES = {"en:e330": {"name": {"en": "E330 - Citric acid"}, "e_number": {"en": "330"}}}
 
 
 class FakeHub:
@@ -33,6 +34,8 @@ class FakeHub:
             return httpx.Response(200, json={"sha": "rev1", "lastModified": "2026-12-01T09:00:00.000Z"})
         if url == off_export.TAXONOMY_URL:
             return httpx.Response(200, json=TAXONOMY)
+        if url == off_export.ADDITIVES_URL:
+            return httpx.Response(200, json=ADDITIVES)
         assert url == off_export.EXPORT_URL, url
         headers = {"x-linked-etag": f'"{self.etag}"', "x-linked-size": str(len(self.body)), "x-repo-commit": "rev1"}
         if request.method == "HEAD":
@@ -56,6 +59,7 @@ def test_download_then_skip_when_unchanged(tmp_path: Path) -> None:
     assert target.read_bytes() == hub.body
     assert json.loads((tmp_path / "food.parquet.json").read_text())["etag"] == "abc"
     assert json.loads(gzip.decompress((tmp_path / off_export.TAXONOMY_FILE).read_bytes())) == TAXONOMY
+    assert json.loads(gzip.decompress((tmp_path / off_export.ADDITIVES_FILE).read_bytes())) == ADDITIVES
     off_export.download(client_for(hub), tmp_path)
     assert hub.gets == 1  # the second run made no download
 
@@ -111,10 +115,13 @@ def test_extract_keeps_india_and_drops_obsolete(tmp_path: Path) -> None:
     assert meta["exportedAt"].startswith("2026-12-01")
     assert meta["revision"] == "rev1"
     assert (snapshot / off_export.TAXONOMY_FILE).exists()
+    assert meta["files"] == {"products": "india.parquet", "taxonomy": off_export.TAXONOMY_FILE}
     columns = [
         r[0] for r in duckdb.sql(f"DESCRIBE SELECT * FROM read_parquet('{snapshot / 'india.parquet'}')").fetchall()
     ]
     assert columns == list(off_export.COLUMNS)  # selected columns only ("link", "obsolete" are gone)
+    labels = duckdb.sql(f"SELECT DISTINCT labels_tags FROM read_parquet('{snapshot / 'india.parquet'}')").fetchall()
+    assert labels == [(["en:green-dot-india"],)]  # pack diet marks are kept (improve-browsing)
 
 
 def test_extract_twice_gives_the_same_rows(tmp_path: Path) -> None:
@@ -150,3 +157,17 @@ def test_remote_extract_matches_local(tmp_path: Path) -> None:
         assert remote == local == {"indiaTagged": 3, "obsolete": 1, "extracted": 2}
     finally:
         server.shutdown()
+
+
+def test_extract_saves_the_additives_taxonomy(tmp_path: Path) -> None:
+    source = write_fixture(tmp_path / "food.parquet")
+    additives = tmp_path / off_export.ADDITIVES_FILE
+    additives.write_bytes(gzip.compress(json.dumps(ADDITIVES).encode()))
+    result = extract(str(source), INFO, taxonomy_file(tmp_path), tmp_path / "raw", additives=additives)
+    assert result.meta["files"] == {
+        "products": "india.parquet",
+        "taxonomy": off_export.TAXONOMY_FILE,
+        "additives": off_export.ADDITIVES_FILE,
+    }
+    saved = result.snapshot_dir / off_export.ADDITIVES_FILE
+    assert json.loads(gzip.decompress(saved.read_bytes())) == ADDITIVES

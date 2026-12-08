@@ -120,6 +120,8 @@ _PRODUCT_COLUMNS = (
     "nova_group",
     "popularity",
     "unrecognised",
+    "shelves",
+    "diet_marks",
 )
 _NUTRIENTS = {
     "energy_kcal": "energyKcal",
@@ -167,6 +169,8 @@ def _product_row(r: ProductRecord, load_id: int) -> tuple[Any, ...]:
         "nova_group": r.nova_group,
         "popularity": r.popularity,
         "unrecognised": Jsonb(d.unrecognised),
+        "shelves": r.shelves,
+        "diet_marks": r.diet_marks,
     }
     return tuple(values[c] for c in _PRODUCT_COLUMNS)
 
@@ -299,6 +303,14 @@ def print_summary(summary: Mapping[str, Any], top: int = 15) -> None:
         statuses["missing"],
         summary["nutritionComplete"],
     )
+    shelves = summary.get("shelves") or {}
+    if any(v["products"] for v in shelves.values()):
+        log.info(
+            "Shelves (products / complete labels): %s",
+            ", ".join(f"{k} {v['products']}/{v['complete']}" for k, v in shelves.items()),
+        )
+    if summary.get("dietMarks"):
+        log.info("Diet marks on packs: %s", ", ".join(f"{k} {v}" for k, v in summary["dietMarks"].items()))
     if summary["recognisedShare"] is not None:
         log.info(
             "Ingredient entries recognised: %d of %d (%.1f%%); resolved via %s.",

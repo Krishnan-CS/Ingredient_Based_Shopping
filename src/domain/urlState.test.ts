@@ -34,3 +34,22 @@ describe('URL state', () => {
     expect(serializeFilters({ include: [], exclude: [], completeOnly: true })).toBe('complete=1')
   })
 })
+
+describe('URL state: shelf and nutrient thresholds', () => {
+  it('round-trips a shelf and thresholds, with the API parameter names', () => {
+    const query = 'ex=palm-oil&shelf=muesli-granola&protein_min=10&sodium_max=120&satfat_max=1.5'
+    const filters = parseFilters(query, vocabulary)
+    expect(filters).toEqual({
+      include: [],
+      exclude: ['palm-oil'],
+      shelf: 'muesli-granola',
+      nutrients: { protein_min: 10, sodium_max: 120, satfat_max: 1.5 },
+    })
+    expect(serializeFilters(filters)).toBe(query)
+  })
+
+  it('ignores an unknown shelf and invalid thresholds', () => {
+    const filters = parseFilters('shelf=nope&protein_min=-1&fibre_min=lots&sugar_max=&sodium_max=0', vocabulary)
+    expect(filters).toEqual({ include: [], exclude: [], nutrients: { sodium_max: 0 } })
+  })
+})

@@ -107,6 +107,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shelves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop-by shelves with product counts */
+        get: operations["get_shelves_api_v1_shelves_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vocabulary": {
         parameters: {
             query?: never;
@@ -297,6 +314,11 @@ export interface components {
             category: string;
             /** Composition */
             composition: string[];
+            /**
+             * Dietmarks
+             * @default []
+             */
+            dietMarks: string[];
             diets: components["schemas"]["Diets"];
             fit?: components["schemas"]["Fit"] | null;
             /** Gtin */
@@ -324,17 +346,26 @@ export interface components {
             offers: components["schemas"]["Offer"][];
             provenance: components["schemas"]["Provenance"] | null;
             recommendation?: components["schemas"]["Recommendation"] | null;
+            /**
+             * Shelves
+             * @default []
+             */
+            shelves: string[];
             /** Traces */
             traces: string[];
         };
         /** ProductPage */
         ProductPage: {
+            /** Ignoredshelf */
+            ignoredShelf?: string | null;
             /** Ignoredterms */
             ignoredTerms: string[];
             /** Items */
             items: components["schemas"]["Product"][];
             /** Leftout */
             leftOut?: number | null;
+            /** Leftoutnutrition */
+            leftOutNutrition?: number | null;
             /** Limit */
             limit: number;
             /** Nextoffset */
@@ -403,6 +434,22 @@ export interface components {
             reasons: components["schemas"]["Reason"][];
             /** Score */
             score: number;
+        };
+        /** ShelfInfo */
+        ShelfInfo: {
+            /** Complete */
+            complete: number;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Products */
+            products: number;
+        };
+        /** ShelvesResponse */
+        ShelvesResponse: {
+            /** Shelves */
+            shelves: components["schemas"]["ShelfInfo"][];
         };
         /** ValidationError */
         ValidationError: {
@@ -493,6 +540,20 @@ export interface operations {
                 offset?: number;
                 /** @description recommended: only products eligible for your profile, by score (needs a profile token) */
                 order?: "name" | "recommended";
+                /** @description A shelf id (GET /shelves); unknown ids are ignored and reported */
+                shelf?: string | null;
+                /** @description Protein at least this, g per 100 g/ml */
+                protein_min?: number | null;
+                /** @description Fibre at least this, g per 100 g/ml */
+                fibre_min?: number | null;
+                /** @description Total sugars at most this, g per 100 g/ml */
+                sugar_max?: number | null;
+                /** @description Added sugars at most this, g per 100 g/ml */
+                added_sugar_max?: number | null;
+                /** @description Sodium at most this, mg per 100 g/ml */
+                sodium_max?: number | null;
+                /** @description Saturated fat at most this, g per 100 g/ml */
+                satfat_max?: number | null;
             };
             header?: never;
             path?: never;
@@ -670,6 +731,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    get_shelves_api_v1_shelves_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShelvesResponse"];
+                };
             };
         };
     };

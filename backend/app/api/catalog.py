@@ -3,16 +3,20 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import dataclass, field
+from functools import cache
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Query, Request, Response
-from sqlalchemy import ColumnElement, Connection, RowMapping, func, or_, select
+from sqlalchemy import ColumnElement, Connection, RowMapping, and_, func, or_, select
 
 from app.api import schemas as s
 from app.api.deps import Conn
 from app.api.errors import ApiError
 from app.api.profiles import OptionalProfileId, rec_profile
 from app.db import tables as t
+from app.domain.match import NUTRIENT_BOUNDS
+from app.domain.shelves import Shelf, load_shelves
 from app.recommend import engine, weights
 from app.recommend.profile import GOAL_COLUMNS, RecProfile
 from app.recommend.reasons import broken_rules, comparison, reasons
@@ -34,6 +38,11 @@ def _split(value: str | None) -> list[str]:
         if part:
             seen[part] = None
     return list(seen)
+
+
+@cache
+def shelves() -> list[Shelf]:
+    return load_shelves()
 
 
 def _known_terms(conn: Connection, ids: list[str]) -> set[str]:
@@ -61,22 +70,56 @@ def search_products(
         Literal["name", "recommended"],
         Query(description="recommended: only products eligible for your profile, by score (needs a profile token)"),
     ] = "name",
+    shelf: Annotated[
+        str | None, Query(description="A shelf id (GET /shelves); unknown ids are ignored and reported")
+    ] = None,
+    protein_min: Annotated[float | None, Query(ge=0, description="Protein at least this, g per 100 g/ml")] = None,
+    fibre_min: Annotated[float | None, Query(ge=0, description="Fibre at least this, g per 100 g/ml")] = None,
+    sugar_max: Annotated[float | None, Query(ge=0, description="Total sugars at most this, g per 100 g/ml")] = None,
+    added_sugar_max: Annotated[
+        float | None, Query(ge=0, description="Added sugars at most this, g per 100 g/ml")
+    ] = None,
+    sodium_max: Annotated[float | None, Query(ge=0, description="Sodium at most this, mg per 100 g/ml")] = None,
+    satfat_max: Annotated[float | None, Query(ge=0, description="Saturated fat at most this, g per 100 g/ml")] = None,
     profile_id: OptionalProfileId = None,
 ) -> s.ProductPage:
     limit = min(limit, MAX_LIMIT)
     inc, exc = _split(include), _split(exclude)
     known = _known_terms(conn, inc + exc)
     ignored = [x for x in inc + exc if x not in known]
-    inc = [x for x in inc if x in known]
-    exc = [x for x in exc if x in known]
-
-    where = filter_clause(inc, exc, complete)
+    ignored_shelf = shelf if shelf and shelf not in {x.id for x in shelves()} else None
+    bounds = {
+        name: value
+        for name, value in (
+            ("protein_min", protein_min),
+            ("fibre_min", fibre_min),
+            ("sugar_max", sugar_max),
+            ("added_sugar_max", added_sugar_max),
+            ("sodium_max", sodium_max),
+            ("satfat_max", satfat_max),
+        )
+        if value is not None
+    }
+    f = Filters(
+        include=[x for x in inc if x in known],
+        exclude=[x for x in exc if x in known],
+        complete_only=complete,
+        shelf=shelf if shelf and not ignored_shelf else None,
+        nutrients=bounds,
+    )
+    where = filter_clause(f)
+    page = s.ProductPage(items=[], total=0, limit=limit, offset=offset, next_offset=None, ignored_terms=ignored)
+    page.ignored_shelf = ignored_shelf
 
     if order == "recommended":
         profile = _require_preferences(conn, profile_id)
         response.headers["Cache-Control"] = PRIVATE
-        return _recommended(conn, profile, where, limit, offset, ignored)
+        return _recommended(conn, profile, f, page)
 
+    if bounds:
+        page.left_out_nutrition = conn.execute(
+            select(func.count()).select_from(t.product).where(*missing_nutrition_clause(f))
+        ).scalar_one()
     total = conn.execute(select(func.count()).select_from(t.product).where(*where)).scalar_one()
     rows = (
         conn.execute(
@@ -85,27 +128,77 @@ def search_products(
         .mappings()
         .all()
     )
-    items = _with_offers(conn, rows)
-    next_offset = offset + limit if offset + limit < total else None
-    return s.ProductPage(
-        items=items, total=total, limit=limit, offset=offset, next_offset=next_offset, ignored_terms=ignored
-    )
+    page.items = _with_offers(conn, rows)
+    page.total = total
+    page.next_offset = offset + limit if offset + limit < total else None
+    return page
 
 
-def filter_clause(inc: list[str], exc: list[str], complete_only: bool) -> list[ColumnElement[bool]]:
+@dataclass
+class Filters:
+    """Everything a product search filters on (catalog-api, "Shelf and nutrient filters in search")."""
+
+    include: list[str] = field(default_factory=list)
+    exclude: list[str] = field(default_factory=list)
+    complete_only: bool = False
+    shelf: str | None = None
+    nutrients: dict[str, float] = field(default_factory=dict)
+    """NUTRIENT_BOUNDS parameter name → bound."""
+
+
+# NUTRIENT_BOUNDS nutrition keys → product columns.
+_NUTRIENT_COLUMNS = {
+    "proteinG": t.product.c.protein_g,
+    "fibreG": t.product.c.fibre_g,
+    "totalSugarsG": t.product.c.total_sugars_g,
+    "addedSugarsG": t.product.c.added_sugars_g,
+    "sodiumMg": t.product.c.sodium_mg,
+    "satFatG": t.product.c.sat_fat_g,
+}
+
+
+def _bounded(f: Filters) -> list[tuple[Any, ColumnElement[bool]]]:
+    """(column, the bound as a condition) for each nutrient bound."""
+    out: list[tuple[Any, ColumnElement[bool]]] = []
+    for param, bound in f.nutrients.items():
+        key, kind = NUTRIENT_BOUNDS[param]
+        column = _NUTRIENT_COLUMNS[key]
+        out.append((column, column >= bound if kind == "min" else column <= bound))
+    return out
+
+
+def _base_clause(f: Filters) -> list[ColumnElement[bool]]:
     """ingredient-search, "Include and exclude filtering": containment is judged on recognised ingredients
     only; a missing label never passes a filter; an excluded name in unrecognised text fails the product."""
     p = t.product.c
     where: list[ColumnElement[bool]] = []
-    if inc or exc:
+    if f.include or f.exclude:
         where.append(p.label_status != "missing")
-    if inc:
-        where.append(p.composition.contains(inc))
-    if exc:
-        where.append(~or_(p.composition.overlap(exc), p.text_hits.overlap(exc)))
-    if complete_only:
+    if f.include:
+        where.append(p.composition.contains(f.include))
+    if f.exclude:
+        where.append(~or_(p.composition.overlap(f.exclude), p.text_hits.overlap(f.exclude)))
+    if f.complete_only:
         where.append(p.label_status == "complete")
+    if f.shelf:
+        where.append(p.shelves.contains([f.shelf]))
     return where
+
+
+def filter_clause(f: Filters) -> list[ColumnElement[bool]]:
+    """The search filter. A nutrient bound needs the nutrient stated: NULL never passes (mirrors
+    app.domain.match.passes_nutrients)."""
+    return [*_base_clause(f), *(and_(column.is_not(None), cond) for column, cond in _bounded(f))]
+
+
+def missing_nutrition_clause(f: Filters) -> list[ColumnElement[bool]]:
+    """Products left out only because a bounded nutrient is not stated (mirrors left_out_for_nutrition)."""
+    bounded = _bounded(f)
+    return [
+        *_base_clause(f),
+        *(or_(column.is_(None), cond) for column, cond in bounded),
+        or_(*(column.is_(None) for column, _ in bounded)),
+    ]
 
 
 PRIVATE = "private, no-store"
@@ -127,15 +220,20 @@ def _names(conn: Connection) -> dict[str, str]:
     return {term_id: name for term_id, name in conn.execute(select(t.term.c.id, t.term.c.name))}
 
 
-def _recommended(
-    conn: Connection, profile: RecProfile, where: list[ColumnElement[bool]], limit: int, offset: int, ignored: list[str]
-) -> s.ProductPage:
+def _recommended(conn: Connection, profile: RecProfile, f: Filters, page: s.ProductPage) -> s.ProductPage:
     """recommendations, "Recommended order within a search": eligible products only, by score; the products that
-    match the search but break a hard rule are counted as left out."""
+    match the search but break a hard rule are counted as left out. Products left out for missing nutrition are
+    counted among eligible ones, so no product is counted twice."""
+    limit, offset = page.limit, page.offset
+    where = filter_clause(f)
     eligible, score = engine.eligible(profile), engine.score(profile)
     matches, total = conn.execute(
         select(func.count(), func.count().filter(eligible)).select_from(engine.JOINED).where(*where)
     ).one()
+    if f.nutrients:
+        page.left_out_nutrition = conn.execute(
+            select(func.count()).select_from(engine.JOINED).where(*missing_nutrition_clause(f), eligible)
+        ).scalar_one()
     rows = (
         conn.execute(
             select(t.product, *_FEATURES, score.label("score"))
@@ -152,16 +250,11 @@ def _recommended(
     items = _with_offers(conn, rows)
     for item, row in zip(items, rows, strict=True):
         item.recommendation = s.Recommendation(score=row["score"], reasons=_reasons(reasons(row, profile, names)))
-    next_offset = offset + limit if offset + limit < total else None
-    return s.ProductPage(
-        items=items,
-        total=total,
-        limit=limit,
-        offset=offset,
-        next_offset=next_offset,
-        ignored_terms=ignored,
-        left_out=matches - total,
-    )
+    page.items = items
+    page.total = total
+    page.next_offset = offset + limit if offset + limit < total else None
+    page.left_out = matches - total
+    return page
 
 
 def _reasons(items: list[Any]) -> list[s.Reason]:
@@ -237,16 +330,56 @@ def get_alternatives(conn: Conn, product_id: str, profile_id: OptionalProfileId,
     )
 
 
-@router.get("/vocabulary", response_model=s.VocabularyResponse, summary="Ingredients, groups and term counts")
-def get_vocabulary(conn: Conn, request: Request, response: Response) -> Any:
-    load_id = conn.execute(
-        select(func.max(t.catalog_load.c.id)).where(t.catalog_load.c.status == "succeeded")
-    ).scalar_one()
-    etag = f'W/"catalog-{load_id or 0}"'
+def _current_load(conn: Connection) -> int:
+    return (
+        conn.execute(select(func.max(t.catalog_load.c.id)).where(t.catalog_load.c.status == "succeeded")).scalar_one()
+        or 0
+    )
+
+
+def _not_modified(request: Request, response: Response, load_id: int) -> Response | None:
+    """A weak ETag per catalog load: the answer only changes when the catalog is reloaded."""
+    etag = f'W/"catalog-{load_id}"'
     if request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers={"ETag": etag})
     response.headers["ETag"] = etag
     response.headers["Cache-Control"] = "no-cache"
+    return None
+
+
+_shelf_counts: dict[int, dict[str, tuple[int, int]]] = {}
+
+
+@router.get("/shelves", response_model=s.ShelvesResponse, summary="Shop-by shelves with product counts")
+def get_shelves(conn: Conn, request: Request, response: Response) -> Any:
+    load_id = _current_load(conn)
+    if (cached := _not_modified(request, response, load_id)) is not None:
+        return cached
+    if load_id not in _shelf_counts:
+        shelf = func.unnest(t.product.c.shelves).label("shelf")
+        inner = select(shelf, t.product.c.label_status).subquery()
+        counts = conn.execute(
+            select(inner.c.shelf, func.count(), func.count().filter(inner.c.label_status == "complete")).group_by(
+                inner.c.shelf
+            )
+        ).all()
+        _shelf_counts.clear()
+        _shelf_counts[load_id] = {row[0]: (row[1], row[2]) for row in counts}
+    counts = _shelf_counts[load_id]
+    return s.ShelvesResponse(
+        shelves=[
+            s.ShelfInfo(
+                id=x.id, name=x.label, products=counts.get(x.id, (0, 0))[0], complete=counts.get(x.id, (0, 0))[1]
+            )
+            for x in shelves()
+        ]
+    )
+
+
+@router.get("/vocabulary", response_model=s.VocabularyResponse, summary="Ingredients, groups and term counts")
+def get_vocabulary(conn: Conn, request: Request, response: Response) -> Any:
+    if (cached := _not_modified(request, response, _current_load(conn))) is not None:
+        return cached
 
     members: dict[str, list[str]] = defaultdict(list)
     for g, m in conn.execute(
@@ -338,4 +471,6 @@ def _product(r: RowMapping, offers: list[s.Offer]) -> s.Product:
             vegetarian=r["diet_vegetarian"], eggetarian=r["diet_eggetarian"], vegan=r["diet_vegan"], jain=r["diet_jain"]
         ),
         nova_group=r["nova_group"],
+        shelves=list(r["shelves"]),
+        diet_marks=list(r["diet_marks"]),
     )

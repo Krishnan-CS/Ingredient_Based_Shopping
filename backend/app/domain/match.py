@@ -6,7 +6,8 @@ computes that composition at load time and is the reference the SQL is tested ag
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from typing import Literal
 
 from .types import IngredientEntry, TermId, Vocabulary
 
@@ -47,3 +48,43 @@ def passes_filters(
     if complete_only and label_status != "complete":
         return False
     return all(t in composition for t in include) and not any(t in composition or t in text_hits for t in exclude)
+
+
+# Nutrient thresholds (ingredient-search, "Nutrient thresholds"). Parameter name → (nutrition key, bound kind).
+# Values are per 100 g, or per 100 ml for drinks; sodium is in mg, the rest in g. The same names are used in
+# the API, the URL and src/domain/match.ts.
+NUTRIENT_BOUNDS: Mapping[str, tuple[str, Literal["min", "max"]]] = {
+    "protein_min": ("proteinG", "min"),
+    "fibre_min": ("fibreG", "min"),
+    "sugar_max": ("totalSugarsG", "max"),
+    "added_sugar_max": ("addedSugarsG", "max"),
+    "sodium_max": ("sodiumMg", "max"),
+    "satfat_max": ("satFatG", "max"),
+}
+
+
+def _meets(value: float, bound: float, kind: Literal["min", "max"]) -> bool:
+    return value >= bound if kind == "min" else value <= bound
+
+
+def passes_nutrients(nutrition: Mapping[str, float | None], bounds: Mapping[str, float]) -> bool:
+    """Every bounded nutrient is stated and within its bound: an unstated nutrient never passes."""
+    for param, bound in bounds.items():
+        key, kind = NUTRIENT_BOUNDS[param]
+        value = nutrition.get(key)
+        if value is None or not _meets(value, bound, kind):
+            return False
+    return True
+
+
+def left_out_for_nutrition(nutrition: Mapping[str, float | None], bounds: Mapping[str, float]) -> bool:
+    """Fails the bounds only because a bounded nutrient is not stated: every stated one is within its bound."""
+    missing = False
+    for param, bound in bounds.items():
+        key, kind = NUTRIENT_BOUNDS[param]
+        value = nutrition.get(key)
+        if value is None:
+            missing = True
+        elif not _meets(value, bound, kind):
+            return False
+    return missing

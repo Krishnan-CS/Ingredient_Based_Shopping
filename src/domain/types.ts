@@ -106,7 +106,23 @@ export interface Product {
   diets?: Record<Diet, DietValue>
   /** NOVA processing group 1–4, absent when unknown. */
   novaGroup?: number
+  /** Shop-by shelf ids (src/data/curation/shelves.json), in shelf order. */
+  shelves?: ShelfId[]
+  /** Diet marks printed on the pack (FSSAI green or brown dot, or a vegan mark). */
+  dietMarks?: DietMark[]
 }
+
+/** A shop-by shelf id, e.g. `protein-bars`. */
+export type ShelfId = string
+
+export type DietMark = 'vegetarian' | 'non-vegetarian' | 'vegan'
+
+/**
+ * A nutrient threshold, named as in the API and the URL: a minimum for protein and fibre, a maximum for
+ * the rest. Per 100 g or 100 ml; sodium in mg, the rest in g.
+ */
+export type NutrientBound = 'protein_min' | 'fibre_min' | 'sugar_max' | 'added_sugar_max' | 'sodium_max' | 'satfat_max'
+export type NutrientBounds = Partial<Record<NutrientBound, number>>
 
 /** A product with its precomputed composition, ready for filtering. */
 export interface IndexedProduct extends Product {
@@ -151,6 +167,10 @@ export interface FilterState {
   exclude: TermId[]
   /** "Only fully recognised labels": hide partial and missing labels. Off when absent. */
   completeOnly?: boolean
+  /** Only products on this shelf. */
+  shelf?: ShelfId
+  /** Nutrient thresholds; a product must state each bounded nutrient and meet every bound. */
+  nutrients?: NutrientBounds
   /** "Recommended for you" order (needs preferences); name order when absent. Not a filter: it never hides a product. */
   order?: 'recommended'
 }

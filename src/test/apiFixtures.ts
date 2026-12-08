@@ -35,4 +35,6 @@ export const apiProduct: ApiProduct = {
   traces: [],
   diets: { vegetarian: 'yes', eggetarian: 'yes', vegan: 'yes', jain: 'yes' },
   novaGroup: null,
+  shelves: ['snack-bars'],
+  dietMarks: [],
 }

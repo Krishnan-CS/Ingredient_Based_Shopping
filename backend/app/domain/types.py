@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -21,6 +22,8 @@ class Term:
     """Open Food Facts ingredient-taxonomy ids that mean this ingredient (e.g. "en:palm-olein")."""
     off_allergen_ids: tuple[str, ...] = ()
     """Open Food Facts allergen tags that mean this term (e.g. "en:milk")."""
+    diet_origin: Mapping[str, str] = field(default_factory=dict)
+    """Additives only: diets ("vegetarian", "vegan") this ingredient may rule out, as "no" (always) or "maybe"."""
 
 
 @dataclass

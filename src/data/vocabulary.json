@@ -899,9 +899,7 @@
     {
       "id": "caramel",
       "name": "Caramel",
-      "synonyms": [
-        "caramel colour"
-      ]
+      "synonyms": []
     },
     {
       "id": "milk",
@@ -1418,8 +1416,7 @@
       "id": "soy-lecithin",
       "name": "Soy lecithin",
       "synonyms": [
-        "soya lecithin",
-        "lecithin"
+        "soya lecithin"
       ],
       "offIds": [
         "en:soya-lecithin"
@@ -1571,8 +1568,7 @@
         "raising agents",
         "leavening agent",
         "leavening agents",
-        "baking powder",
-        "baking soda"
+        "baking powder"
       ],
       "offIds": [
         "en:raising-agent",
@@ -1584,9 +1580,7 @@
       "name": "Acidity regulator",
       "synonyms": [
         "acidity regulators",
-        "acidifier",
-        "citric acid",
-        "citric acid powder"
+        "acidifier"
       ],
       "offIds": [
         "en:acidity-regulator"
@@ -1636,7 +1630,6 @@
       "name": "Antioxidant",
       "synonyms": [
         "antioxidants",
-        "ascorbic acid",
         "rosemary extract",
         "permitted antioxidant"
       ],
@@ -1650,24 +1643,34 @@
       "synonyms": [
         "colours",
         "permitted colour",
-        "natural colour",
         "synthetic food colour",
-        "colour (caramel)",
         "food colour",
-        "contains permitted natural colour",
         "contains permitted synthetic food colour",
         "contains permitted synthetic food colours",
-        "contains permitted natural food colour",
         "food colours",
         "synthetic food colours",
-        "natural food colour",
         "permitted food colour",
-        "permitted natural colour",
         "food color",
         "permitted synthetic food colour"
       ],
       "offIds": [
         "en:colour"
+      ]
+    },
+    {
+      "id": "natural-colour",
+      "name": "Natural colour",
+      "synonyms": [
+        "natural colour",
+        "contains permitted natural colour",
+        "contains permitted natural food colour",
+        "natural food colour",
+        "permitted natural colour",
+        "natural colours",
+        "natural food colours"
+      ],
+      "offIds": [
+        "en:natural-colour"
       ]
     },
     {
@@ -1685,8 +1688,6 @@
       "name": "Flavour enhancer",
       "synonyms": [
         "flavour enhancers",
-        "msg",
-        "monosodium glutamate",
         "flavou enhancer"
       ],
       "offIds": [
@@ -1712,8 +1713,7 @@
       "name": "Anticaking agent",
       "synonyms": [
         "anti caking agent",
-        "anticaking agents",
-        "silicon dioxide"
+        "anticaking agents"
       ],
       "offIds": [
         "en:anti-caking-agent"
@@ -1733,8 +1733,6 @@
       "synonyms": [
         "sweeteners",
         "artificial sweetener",
-        "sucralose",
-        "stevia",
         "sweetener"
       ],
       "offIds": [
@@ -2973,6 +2971,5914 @@
       "offIds": [
         "en:poppyseed"
       ]
+    },
+    {
+      "id": "e100",
+      "name": "E100 Curcumin",
+      "synonyms": [
+        "e100",
+        "e 100",
+        "ins 100",
+        "ins100",
+        "100",
+        "Curcumin"
+      ],
+      "offIds": [
+        "en:e100"
+      ]
+    },
+    {
+      "id": "e100i",
+      "name": "E100i",
+      "synonyms": [
+        "e 100i",
+        "ins 100i",
+        "ins100i",
+        "100i",
+        "e100 i",
+        "e 100 i",
+        "ins 100 i",
+        "100 i"
+      ],
+      "offIds": [
+        "en:e100i"
+      ]
+    },
+    {
+      "id": "e100ii",
+      "name": "E100ii",
+      "synonyms": [
+        "e 100ii",
+        "ins 100ii",
+        "ins100ii",
+        "100ii",
+        "e100 ii",
+        "e 100 ii",
+        "ins 100 ii",
+        "100 ii"
+      ],
+      "offIds": [
+        "en:e100ii"
+      ]
+    },
+    {
+      "id": "e101",
+      "name": "E101 Riboflavins",
+      "synonyms": [
+        "e101",
+        "e 101",
+        "ins 101",
+        "ins101",
+        "101",
+        "Riboflavins"
+      ],
+      "offIds": [
+        "en:e101"
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e101i",
+      "name": "E101i Riboflavin",
+      "synonyms": [
+        "e101i",
+        "e 101i",
+        "ins 101i",
+        "ins101i",
+        "101i",
+        "e101 i",
+        "e 101 i",
+        "ins 101 i",
+        "101 i"
+      ],
+      "offIds": [
+        "en:e101i"
+      ]
+    },
+    {
+      "id": "e102",
+      "name": "E102 Tartrazine",
+      "synonyms": [
+        "e102",
+        "e 102",
+        "ins 102",
+        "ins102",
+        "102",
+        "Tartrazine"
+      ],
+      "offIds": [
+        "en:e102"
+      ]
+    },
+    {
+      "id": "e103",
+      "name": "E103 Alkannin",
+      "synonyms": [
+        "e103",
+        "e 103",
+        "ins 103",
+        "ins103",
+        "103",
+        "Alkannin"
+      ],
+      "offIds": [
+        "en:e103"
+      ]
+    },
+    {
+      "id": "e110",
+      "name": "E110 Sunset yellow FCF",
+      "synonyms": [
+        "e110",
+        "e 110",
+        "ins 110",
+        "ins110",
+        "110",
+        "Sunset yellow FCF"
+      ],
+      "offIds": [
+        "en:e110"
+      ]
+    },
+    {
+      "id": "e1100",
+      "name": "E1100 Alpha-Amylase",
+      "synonyms": [
+        "e1100",
+        "e 1100",
+        "ins 1100",
+        "ins1100",
+        "1100",
+        "Alpha-Amylase"
+      ],
+      "offIds": [
+        "en:e1100"
+      ]
+    },
+    {
+      "id": "e1100i",
+      "name": "E1100i",
+      "synonyms": [
+        "e 1100i",
+        "ins 1100i",
+        "ins1100i",
+        "1100i",
+        "e1100 i",
+        "e 1100 i",
+        "ins 1100 i",
+        "1100 i"
+      ],
+      "offIds": [
+        "en:e1100i"
+      ]
+    },
+    {
+      "id": "e1101",
+      "name": "E1101 Protease",
+      "synonyms": [
+        "e1101",
+        "e 1101",
+        "ins 1101",
+        "ins1101",
+        "1101",
+        "Protease"
+      ],
+      "offIds": [
+        "en:e1101"
+      ]
+    },
+    {
+      "id": "e1101i",
+      "name": "E1101i",
+      "synonyms": [
+        "e 1101i",
+        "ins 1101i",
+        "ins1101i",
+        "1101i",
+        "e1101 i",
+        "e 1101 i",
+        "ins 1101 i",
+        "1101 i"
+      ],
+      "offIds": [
+        "en:e1101i"
+      ]
+    },
+    {
+      "id": "e1101ii",
+      "name": "E1101ii",
+      "synonyms": [
+        "e 1101ii",
+        "ins 1101ii",
+        "ins1101ii",
+        "1101ii",
+        "e1101 ii",
+        "e 1101 ii",
+        "ins 1101 ii",
+        "1101 ii"
+      ],
+      "offIds": [
+        "en:e1101ii"
+      ]
+    },
+    {
+      "id": "e1101iii",
+      "name": "E1101iii",
+      "synonyms": [
+        "e 1101iii",
+        "ins 1101iii",
+        "ins1101iii",
+        "1101iii",
+        "e1101 iii",
+        "e 1101 iii",
+        "ins 1101 iii",
+        "1101 iii"
+      ],
+      "offIds": [
+        "en:e1101iii"
+      ]
+    },
+    {
+      "id": "e1102",
+      "name": "E1102 Glucose oxidase",
+      "synonyms": [
+        "e1102",
+        "e 1102",
+        "ins 1102",
+        "ins1102",
+        "1102",
+        "Glucose oxidase"
+      ],
+      "offIds": [
+        "en:e1102"
+      ]
+    },
+    {
+      "id": "e1103",
+      "name": "E1103 Invertase",
+      "synonyms": [
+        "e1103",
+        "e 1103",
+        "ins 1103",
+        "ins1103",
+        "1103",
+        "Invertase"
+      ],
+      "offIds": [
+        "en:e1103"
+      ]
+    },
+    {
+      "id": "e1104",
+      "name": "E1104 lipase",
+      "synonyms": [
+        "e1104",
+        "e 1104",
+        "ins 1104",
+        "ins1104",
+        "1104",
+        "lipase"
+      ],
+      "offIds": [
+        "en:e1104"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e120",
+      "name": "E120 Cochineal",
+      "synonyms": [
+        "e120",
+        "e 120",
+        "ins 120",
+        "ins120",
+        "120",
+        "Cochineal"
+      ],
+      "offIds": [
+        "en:e120"
+      ],
+      "dietOrigin": {
+        "vegetarian": "no",
+        "vegan": "no"
+      }
+    },
+    {
+      "id": "e1200",
+      "name": "E1200 Polydextrose",
+      "synonyms": [
+        "e1200",
+        "e 1200",
+        "ins 1200",
+        "ins1200",
+        "1200",
+        "Polydextrose"
+      ],
+      "offIds": [
+        "en:e1200"
+      ]
+    },
+    {
+      "id": "e1201",
+      "name": "E1201 Polyvinylpyrrolidone",
+      "synonyms": [
+        "e1201",
+        "e 1201",
+        "ins 1201",
+        "ins1201",
+        "1201",
+        "Polyvinylpyrrolidone"
+      ],
+      "offIds": [
+        "en:e1201"
+      ]
+    },
+    {
+      "id": "e1202",
+      "name": "E1202 Polyvinylpolypyrrolidone",
+      "synonyms": [
+        "e1202",
+        "e 1202",
+        "ins 1202",
+        "ins1202",
+        "1202",
+        "Polyvinylpolypyrrolidone"
+      ],
+      "offIds": [
+        "en:e1202"
+      ]
+    },
+    {
+      "id": "e1204",
+      "name": "E1204 Pullulan",
+      "synonyms": [
+        "e1204",
+        "e 1204",
+        "ins 1204",
+        "ins1204",
+        "1204",
+        "Pullulan"
+      ],
+      "offIds": [
+        "en:e1204"
+      ]
+    },
+    {
+      "id": "e1210",
+      "name": "E1210 Carbomer",
+      "synonyms": [
+        "e1210",
+        "e 1210",
+        "ins 1210",
+        "ins1210",
+        "1210",
+        "Carbomer"
+      ],
+      "offIds": [
+        "en:e1210"
+      ]
+    },
+    {
+      "id": "e122",
+      "name": "E122 Azorubine",
+      "synonyms": [
+        "e122",
+        "e 122",
+        "ins 122",
+        "ins122",
+        "122",
+        "Azorubine"
+      ],
+      "offIds": [
+        "en:e122"
+      ]
+    },
+    {
+      "id": "e123",
+      "name": "E123 Amaranth",
+      "synonyms": [
+        "e123",
+        "e 123",
+        "ins 123",
+        "ins123",
+        "123",
+        "Amaranth"
+      ],
+      "offIds": [
+        "en:e123"
+      ]
+    },
+    {
+      "id": "e124",
+      "name": "E124 Ponceau 4r",
+      "synonyms": [
+        "e124",
+        "e 124",
+        "ins 124",
+        "ins124",
+        "124",
+        "Ponceau 4r"
+      ],
+      "offIds": [
+        "en:e124"
+      ]
+    },
+    {
+      "id": "e127",
+      "name": "E127 Erythrosine",
+      "synonyms": [
+        "e127",
+        "e 127",
+        "ins 127",
+        "ins127",
+        "127",
+        "Erythrosine"
+      ],
+      "offIds": [
+        "en:e127"
+      ]
+    },
+    {
+      "id": "e129",
+      "name": "E129 Allura red",
+      "synonyms": [
+        "e129",
+        "e 129",
+        "ins 129",
+        "ins129",
+        "129",
+        "Allura red"
+      ],
+      "offIds": [
+        "en:e129"
+      ]
+    },
+    {
+      "id": "e132",
+      "name": "E132 Indigotine",
+      "synonyms": [
+        "e132",
+        "e 132",
+        "ins 132",
+        "ins132",
+        "132",
+        "Indigotine"
+      ],
+      "offIds": [
+        "en:e132"
+      ]
+    },
+    {
+      "id": "e133",
+      "name": "E133 Brilliant blue FCF",
+      "synonyms": [
+        "e133",
+        "e 133",
+        "ins 133",
+        "ins133",
+        "133",
+        "Brilliant blue FCF"
+      ],
+      "offIds": [
+        "en:e133"
+      ]
+    },
+    {
+      "id": "e140",
+      "name": "E140 Chlorophylls and Chlorophyllins",
+      "synonyms": [
+        "e140",
+        "e 140",
+        "ins 140",
+        "ins140",
+        "140",
+        "Chlorophylls and Chlorophyllins"
+      ],
+      "offIds": [
+        "en:e140"
+      ]
+    },
+    {
+      "id": "e1400",
+      "name": "E1400 Dextrin",
+      "synonyms": [
+        "e1400",
+        "e 1400",
+        "ins 1400",
+        "ins1400",
+        "1400"
+      ],
+      "offIds": [
+        "en:e1400"
+      ]
+    },
+    {
+      "id": "e1401",
+      "name": "E1401 Acid-treated modified starch",
+      "synonyms": [
+        "e1401",
+        "e 1401",
+        "ins 1401",
+        "ins1401",
+        "1401",
+        "Acid-treated modified starch"
+      ],
+      "offIds": [
+        "en:e1401"
+      ]
+    },
+    {
+      "id": "e1402",
+      "name": "E1402 Alkaline modified starch",
+      "synonyms": [
+        "e1402",
+        "e 1402",
+        "ins 1402",
+        "ins1402",
+        "1402",
+        "Alkaline modified starch"
+      ],
+      "offIds": [
+        "en:e1402"
+      ]
+    },
+    {
+      "id": "e1404",
+      "name": "E1404 Oxidised starch",
+      "synonyms": [
+        "e1404",
+        "e 1404",
+        "ins 1404",
+        "ins1404",
+        "1404",
+        "Oxidised starch"
+      ],
+      "offIds": [
+        "en:e1404"
+      ]
+    },
+    {
+      "id": "e1405",
+      "name": "E1405 Enzyme treated starch",
+      "synonyms": [
+        "e1405",
+        "e 1405",
+        "ins 1405",
+        "ins1405",
+        "1405",
+        "Enzyme treated starch"
+      ],
+      "offIds": [
+        "en:e1405"
+      ]
+    },
+    {
+      "id": "e140i",
+      "name": "E140i Chlorophylls",
+      "synonyms": [
+        "e140i",
+        "e 140i",
+        "ins 140i",
+        "ins140i",
+        "140i",
+        "e140 i",
+        "e 140 i",
+        "ins 140 i",
+        "140 i",
+        "Chlorophylls"
+      ],
+      "offIds": [
+        "en:e140i"
+      ]
+    },
+    {
+      "id": "e141",
+      "name": "E141 Copper complexes of chlorophylls and chlorophyllins",
+      "synonyms": [
+        "e141",
+        "e 141",
+        "ins 141",
+        "ins141",
+        "141",
+        "Copper complexes of chlorophylls and chlorophyllins"
+      ],
+      "offIds": [
+        "en:e141"
+      ]
+    },
+    {
+      "id": "e1411",
+      "name": "E1411 Distarch glycerol",
+      "synonyms": [
+        "e1411",
+        "e 1411",
+        "ins 1411",
+        "ins1411",
+        "1411",
+        "Distarch glycerol"
+      ],
+      "offIds": [
+        "en:e1411"
+      ]
+    },
+    {
+      "id": "e1412",
+      "name": "E1412 Distarch phosphate",
+      "synonyms": [
+        "e1412",
+        "e 1412",
+        "ins 1412",
+        "ins1412",
+        "1412",
+        "Distarch phosphate"
+      ],
+      "offIds": [
+        "en:e1412"
+      ]
+    },
+    {
+      "id": "e1414",
+      "name": "E1414 Acetylated distarch phosphate",
+      "synonyms": [
+        "e1414",
+        "e 1414",
+        "ins 1414",
+        "ins1414",
+        "1414",
+        "Acetylated distarch phosphate"
+      ],
+      "offIds": [
+        "en:e1414"
+      ]
+    },
+    {
+      "id": "e141ii",
+      "name": "E141ii Copper complexes of chlorophyllins",
+      "synonyms": [
+        "e141ii",
+        "e 141ii",
+        "ins 141ii",
+        "ins141ii",
+        "141ii",
+        "e141 ii",
+        "e 141 ii",
+        "ins 141 ii",
+        "141 ii",
+        "Copper complexes of chlorophyllins"
+      ],
+      "offIds": [
+        "en:e141ii"
+      ]
+    },
+    {
+      "id": "e142",
+      "name": "E142 Green s",
+      "synonyms": [
+        "e142",
+        "e 142",
+        "ins 142",
+        "ins142",
+        "142",
+        "Green s"
+      ],
+      "offIds": [
+        "en:e142"
+      ]
+    },
+    {
+      "id": "e1420",
+      "name": "E1420 Acetylated starch",
+      "synonyms": [
+        "e1420",
+        "e 1420",
+        "ins 1420",
+        "ins1420",
+        "1420",
+        "Acetylated starch"
+      ],
+      "offIds": [
+        "en:e1420"
+      ]
+    },
+    {
+      "id": "e1422",
+      "name": "E1422 Acetylated distarch adipate",
+      "synonyms": [
+        "e1422",
+        "e 1422",
+        "ins 1422",
+        "ins1422",
+        "1422",
+        "Acetylated distarch adipate"
+      ],
+      "offIds": [
+        "en:e1422"
+      ]
+    },
+    {
+      "id": "e143",
+      "name": "E143 Fast Green FCF",
+      "synonyms": [
+        "e143",
+        "e 143",
+        "ins 143",
+        "ins143",
+        "143",
+        "Fast Green FCF"
+      ],
+      "offIds": [
+        "en:e143"
+      ]
+    },
+    {
+      "id": "e1440",
+      "name": "E1440 Hydroxypropyl starch",
+      "synonyms": [
+        "e1440",
+        "e 1440",
+        "ins 1440",
+        "ins1440",
+        "1440",
+        "Hydroxypropyl starch"
+      ],
+      "offIds": [
+        "en:e1440"
+      ]
+    },
+    {
+      "id": "e1442",
+      "name": "E1442 Hydroxypropyl distarch phosphate",
+      "synonyms": [
+        "e1442",
+        "e 1442",
+        "ins 1442",
+        "ins1442",
+        "1442",
+        "Hydroxypropyl distarch phosphate"
+      ],
+      "offIds": [
+        "en:e1442"
+      ]
+    },
+    {
+      "id": "e1450",
+      "name": "E1450 Starch sodium octenyl succinate",
+      "synonyms": [
+        "e1450",
+        "e 1450",
+        "ins 1450",
+        "ins1450",
+        "1450",
+        "Starch sodium octenyl succinate"
+      ],
+      "offIds": [
+        "en:e1450"
+      ]
+    },
+    {
+      "id": "e1451",
+      "name": "E1451 Acetylated oxidised starch",
+      "synonyms": [
+        "e1451",
+        "e 1451",
+        "ins 1451",
+        "ins1451",
+        "1451",
+        "Acetylated oxidised starch"
+      ],
+      "offIds": [
+        "en:e1451"
+      ]
+    },
+    {
+      "id": "e150",
+      "name": "E150 Caramel colour",
+      "synonyms": [
+        "e150",
+        "e 150",
+        "ins 150",
+        "ins150",
+        "150",
+        "Caramel colour",
+        "caramel color",
+        "colour caramel"
+      ],
+      "offIds": [
+        "en:e150"
+      ]
+    },
+    {
+      "id": "e1503",
+      "name": "E1503 Castor oil",
+      "synonyms": [
+        "e1503",
+        "e 1503",
+        "ins 1503",
+        "ins1503",
+        "1503",
+        "Castor oil"
+      ],
+      "offIds": [
+        "en:e1503"
+      ]
+    },
+    {
+      "id": "e1504",
+      "name": "E1504 ethyl acetate",
+      "synonyms": [
+        "e1504",
+        "e 1504",
+        "ins 1504",
+        "ins1504",
+        "1504",
+        "ethyl acetate"
+      ],
+      "offIds": [
+        "en:e1504"
+      ]
+    },
+    {
+      "id": "e1505",
+      "name": "E1505 Triethyl citrate",
+      "synonyms": [
+        "e1505",
+        "e 1505",
+        "ins 1505",
+        "ins1505",
+        "1505",
+        "Triethyl citrate"
+      ],
+      "offIds": [
+        "en:e1505"
+      ]
+    },
+    {
+      "id": "e150a",
+      "name": "E150a Plain caramel",
+      "synonyms": [
+        "e150a",
+        "e 150a",
+        "ins 150a",
+        "ins150a",
+        "150a",
+        "e150 a",
+        "e 150 a",
+        "ins 150 a",
+        "150 a",
+        "Plain caramel"
+      ],
+      "offIds": [
+        "en:e150a"
+      ]
+    },
+    {
+      "id": "e150c",
+      "name": "E150c Ammonia caramel",
+      "synonyms": [
+        "e150c",
+        "e 150c",
+        "ins 150c",
+        "ins150c",
+        "150c",
+        "e150 c",
+        "e 150 c",
+        "ins 150 c",
+        "150 c",
+        "Ammonia caramel"
+      ],
+      "offIds": [
+        "en:e150c"
+      ]
+    },
+    {
+      "id": "e150d",
+      "name": "E150d Sulphite ammonia caramel",
+      "synonyms": [
+        "e150d",
+        "e 150d",
+        "ins 150d",
+        "ins150d",
+        "150d",
+        "e150 d",
+        "e 150 d",
+        "ins 150 d",
+        "150 d",
+        "Sulphite ammonia caramel"
+      ],
+      "offIds": [
+        "en:e150d"
+      ]
+    },
+    {
+      "id": "e1510",
+      "name": "E1510 Ethanol",
+      "synonyms": [
+        "e1510",
+        "e 1510",
+        "ins 1510",
+        "ins1510",
+        "1510",
+        "Ethanol"
+      ],
+      "offIds": [
+        "en:e1510"
+      ]
+    },
+    {
+      "id": "e1518",
+      "name": "E1518 Glyceryl triacetate",
+      "synonyms": [
+        "e1518",
+        "e 1518",
+        "ins 1518",
+        "ins1518",
+        "1518",
+        "Glyceryl triacetate"
+      ],
+      "offIds": [
+        "en:e1518"
+      ]
+    },
+    {
+      "id": "e1519",
+      "name": "E1519 Benzyl alcohol",
+      "synonyms": [
+        "e1519",
+        "e 1519",
+        "ins 1519",
+        "ins1519",
+        "1519",
+        "Benzyl alcohol"
+      ],
+      "offIds": [
+        "en:e1519"
+      ]
+    },
+    {
+      "id": "e152",
+      "name": "E152 Black 7984",
+      "synonyms": [
+        "e152",
+        "e 152",
+        "ins 152",
+        "ins152",
+        "152",
+        "Black 7984"
+      ],
+      "offIds": [
+        "en:e152"
+      ]
+    },
+    {
+      "id": "e1520",
+      "name": "E1520 Propylene glycol",
+      "synonyms": [
+        "e1520",
+        "e 1520",
+        "ins 1520",
+        "ins1520",
+        "1520",
+        "Propylene glycol"
+      ],
+      "offIds": [
+        "en:e1520"
+      ]
+    },
+    {
+      "id": "e1521",
+      "name": "E1521 Polyethylene glycol",
+      "synonyms": [
+        "e1521",
+        "e 1521",
+        "ins 1521",
+        "ins1521",
+        "1521",
+        "Polyethylene glycol"
+      ],
+      "offIds": [
+        "en:e1521"
+      ]
+    },
+    {
+      "id": "e155",
+      "name": "E155 Brown ht",
+      "synonyms": [
+        "e155",
+        "e 155",
+        "ins 155",
+        "ins155",
+        "155",
+        "Brown ht"
+      ],
+      "offIds": [
+        "en:e155"
+      ]
+    },
+    {
+      "id": "e160",
+      "name": "E160 Carotenoids",
+      "synonyms": [
+        "e160",
+        "e 160",
+        "ins 160",
+        "ins160",
+        "160",
+        "Carotenoids"
+      ],
+      "offIds": [
+        "en:e160"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e160a",
+      "name": "E160a carotene",
+      "synonyms": [
+        "e160a",
+        "e 160a",
+        "ins 160a",
+        "ins160a",
+        "160a",
+        "e160 a",
+        "e 160 a",
+        "ins 160 a",
+        "160 a",
+        "carotene"
+      ],
+      "offIds": [
+        "en:e160a"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e160ai",
+      "name": "E160ai Beta-carotene",
+      "synonyms": [
+        "e160ai",
+        "e 160ai",
+        "ins 160ai",
+        "ins160ai",
+        "160ai",
+        "e160 ai",
+        "e 160 ai",
+        "ins 160 ai",
+        "160 ai",
+        "Beta-carotene"
+      ],
+      "offIds": [
+        "en:e160ai"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e160aii",
+      "name": "E160aii Plant carotenes",
+      "synonyms": [
+        "e160aii",
+        "e 160aii",
+        "ins 160aii",
+        "ins160aii",
+        "160aii",
+        "e160 aii",
+        "e 160 aii",
+        "ins 160 aii",
+        "160 aii",
+        "Plant carotenes"
+      ],
+      "offIds": [
+        "en:e160aii"
+      ]
+    },
+    {
+      "id": "e160aiii",
+      "name": "E160aiii Beta-carotene from blakeslea trispora",
+      "synonyms": [
+        "e160aiii",
+        "e 160aiii",
+        "ins 160aiii",
+        "ins160aiii",
+        "160aiii",
+        "e160 aiii",
+        "e 160 aiii",
+        "ins 160 aiii",
+        "160 aiii",
+        "Beta-carotene from blakeslea trispora"
+      ],
+      "offIds": [
+        "en:e160aiii"
+      ]
+    },
+    {
+      "id": "e160b",
+      "name": "E160b Annatto",
+      "synonyms": [
+        "e160b",
+        "e 160b",
+        "ins 160b",
+        "ins160b",
+        "160b",
+        "e160 b",
+        "e 160 b",
+        "ins 160 b",
+        "160 b",
+        "Annatto"
+      ],
+      "offIds": [
+        "en:e160b"
+      ]
+    },
+    {
+      "id": "e160bii",
+      "name": "E160bii Annatto norbixin",
+      "synonyms": [
+        "e160bii",
+        "e 160bii",
+        "ins 160bii",
+        "ins160bii",
+        "160bii",
+        "e160 bii",
+        "e 160 bii",
+        "ins 160 bii",
+        "160 bii",
+        "Annatto norbixin"
+      ],
+      "offIds": [
+        "en:e160bii"
+      ]
+    },
+    {
+      "id": "e160c",
+      "name": "E160c Paprika extract",
+      "synonyms": [
+        "e160c",
+        "e 160c",
+        "ins 160c",
+        "ins160c",
+        "160c",
+        "e160 c",
+        "e 160 c",
+        "ins 160 c",
+        "160 c",
+        "Paprika extract"
+      ],
+      "offIds": [
+        "en:e160c"
+      ]
+    },
+    {
+      "id": "e160ci",
+      "name": "E160ci",
+      "synonyms": [
+        "e 160ci",
+        "ins 160ci",
+        "ins160ci",
+        "160ci",
+        "e160 ci",
+        "e 160 ci",
+        "ins 160 ci",
+        "160 ci"
+      ],
+      "offIds": [
+        "en:e160ci"
+      ]
+    },
+    {
+      "id": "e160cii",
+      "name": "E160cii",
+      "synonyms": [
+        "e 160cii",
+        "ins 160cii",
+        "ins160cii",
+        "160cii",
+        "e160 cii",
+        "e 160 cii",
+        "ins 160 cii",
+        "160 cii"
+      ],
+      "offIds": [
+        "en:e160cii"
+      ]
+    },
+    {
+      "id": "e160d",
+      "name": "E160d Lycopene",
+      "synonyms": [
+        "e160d",
+        "e 160d",
+        "ins 160d",
+        "ins160d",
+        "160d",
+        "e160 d",
+        "e 160 d",
+        "ins 160 d",
+        "160 d",
+        "Lycopene"
+      ],
+      "offIds": [
+        "en:e160d"
+      ]
+    },
+    {
+      "id": "e160e",
+      "name": "E160e Beta-apo-8′-carotenal (c30)",
+      "synonyms": [
+        "e160e",
+        "e 160e",
+        "ins 160e",
+        "ins160e",
+        "160e",
+        "e160 e",
+        "e 160 e",
+        "ins 160 e",
+        "160 e",
+        "Beta-apo-8′-carotenal (c30)"
+      ],
+      "offIds": [
+        "en:e160e"
+      ]
+    },
+    {
+      "id": "e161b",
+      "name": "E161b Lutein",
+      "synonyms": [
+        "e161b",
+        "e 161b",
+        "ins 161b",
+        "ins161b",
+        "161b",
+        "e161 b",
+        "e 161 b",
+        "ins 161 b",
+        "161 b",
+        "Lutein"
+      ],
+      "offIds": [
+        "en:e161b"
+      ]
+    },
+    {
+      "id": "e161h",
+      "name": "E161h Zeaxanthin",
+      "synonyms": [
+        "e161h",
+        "e 161h",
+        "ins 161h",
+        "ins161h",
+        "161h",
+        "e161 h",
+        "e 161 h",
+        "ins 161 h",
+        "161 h",
+        "Zeaxanthin"
+      ],
+      "offIds": [
+        "en:e161h"
+      ]
+    },
+    {
+      "id": "e161j",
+      "name": "E161j Astaxanthin",
+      "synonyms": [
+        "e161j",
+        "e 161j",
+        "ins 161j",
+        "ins161j",
+        "161j",
+        "e161 j",
+        "e 161 j",
+        "ins 161 j",
+        "161 j",
+        "Astaxanthin"
+      ],
+      "offIds": [
+        "en:e161j"
+      ]
+    },
+    {
+      "id": "e162",
+      "name": "E162 Beetroot red",
+      "synonyms": [
+        "e162",
+        "e 162",
+        "ins 162",
+        "ins162",
+        "162",
+        "Beetroot red"
+      ],
+      "offIds": [
+        "en:e162"
+      ]
+    },
+    {
+      "id": "e163",
+      "name": "E163 Anthocyanins",
+      "synonyms": [
+        "e163",
+        "e 163",
+        "ins 163",
+        "ins163",
+        "163",
+        "Anthocyanins"
+      ],
+      "offIds": [
+        "en:e163"
+      ]
+    },
+    {
+      "id": "e163c",
+      "name": "E163c Malvidin",
+      "synonyms": [
+        "e163c",
+        "e 163c",
+        "ins 163c",
+        "ins163c",
+        "163c",
+        "e163 c",
+        "e 163 c",
+        "ins 163 c",
+        "163 c",
+        "Malvidin"
+      ],
+      "offIds": [
+        "en:e163c"
+      ]
+    },
+    {
+      "id": "e163ii",
+      "name": "E163ii",
+      "synonyms": [
+        "e 163ii",
+        "ins 163ii",
+        "ins163ii",
+        "163ii",
+        "e163 ii",
+        "e 163 ii",
+        "ins 163 ii",
+        "163 ii"
+      ],
+      "offIds": [
+        "en:e163ii"
+      ]
+    },
+    {
+      "id": "e163vi",
+      "name": "E163vi",
+      "synonyms": [
+        "e 163vi",
+        "ins 163vi",
+        "ins163vi",
+        "163vi",
+        "e163 vi",
+        "e 163 vi",
+        "ins 163 vi",
+        "163 vi"
+      ],
+      "offIds": [
+        "en:e163vi"
+      ]
+    },
+    {
+      "id": "e164",
+      "name": "E164 saffron",
+      "synonyms": [
+        "e164",
+        "e 164",
+        "ins 164",
+        "ins164",
+        "164"
+      ],
+      "offIds": [
+        "en:e164"
+      ]
+    },
+    {
+      "id": "e170i",
+      "name": "E170i Calcium carbonate",
+      "synonyms": [
+        "e170i",
+        "e 170i",
+        "ins 170i",
+        "ins170i",
+        "170i",
+        "e170 i",
+        "e 170 i",
+        "ins 170 i",
+        "170 i",
+        "Calcium carbonate"
+      ],
+      "offIds": [
+        "en:e170i"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e171",
+      "name": "E171 Titanium dioxide",
+      "synonyms": [
+        "e171",
+        "e 171",
+        "ins 171",
+        "ins171",
+        "171",
+        "Titanium dioxide"
+      ],
+      "offIds": [
+        "en:e171"
+      ]
+    },
+    {
+      "id": "e172",
+      "name": "E172 Iron oxides and iron hydroxides",
+      "synonyms": [
+        "e172",
+        "e 172",
+        "ins 172",
+        "ins172",
+        "172",
+        "Iron oxides and iron hydroxides"
+      ],
+      "offIds": [
+        "en:e172"
+      ]
+    },
+    {
+      "id": "e172i",
+      "name": "E172i Black iron oxide",
+      "synonyms": [
+        "e172i",
+        "e 172i",
+        "ins 172i",
+        "ins172i",
+        "172i",
+        "e172 i",
+        "e 172 i",
+        "ins 172 i",
+        "172 i",
+        "Black iron oxide"
+      ],
+      "offIds": [
+        "en:e172i"
+      ]
+    },
+    {
+      "id": "e172ii",
+      "name": "E172ii Red iron oxide",
+      "synonyms": [
+        "e172ii",
+        "e 172ii",
+        "ins 172ii",
+        "ins172ii",
+        "172ii",
+        "e172 ii",
+        "e 172 ii",
+        "ins 172 ii",
+        "172 ii",
+        "Red iron oxide"
+      ],
+      "offIds": [
+        "en:e172ii"
+      ]
+    },
+    {
+      "id": "e174",
+      "name": "E174 Silver",
+      "synonyms": [
+        "e174",
+        "e 174",
+        "ins 174",
+        "ins174",
+        "174",
+        "Silver"
+      ],
+      "offIds": [
+        "en:e174"
+      ]
+    },
+    {
+      "id": "e175",
+      "name": "E175 Gold",
+      "synonyms": [
+        "e175",
+        "e 175",
+        "ins 175",
+        "ins175",
+        "175",
+        "Gold"
+      ],
+      "offIds": [
+        "en:e175"
+      ]
+    },
+    {
+      "id": "e181",
+      "name": "E181 Tannin",
+      "synonyms": [
+        "e181",
+        "e 181",
+        "ins 181",
+        "ins181",
+        "181",
+        "Tannin"
+      ],
+      "offIds": [
+        "en:e181"
+      ]
+    },
+    {
+      "id": "e200",
+      "name": "E200 Sorbic acid",
+      "synonyms": [
+        "e200",
+        "e 200",
+        "ins 200",
+        "ins200",
+        "200",
+        "Sorbic acid"
+      ],
+      "offIds": [
+        "en:e200"
+      ]
+    },
+    {
+      "id": "e201",
+      "name": "E201 Sodium sorbate",
+      "synonyms": [
+        "e201",
+        "e 201",
+        "ins 201",
+        "ins201",
+        "201",
+        "Sodium sorbate"
+      ],
+      "offIds": [
+        "en:e201"
+      ]
+    },
+    {
+      "id": "e202",
+      "name": "E202 Potassium sorbate",
+      "synonyms": [
+        "e202",
+        "e 202",
+        "ins 202",
+        "ins202",
+        "202",
+        "Potassium sorbate"
+      ],
+      "offIds": [
+        "en:e202"
+      ]
+    },
+    {
+      "id": "e210",
+      "name": "E210 Benzoic acid",
+      "synonyms": [
+        "e210",
+        "e 210",
+        "ins 210",
+        "ins210",
+        "210",
+        "Benzoic acid"
+      ],
+      "offIds": [
+        "en:e210"
+      ]
+    },
+    {
+      "id": "e211",
+      "name": "E211 Sodium benzoate",
+      "synonyms": [
+        "e211",
+        "e 211",
+        "ins 211",
+        "ins211",
+        "211",
+        "Sodium benzoate"
+      ],
+      "offIds": [
+        "en:e211"
+      ]
+    },
+    {
+      "id": "e212",
+      "name": "E212 Potassium benzoate",
+      "synonyms": [
+        "e212",
+        "e 212",
+        "ins 212",
+        "ins212",
+        "212",
+        "Potassium benzoate"
+      ],
+      "offIds": [
+        "en:e212"
+      ]
+    },
+    {
+      "id": "e216",
+      "name": "E216 Propyl para-hydroxybenzoate",
+      "synonyms": [
+        "e216",
+        "e 216",
+        "ins 216",
+        "ins216",
+        "216",
+        "Propyl para-hydroxybenzoate"
+      ],
+      "offIds": [
+        "en:e216"
+      ]
+    },
+    {
+      "id": "e217",
+      "name": "E217 Sodium propyl para-hydroxybenzoate",
+      "synonyms": [
+        "e217",
+        "e 217",
+        "ins 217",
+        "ins217",
+        "217",
+        "Sodium propyl para-hydroxybenzoate"
+      ],
+      "offIds": [
+        "en:e217"
+      ]
+    },
+    {
+      "id": "e218",
+      "name": "E218 Methyl p-hydroxybenzoate",
+      "synonyms": [
+        "e218",
+        "e 218",
+        "ins 218",
+        "ins218",
+        "218",
+        "Methyl p-hydroxybenzoate"
+      ],
+      "offIds": [
+        "en:e218"
+      ]
+    },
+    {
+      "id": "e219",
+      "name": "E219 Sodium methyl p-hydroxybenzoate",
+      "synonyms": [
+        "e219",
+        "e 219",
+        "ins 219",
+        "ins219",
+        "219",
+        "Sodium methyl p-hydroxybenzoate"
+      ],
+      "offIds": [
+        "en:e219"
+      ]
+    },
+    {
+      "id": "e220",
+      "name": "E220 Sulphur dioxide",
+      "synonyms": [
+        "e220",
+        "e 220",
+        "ins 220",
+        "ins220",
+        "220",
+        "Sulphur dioxide"
+      ],
+      "offIds": [
+        "en:e220"
+      ]
+    },
+    {
+      "id": "e221",
+      "name": "E221 Sodium sulphite",
+      "synonyms": [
+        "e221",
+        "e 221",
+        "ins 221",
+        "ins221",
+        "221",
+        "Sodium sulphite"
+      ],
+      "offIds": [
+        "en:e221"
+      ]
+    },
+    {
+      "id": "e222",
+      "name": "E222 Sodium bisulphite",
+      "synonyms": [
+        "e222",
+        "e 222",
+        "ins 222",
+        "ins222",
+        "222",
+        "Sodium bisulphite"
+      ],
+      "offIds": [
+        "en:e222"
+      ]
+    },
+    {
+      "id": "e223",
+      "name": "E223 Sodium metabisulphite",
+      "synonyms": [
+        "e223",
+        "e 223",
+        "ins 223",
+        "ins223",
+        "223",
+        "Sodium metabisulphite"
+      ],
+      "offIds": [
+        "en:e223"
+      ]
+    },
+    {
+      "id": "e224",
+      "name": "E224 Potassium metabisulphite",
+      "synonyms": [
+        "e224",
+        "e 224",
+        "ins 224",
+        "ins224",
+        "224",
+        "Potassium metabisulphite"
+      ],
+      "offIds": [
+        "en:e224"
+      ]
+    },
+    {
+      "id": "e230",
+      "name": "E230 Biphenyl",
+      "synonyms": [
+        "e230",
+        "e 230",
+        "ins 230",
+        "ins230",
+        "230",
+        "Biphenyl"
+      ],
+      "offIds": [
+        "en:e230"
+      ]
+    },
+    {
+      "id": "e232",
+      "name": "E232 Sodium orthophenyl phenol",
+      "synonyms": [
+        "e232",
+        "e 232",
+        "ins 232",
+        "ins232",
+        "232",
+        "Sodium orthophenyl phenol"
+      ],
+      "offIds": [
+        "en:e232"
+      ]
+    },
+    {
+      "id": "e234",
+      "name": "E234 Nisin",
+      "synonyms": [
+        "e234",
+        "e 234",
+        "ins 234",
+        "ins234",
+        "234",
+        "Nisin"
+      ],
+      "offIds": [
+        "en:e234"
+      ]
+    },
+    {
+      "id": "e235",
+      "name": "E235 Natamycin",
+      "synonyms": [
+        "e235",
+        "e 235",
+        "ins 235",
+        "ins235",
+        "235",
+        "Natamycin"
+      ],
+      "offIds": [
+        "en:e235"
+      ]
+    },
+    {
+      "id": "e250",
+      "name": "E250 Sodium nitrite",
+      "synonyms": [
+        "e250",
+        "e 250",
+        "ins 250",
+        "ins250",
+        "250",
+        "Sodium nitrite"
+      ],
+      "offIds": [
+        "en:e250"
+      ]
+    },
+    {
+      "id": "e252",
+      "name": "E252 Potassium nitrate",
+      "synonyms": [
+        "e252",
+        "e 252",
+        "ins 252",
+        "ins252",
+        "252",
+        "Potassium nitrate"
+      ],
+      "offIds": [
+        "en:e252"
+      ]
+    },
+    {
+      "id": "e260",
+      "name": "E260 Acetic acid",
+      "synonyms": [
+        "e260",
+        "e 260",
+        "ins 260",
+        "ins260",
+        "260",
+        "Acetic acid"
+      ],
+      "offIds": [
+        "en:e260"
+      ]
+    },
+    {
+      "id": "e261",
+      "name": "E261 Potassium acetates",
+      "synonyms": [
+        "e261",
+        "e 261",
+        "ins 261",
+        "ins261",
+        "261",
+        "Potassium acetates"
+      ],
+      "offIds": [
+        "en:e261"
+      ]
+    },
+    {
+      "id": "e262",
+      "name": "E262 Sodium acetates",
+      "synonyms": [
+        "e262",
+        "e 262",
+        "ins 262",
+        "ins262",
+        "262",
+        "Sodium acetates"
+      ],
+      "offIds": [
+        "en:e262"
+      ]
+    },
+    {
+      "id": "e262i",
+      "name": "E262i Sodium acetate",
+      "synonyms": [
+        "e262i",
+        "e 262i",
+        "ins 262i",
+        "ins262i",
+        "262i",
+        "e262 i",
+        "e 262 i",
+        "ins 262 i",
+        "262 i",
+        "Sodium acetate"
+      ],
+      "offIds": [
+        "en:e262i"
+      ]
+    },
+    {
+      "id": "e262ii",
+      "name": "E262ii Sodium diacetate",
+      "synonyms": [
+        "e262ii",
+        "e 262ii",
+        "ins 262ii",
+        "ins262ii",
+        "262ii",
+        "e262 ii",
+        "e 262 ii",
+        "ins 262 ii",
+        "262 ii",
+        "Sodium diacetate"
+      ],
+      "offIds": [
+        "en:e262ii"
+      ]
+    },
+    {
+      "id": "e263",
+      "name": "E263 Calcium acetate",
+      "synonyms": [
+        "e263",
+        "e 263",
+        "ins 263",
+        "ins263",
+        "263",
+        "Calcium acetate"
+      ],
+      "offIds": [
+        "en:e263"
+      ]
+    },
+    {
+      "id": "e280",
+      "name": "E280 Propionic acid",
+      "synonyms": [
+        "e280",
+        "e 280",
+        "ins 280",
+        "ins280",
+        "280",
+        "Propionic acid"
+      ],
+      "offIds": [
+        "en:e280"
+      ]
+    },
+    {
+      "id": "e281",
+      "name": "E281 Sodium propionate",
+      "synonyms": [
+        "e281",
+        "e 281",
+        "ins 281",
+        "ins281",
+        "281",
+        "Sodium propionate"
+      ],
+      "offIds": [
+        "en:e281"
+      ]
+    },
+    {
+      "id": "e282",
+      "name": "E282 calcium propionate",
+      "synonyms": [
+        "e282",
+        "e 282",
+        "ins 282",
+        "ins282",
+        "282",
+        "calcium propionate"
+      ],
+      "offIds": [
+        "en:e282"
+      ]
+    },
+    {
+      "id": "e290",
+      "name": "E290 Carbon dioxide",
+      "synonyms": [
+        "e290",
+        "e 290",
+        "ins 290",
+        "ins290",
+        "290",
+        "Carbon dioxide"
+      ],
+      "offIds": [
+        "en:e290"
+      ]
+    },
+    {
+      "id": "e296",
+      "name": "E296 Malic acid",
+      "synonyms": [
+        "e296",
+        "e 296",
+        "ins 296",
+        "ins296",
+        "296",
+        "Malic acid"
+      ],
+      "offIds": [
+        "en:e296"
+      ]
+    },
+    {
+      "id": "e297",
+      "name": "E297 Fumaric acid",
+      "synonyms": [
+        "e297",
+        "e 297",
+        "ins 297",
+        "ins297",
+        "297",
+        "Fumaric acid"
+      ],
+      "offIds": [
+        "en:e297"
+      ]
+    },
+    {
+      "id": "e300",
+      "name": "E300 Ascorbic acid",
+      "synonyms": [
+        "e300",
+        "e 300",
+        "ins 300",
+        "ins300",
+        "300",
+        "Ascorbic acid",
+        "vitamin c ascorbic acid"
+      ],
+      "offIds": [
+        "en:e300"
+      ]
+    },
+    {
+      "id": "e301",
+      "name": "E301 Sodium ascorbate",
+      "synonyms": [
+        "e301",
+        "e 301",
+        "ins 301",
+        "ins301",
+        "301",
+        "Sodium ascorbate"
+      ],
+      "offIds": [
+        "en:e301"
+      ]
+    },
+    {
+      "id": "e302",
+      "name": "E302 Calcium ascorbate",
+      "synonyms": [
+        "e302",
+        "e 302",
+        "ins 302",
+        "ins302",
+        "302",
+        "Calcium ascorbate"
+      ],
+      "offIds": [
+        "en:e302"
+      ]
+    },
+    {
+      "id": "e303",
+      "name": "E303 Potassium ascorbate",
+      "synonyms": [
+        "e303",
+        "e 303",
+        "ins 303",
+        "ins303",
+        "303",
+        "Potassium ascorbate"
+      ],
+      "offIds": [
+        "en:e303"
+      ]
+    },
+    {
+      "id": "e304",
+      "name": "E304 Fatty acid esters of ascorbic acid",
+      "synonyms": [
+        "e304",
+        "e 304",
+        "ins 304",
+        "ins304",
+        "304",
+        "Fatty acid esters of ascorbic acid"
+      ],
+      "offIds": [
+        "en:e304"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e304i",
+      "name": "E304i Ascorbyl palmitate",
+      "synonyms": [
+        "e304i",
+        "e 304i",
+        "ins 304i",
+        "ins304i",
+        "304i",
+        "e304 i",
+        "e 304 i",
+        "ins 304 i",
+        "304 i",
+        "Ascorbyl palmitate"
+      ],
+      "offIds": [
+        "en:e304i"
+      ]
+    },
+    {
+      "id": "e304ii",
+      "name": "E304ii Ascorbyl stearate",
+      "synonyms": [
+        "e304ii",
+        "e 304ii",
+        "ins 304ii",
+        "ins304ii",
+        "304ii",
+        "e304 ii",
+        "e 304 ii",
+        "ins 304 ii",
+        "304 ii",
+        "Ascorbyl stearate"
+      ],
+      "offIds": [
+        "en:e304ii"
+      ]
+    },
+    {
+      "id": "e306",
+      "name": "E306 Tocopherol-rich extract",
+      "synonyms": [
+        "e306",
+        "e 306",
+        "ins 306",
+        "ins306",
+        "306",
+        "Tocopherol-rich extract"
+      ],
+      "offIds": [
+        "en:e306"
+      ]
+    },
+    {
+      "id": "e307",
+      "name": "E307 Alpha-tocopherol",
+      "synonyms": [
+        "e307",
+        "e 307",
+        "ins 307",
+        "ins307",
+        "307",
+        "Alpha-tocopherol"
+      ],
+      "offIds": [
+        "en:e307"
+      ]
+    },
+    {
+      "id": "e307a",
+      "name": "E307a D-Alpha-tocopherol",
+      "synonyms": [
+        "e307a",
+        "e 307a",
+        "ins 307a",
+        "ins307a",
+        "307a",
+        "e307 a",
+        "e 307 a",
+        "ins 307 a",
+        "307 a",
+        "D-Alpha-tocopherol"
+      ],
+      "offIds": [
+        "en:e307a"
+      ]
+    },
+    {
+      "id": "e307b",
+      "name": "E307b concentrated tocopherol",
+      "synonyms": [
+        "e307b",
+        "e 307b",
+        "ins 307b",
+        "ins307b",
+        "307b",
+        "e307 b",
+        "e 307 b",
+        "ins 307 b",
+        "307 b",
+        "concentrated tocopherol"
+      ],
+      "offIds": [
+        "en:e307b"
+      ]
+    },
+    {
+      "id": "e307c",
+      "name": "E307c DL-Alpha-tocopherol",
+      "synonyms": [
+        "e307c",
+        "e 307c",
+        "ins 307c",
+        "ins307c",
+        "307c",
+        "e307 c",
+        "e 307 c",
+        "ins 307 c",
+        "307 c",
+        "DL-Alpha-tocopherol"
+      ],
+      "offIds": [
+        "en:e307c"
+      ]
+    },
+    {
+      "id": "e310",
+      "name": "E310 Propyl gallate",
+      "synonyms": [
+        "e310",
+        "e 310",
+        "ins 310",
+        "ins310",
+        "310",
+        "Propyl gallate"
+      ],
+      "offIds": [
+        "en:e310"
+      ]
+    },
+    {
+      "id": "e316",
+      "name": "E316 sodium erythorbate",
+      "synonyms": [
+        "e316",
+        "e 316",
+        "ins 316",
+        "ins316",
+        "316",
+        "sodium erythorbate"
+      ],
+      "offIds": [
+        "en:e316"
+      ]
+    },
+    {
+      "id": "e319",
+      "name": "E319 Tertiary-butylhydroquinone (tbhq)",
+      "synonyms": [
+        "e319",
+        "e 319",
+        "ins 319",
+        "ins319",
+        "319",
+        "Tertiary-butylhydroquinone (tbhq)",
+        "tbhq",
+        "tertiary butylhydroquinone"
+      ],
+      "offIds": [
+        "en:e319"
+      ]
+    },
+    {
+      "id": "e320",
+      "name": "E320 Butylated hydroxyanisole (bha)",
+      "synonyms": [
+        "e320",
+        "e 320",
+        "ins 320",
+        "ins320",
+        "320",
+        "Butylated hydroxyanisole (bha)"
+      ],
+      "offIds": [
+        "en:e320"
+      ]
+    },
+    {
+      "id": "e321",
+      "name": "E321 Butylated hydroxytoluene",
+      "synonyms": [
+        "e321",
+        "e 321",
+        "ins 321",
+        "ins321",
+        "321",
+        "Butylated hydroxytoluene"
+      ],
+      "offIds": [
+        "en:e321"
+      ]
+    },
+    {
+      "id": "e322",
+      "name": "E322 Lecithins",
+      "synonyms": [
+        "e322",
+        "e 322",
+        "ins 322",
+        "ins322",
+        "322",
+        "Lecithins",
+        "lecithin"
+      ],
+      "offIds": [
+        "en:e322"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e322i",
+      "name": "E322i Lecithin",
+      "synonyms": [
+        "e322i",
+        "e 322i",
+        "ins 322i",
+        "ins322i",
+        "322i",
+        "e322 i",
+        "e 322 i",
+        "ins 322 i",
+        "322 i"
+      ],
+      "offIds": [
+        "en:e322i"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e322ii",
+      "name": "E322ii Partially hydrolyzed lecithin",
+      "synonyms": [
+        "e322ii",
+        "e 322ii",
+        "ins 322ii",
+        "ins322ii",
+        "322ii",
+        "e322 ii",
+        "e 322 ii",
+        "ins 322 ii",
+        "322 ii",
+        "Partially hydrolyzed lecithin"
+      ],
+      "offIds": [
+        "en:e322ii"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e325",
+      "name": "E325 sodium lactate",
+      "synonyms": [
+        "e325",
+        "e 325",
+        "ins 325",
+        "ins325",
+        "325",
+        "sodium lactate"
+      ],
+      "offIds": [
+        "en:e325"
+      ]
+    },
+    {
+      "id": "e327",
+      "name": "E327 calcium lactate",
+      "synonyms": [
+        "e327",
+        "e 327",
+        "ins 327",
+        "ins327",
+        "327",
+        "calcium lactate"
+      ],
+      "offIds": [
+        "en:e327"
+      ]
+    },
+    {
+      "id": "e329",
+      "name": "E329 Magnesium lactate",
+      "synonyms": [
+        "e329",
+        "e 329",
+        "ins 329",
+        "ins329",
+        "329",
+        "Magnesium lactate"
+      ],
+      "offIds": [
+        "en:e329"
+      ]
+    },
+    {
+      "id": "e330",
+      "name": "E330 Citric acid",
+      "synonyms": [
+        "e330",
+        "e 330",
+        "ins 330",
+        "ins330",
+        "330",
+        "Citric acid",
+        "citric acid powder"
+      ],
+      "offIds": [
+        "en:e330"
+      ]
+    },
+    {
+      "id": "e331",
+      "name": "E331 Sodium citrates",
+      "synonyms": [
+        "e331",
+        "e 331",
+        "ins 331",
+        "ins331",
+        "331",
+        "Sodium citrates"
+      ],
+      "offIds": [
+        "en:e331"
+      ]
+    },
+    {
+      "id": "e331i",
+      "name": "E331i Monosodium citrate",
+      "synonyms": [
+        "e331i",
+        "e 331i",
+        "ins 331i",
+        "ins331i",
+        "331i",
+        "e331 i",
+        "e 331 i",
+        "ins 331 i",
+        "331 i",
+        "Monosodium citrate"
+      ],
+      "offIds": [
+        "en:e331i"
+      ]
+    },
+    {
+      "id": "e331ii",
+      "name": "E331ii Disodium citrate",
+      "synonyms": [
+        "e331ii",
+        "e 331ii",
+        "ins 331ii",
+        "ins331ii",
+        "331ii",
+        "e331 ii",
+        "e 331 ii",
+        "ins 331 ii",
+        "331 ii",
+        "Disodium citrate"
+      ],
+      "offIds": [
+        "en:e331ii"
+      ]
+    },
+    {
+      "id": "e331iii",
+      "name": "E331iii Trisodium citrate",
+      "synonyms": [
+        "e331iii",
+        "e 331iii",
+        "ins 331iii",
+        "ins331iii",
+        "331iii",
+        "e331 iii",
+        "e 331 iii",
+        "ins 331 iii",
+        "331 iii",
+        "Trisodium citrate"
+      ],
+      "offIds": [
+        "en:e331iii"
+      ]
+    },
+    {
+      "id": "e332",
+      "name": "E332 Potassium citrates",
+      "synonyms": [
+        "e332",
+        "e 332",
+        "ins 332",
+        "ins332",
+        "332",
+        "Potassium citrates"
+      ],
+      "offIds": [
+        "en:e332"
+      ]
+    },
+    {
+      "id": "e332i",
+      "name": "E332i Monopotassium citrate",
+      "synonyms": [
+        "e332i",
+        "e 332i",
+        "ins 332i",
+        "ins332i",
+        "332i",
+        "e332 i",
+        "e 332 i",
+        "ins 332 i",
+        "332 i",
+        "Monopotassium citrate"
+      ],
+      "offIds": [
+        "en:e332i"
+      ]
+    },
+    {
+      "id": "e332ii",
+      "name": "E332ii Tripotassium citrate",
+      "synonyms": [
+        "e332ii",
+        "e 332ii",
+        "ins 332ii",
+        "ins332ii",
+        "332ii",
+        "e332 ii",
+        "e 332 ii",
+        "ins 332 ii",
+        "332 ii",
+        "Tripotassium citrate"
+      ],
+      "offIds": [
+        "en:e332ii"
+      ]
+    },
+    {
+      "id": "e334",
+      "name": "E334 L(+)-tartaric acid",
+      "synonyms": [
+        "e334",
+        "e 334",
+        "ins 334",
+        "ins334",
+        "334",
+        "L(+)-tartaric acid"
+      ],
+      "offIds": [
+        "en:e334"
+      ]
+    },
+    {
+      "id": "e336",
+      "name": "E336 Potassium tartrates",
+      "synonyms": [
+        "e336",
+        "e 336",
+        "ins 336",
+        "ins336",
+        "336",
+        "Potassium tartrates"
+      ],
+      "offIds": [
+        "en:e336"
+      ]
+    },
+    {
+      "id": "e336i",
+      "name": "E336i Monopotassium tartrate",
+      "synonyms": [
+        "e336i",
+        "e 336i",
+        "ins 336i",
+        "ins336i",
+        "336i",
+        "e336 i",
+        "e 336 i",
+        "ins 336 i",
+        "336 i",
+        "Monopotassium tartrate"
+      ],
+      "offIds": [
+        "en:e336i"
+      ]
+    },
+    {
+      "id": "e337",
+      "name": "E337 Potassium sodium tartrate",
+      "synonyms": [
+        "e337",
+        "e 337",
+        "ins 337",
+        "ins337",
+        "337",
+        "Potassium sodium tartrate"
+      ],
+      "offIds": [
+        "en:e337"
+      ]
+    },
+    {
+      "id": "e338",
+      "name": "E338 Phosphoric acid",
+      "synonyms": [
+        "e338",
+        "e 338",
+        "ins 338",
+        "ins338",
+        "338",
+        "Phosphoric acid"
+      ],
+      "offIds": [
+        "en:e338"
+      ]
+    },
+    {
+      "id": "e339",
+      "name": "E339 Sodium phosphates",
+      "synonyms": [
+        "e339",
+        "e 339",
+        "ins 339",
+        "ins339",
+        "339",
+        "Sodium phosphates"
+      ],
+      "offIds": [
+        "en:e339"
+      ]
+    },
+    {
+      "id": "e339i",
+      "name": "E339i Monosodium phosphate",
+      "synonyms": [
+        "e339i",
+        "e 339i",
+        "ins 339i",
+        "ins339i",
+        "339i",
+        "e339 i",
+        "e 339 i",
+        "ins 339 i",
+        "339 i",
+        "Monosodium phosphate"
+      ],
+      "offIds": [
+        "en:e339i"
+      ]
+    },
+    {
+      "id": "e339ii",
+      "name": "E339ii Disodium phosphate",
+      "synonyms": [
+        "e339ii",
+        "e 339ii",
+        "ins 339ii",
+        "ins339ii",
+        "339ii",
+        "e339 ii",
+        "e 339 ii",
+        "ins 339 ii",
+        "339 ii",
+        "Disodium phosphate"
+      ],
+      "offIds": [
+        "en:e339ii"
+      ]
+    },
+    {
+      "id": "e339iii",
+      "name": "E339iii Trisodium phosphate",
+      "synonyms": [
+        "e339iii",
+        "e 339iii",
+        "ins 339iii",
+        "ins339iii",
+        "339iii",
+        "e339 iii",
+        "e 339 iii",
+        "ins 339 iii",
+        "339 iii",
+        "Trisodium phosphate"
+      ],
+      "offIds": [
+        "en:e339iii"
+      ]
+    },
+    {
+      "id": "e340",
+      "name": "E340 Potassium phosphates",
+      "synonyms": [
+        "e340",
+        "e 340",
+        "ins 340",
+        "ins340",
+        "340",
+        "Potassium phosphates"
+      ],
+      "offIds": [
+        "en:e340"
+      ]
+    },
+    {
+      "id": "e340i",
+      "name": "E340i Monopotassium phosphate",
+      "synonyms": [
+        "e340i",
+        "e 340i",
+        "ins 340i",
+        "ins340i",
+        "340i",
+        "e340 i",
+        "e 340 i",
+        "ins 340 i",
+        "340 i",
+        "Monopotassium phosphate"
+      ],
+      "offIds": [
+        "en:e340i"
+      ]
+    },
+    {
+      "id": "e340ii",
+      "name": "E340ii Dipotassium phosphate",
+      "synonyms": [
+        "e340ii",
+        "e 340ii",
+        "ins 340ii",
+        "ins340ii",
+        "340ii",
+        "e340 ii",
+        "e 340 ii",
+        "ins 340 ii",
+        "340 ii",
+        "Dipotassium phosphate"
+      ],
+      "offIds": [
+        "en:e340ii"
+      ]
+    },
+    {
+      "id": "e340iii",
+      "name": "E340iii Tripotassium phosphate",
+      "synonyms": [
+        "e340iii",
+        "e 340iii",
+        "ins 340iii",
+        "ins340iii",
+        "340iii",
+        "e340 iii",
+        "e 340 iii",
+        "ins 340 iii",
+        "340 iii",
+        "Tripotassium phosphate"
+      ],
+      "offIds": [
+        "en:e340iii"
+      ]
+    },
+    {
+      "id": "e341",
+      "name": "E341 Calcium phosphates",
+      "synonyms": [
+        "e341",
+        "e 341",
+        "ins 341",
+        "ins341",
+        "341",
+        "Calcium phosphates"
+      ],
+      "offIds": [
+        "en:e341"
+      ]
+    },
+    {
+      "id": "e341i",
+      "name": "E341i Monocalcium phosphate",
+      "synonyms": [
+        "e341i",
+        "e 341i",
+        "ins 341i",
+        "ins341i",
+        "341i",
+        "e341 i",
+        "e 341 i",
+        "ins 341 i",
+        "341 i",
+        "Monocalcium phosphate"
+      ],
+      "offIds": [
+        "en:e341i"
+      ]
+    },
+    {
+      "id": "e341ii",
+      "name": "E341ii Dicalcium phosphate",
+      "synonyms": [
+        "e341ii",
+        "e 341ii",
+        "ins 341ii",
+        "ins341ii",
+        "341ii",
+        "e341 ii",
+        "e 341 ii",
+        "ins 341 ii",
+        "341 ii",
+        "Dicalcium phosphate"
+      ],
+      "offIds": [
+        "en:e341ii"
+      ]
+    },
+    {
+      "id": "e341iii",
+      "name": "E341iii Tricalcium phosphate",
+      "synonyms": [
+        "e341iii",
+        "e 341iii",
+        "ins 341iii",
+        "ins341iii",
+        "341iii",
+        "e341 iii",
+        "e 341 iii",
+        "ins 341 iii",
+        "341 iii",
+        "Tricalcium phosphate"
+      ],
+      "offIds": [
+        "en:e341iii"
+      ]
+    },
+    {
+      "id": "e343",
+      "name": "E343 Magnesium phosphates",
+      "synonyms": [
+        "e343",
+        "e 343",
+        "ins 343",
+        "ins343",
+        "343",
+        "Magnesium phosphates"
+      ],
+      "offIds": [
+        "en:e343"
+      ]
+    },
+    {
+      "id": "e343ii",
+      "name": "E343ii Dimagnesium phosphate",
+      "synonyms": [
+        "e343ii",
+        "e 343ii",
+        "ins 343ii",
+        "ins343ii",
+        "343ii",
+        "e343 ii",
+        "e 343 ii",
+        "ins 343 ii",
+        "343 ii",
+        "Dimagnesium phosphate"
+      ],
+      "offIds": [
+        "en:e343ii"
+      ]
+    },
+    {
+      "id": "e345",
+      "name": "E345 Magnesium citrate",
+      "synonyms": [
+        "e345",
+        "e 345",
+        "ins 345",
+        "ins345",
+        "345",
+        "Magnesium citrate"
+      ],
+      "offIds": [
+        "en:e345"
+      ]
+    },
+    {
+      "id": "e350",
+      "name": "E350 Sodium malates",
+      "synonyms": [
+        "e350",
+        "e 350",
+        "ins 350",
+        "ins350",
+        "350",
+        "Sodium malates"
+      ],
+      "offIds": [
+        "en:e350"
+      ]
+    },
+    {
+      "id": "e350ii",
+      "name": "E350ii Sodium hydrogen malate",
+      "synonyms": [
+        "e350ii",
+        "e 350ii",
+        "ins 350ii",
+        "ins350ii",
+        "350ii",
+        "e350 ii",
+        "e 350 ii",
+        "ins 350 ii",
+        "350 ii",
+        "Sodium hydrogen malate"
+      ],
+      "offIds": [
+        "en:e350ii"
+      ]
+    },
+    {
+      "id": "e355",
+      "name": "E355 Adipic acid",
+      "synonyms": [
+        "e355",
+        "e 355",
+        "ins 355",
+        "ins355",
+        "355",
+        "Adipic acid"
+      ],
+      "offIds": [
+        "en:e355"
+      ]
+    },
+    {
+      "id": "e375",
+      "name": "E375 Nicotinic acid",
+      "synonyms": [
+        "e375",
+        "e 375",
+        "ins 375",
+        "ins375",
+        "375",
+        "Nicotinic acid"
+      ],
+      "offIds": [
+        "en:e375"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e381",
+      "name": "E381 ferric ammonium citrate",
+      "synonyms": [
+        "e381",
+        "e 381",
+        "ins 381",
+        "ins381",
+        "381",
+        "ferric ammonium citrate"
+      ],
+      "offIds": [
+        "en:e381"
+      ]
+    },
+    {
+      "id": "e385",
+      "name": "E385 Calcium disodium ethylenediaminetetraacetate",
+      "synonyms": [
+        "e385",
+        "e 385",
+        "ins 385",
+        "ins385",
+        "385",
+        "Calcium disodium ethylenediaminetetraacetate"
+      ],
+      "offIds": [
+        "en:e385"
+      ]
+    },
+    {
+      "id": "e392",
+      "name": "E392 Extracts of rosemary",
+      "synonyms": [
+        "e392",
+        "e 392",
+        "ins 392",
+        "ins392",
+        "392",
+        "Extracts of rosemary"
+      ],
+      "offIds": [
+        "en:e392"
+      ]
+    },
+    {
+      "id": "e401",
+      "name": "E401 sodium alginate",
+      "synonyms": [
+        "e401",
+        "e 401",
+        "ins 401",
+        "ins401",
+        "401",
+        "sodium alginate"
+      ],
+      "offIds": [
+        "en:e401"
+      ]
+    },
+    {
+      "id": "e404",
+      "name": "E404 Calcium alginate",
+      "synonyms": [
+        "e404",
+        "e 404",
+        "ins 404",
+        "ins404",
+        "404",
+        "Calcium alginate"
+      ],
+      "offIds": [
+        "en:e404"
+      ]
+    },
+    {
+      "id": "e405",
+      "name": "E405 Propane-1‚2-diol alginate",
+      "synonyms": [
+        "e405",
+        "e 405",
+        "ins 405",
+        "ins405",
+        "405",
+        "Propane-1‚2-diol alginate"
+      ],
+      "offIds": [
+        "en:e405"
+      ]
+    },
+    {
+      "id": "e406",
+      "name": "E406 Agar",
+      "synonyms": [
+        "e406",
+        "e 406",
+        "ins 406",
+        "ins406",
+        "406",
+        "Agar"
+      ],
+      "offIds": [
+        "en:e406"
+      ]
+    },
+    {
+      "id": "e407",
+      "name": "E407 Carrageenan",
+      "synonyms": [
+        "e407",
+        "e 407",
+        "ins 407",
+        "ins407",
+        "407",
+        "Carrageenan"
+      ],
+      "offIds": [
+        "en:e407"
+      ]
+    },
+    {
+      "id": "e407a",
+      "name": "E407a Processed eucheuma seaweed",
+      "synonyms": [
+        "e407a",
+        "e 407a",
+        "ins 407a",
+        "ins407a",
+        "407a",
+        "e407 a",
+        "e 407 a",
+        "ins 407 a",
+        "407 a",
+        "Processed eucheuma seaweed"
+      ],
+      "offIds": [
+        "en:e407a"
+      ]
+    },
+    {
+      "id": "e410",
+      "name": "E410 Locust bean gum",
+      "synonyms": [
+        "e410",
+        "e 410",
+        "ins 410",
+        "ins410",
+        "410",
+        "Locust bean gum"
+      ],
+      "offIds": [
+        "en:e410"
+      ]
+    },
+    {
+      "id": "e412",
+      "name": "E412 Guar gum",
+      "synonyms": [
+        "e412",
+        "e 412",
+        "ins 412",
+        "ins412",
+        "412",
+        "Guar gum",
+        "guar"
+      ],
+      "offIds": [
+        "en:e412"
+      ]
+    },
+    {
+      "id": "e413",
+      "name": "E413 Tragacanth",
+      "synonyms": [
+        "e413",
+        "e 413",
+        "ins 413",
+        "ins413",
+        "413",
+        "Tragacanth"
+      ],
+      "offIds": [
+        "en:e413"
+      ]
+    },
+    {
+      "id": "e414",
+      "name": "E414 Acacia gum",
+      "synonyms": [
+        "e414",
+        "e 414",
+        "ins 414",
+        "ins414",
+        "414",
+        "Acacia gum"
+      ],
+      "offIds": [
+        "en:e414"
+      ]
+    },
+    {
+      "id": "e415",
+      "name": "E415 Xanthan gum",
+      "synonyms": [
+        "e415",
+        "e 415",
+        "ins 415",
+        "ins415",
+        "415",
+        "Xanthan gum",
+        "xanthan"
+      ],
+      "offIds": [
+        "en:e415"
+      ]
+    },
+    {
+      "id": "e416",
+      "name": "E416 Karaya-gum",
+      "synonyms": [
+        "e416",
+        "e 416",
+        "ins 416",
+        "ins416",
+        "416",
+        "Karaya-gum"
+      ],
+      "offIds": [
+        "en:e416"
+      ]
+    },
+    {
+      "id": "e417",
+      "name": "E417 Tara gum",
+      "synonyms": [
+        "e417",
+        "e 417",
+        "ins 417",
+        "ins417",
+        "417",
+        "Tara gum"
+      ],
+      "offIds": [
+        "en:e417"
+      ]
+    },
+    {
+      "id": "e418",
+      "name": "E418 Gellan gum",
+      "synonyms": [
+        "e418",
+        "e 418",
+        "ins 418",
+        "ins418",
+        "418",
+        "Gellan gum"
+      ],
+      "offIds": [
+        "en:e418"
+      ]
+    },
+    {
+      "id": "e419",
+      "name": "E419 Gum ghatti",
+      "synonyms": [
+        "e419",
+        "e 419",
+        "ins 419",
+        "ins419",
+        "419",
+        "Gum ghatti"
+      ],
+      "offIds": [
+        "en:e419"
+      ]
+    },
+    {
+      "id": "e420",
+      "name": "E420 Sorbitol",
+      "synonyms": [
+        "e420",
+        "e 420",
+        "ins 420",
+        "ins420",
+        "420",
+        "Sorbitol"
+      ],
+      "offIds": [
+        "en:e420"
+      ]
+    },
+    {
+      "id": "e420i",
+      "name": "E420i D-sorbitol",
+      "synonyms": [
+        "e420i",
+        "e 420i",
+        "ins 420i",
+        "ins420i",
+        "420i",
+        "e420 i",
+        "e 420 i",
+        "ins 420 i",
+        "420 i",
+        "D-sorbitol"
+      ],
+      "offIds": [
+        "en:e420i"
+      ]
+    },
+    {
+      "id": "e420ii",
+      "name": "E420ii Sorbitol syrup",
+      "synonyms": [
+        "e420ii",
+        "e 420ii",
+        "ins 420ii",
+        "ins420ii",
+        "420ii",
+        "e420 ii",
+        "e 420 ii",
+        "ins 420 ii",
+        "420 ii",
+        "Sorbitol syrup"
+      ],
+      "offIds": [
+        "en:e420ii"
+      ]
+    },
+    {
+      "id": "e421",
+      "name": "E421 Mannitol",
+      "synonyms": [
+        "e421",
+        "e 421",
+        "ins 421",
+        "ins421",
+        "421",
+        "Mannitol"
+      ],
+      "offIds": [
+        "en:e421"
+      ]
+    },
+    {
+      "id": "e422",
+      "name": "E422 Glycerol",
+      "synonyms": [
+        "e422",
+        "e 422",
+        "ins 422",
+        "ins422",
+        "422",
+        "Glycerol"
+      ],
+      "offIds": [
+        "en:e422"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e425",
+      "name": "E425 Konjac",
+      "synonyms": [
+        "e425",
+        "e 425",
+        "ins 425",
+        "ins425",
+        "425",
+        "Konjac"
+      ],
+      "offIds": [
+        "en:e425"
+      ]
+    },
+    {
+      "id": "e433",
+      "name": "E433 Polyoxyethylene sorbitan monooleate",
+      "synonyms": [
+        "e433",
+        "e 433",
+        "ins 433",
+        "ins433",
+        "433",
+        "Polyoxyethylene sorbitan monooleate"
+      ],
+      "offIds": [
+        "en:e433"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e435",
+      "name": "E435 Polyoxyethylene sorbitan monostearate",
+      "synonyms": [
+        "e435",
+        "e 435",
+        "ins 435",
+        "ins435",
+        "435",
+        "Polyoxyethylene sorbitan monostearate"
+      ],
+      "offIds": [
+        "en:e435"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e436",
+      "name": "E436 Polyoxyethylene sorbitan tristearate",
+      "synonyms": [
+        "e436",
+        "e 436",
+        "ins 436",
+        "ins436",
+        "436",
+        "Polyoxyethylene sorbitan tristearate"
+      ],
+      "offIds": [
+        "en:e436"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e440",
+      "name": "E440 Pectins",
+      "synonyms": [
+        "e440",
+        "e 440",
+        "ins 440",
+        "ins440",
+        "440",
+        "Pectins"
+      ],
+      "offIds": [
+        "en:e440"
+      ]
+    },
+    {
+      "id": "e440a",
+      "name": "E440a",
+      "synonyms": [
+        "e 440a",
+        "ins 440a",
+        "ins440a",
+        "440a",
+        "e440 a",
+        "e 440 a",
+        "ins 440 a",
+        "440 a"
+      ],
+      "offIds": [
+        "en:e440a"
+      ]
+    },
+    {
+      "id": "e440ii",
+      "name": "E440ii Amidated pectin",
+      "synonyms": [
+        "e440ii",
+        "e 440ii",
+        "ins 440ii",
+        "ins440ii",
+        "440ii",
+        "e440 ii",
+        "e 440 ii",
+        "ins 440 ii",
+        "440 ii",
+        "Amidated pectin"
+      ],
+      "offIds": [
+        "en:e440ii"
+      ]
+    },
+    {
+      "id": "e442",
+      "name": "E442 Ammonium phosphatides",
+      "synonyms": [
+        "e442",
+        "e 442",
+        "ins 442",
+        "ins442",
+        "442",
+        "Ammonium phosphatides"
+      ],
+      "offIds": [
+        "en:e442"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e445",
+      "name": "E445 Glycerol esters of wood rosin",
+      "synonyms": [
+        "e445",
+        "e 445",
+        "ins 445",
+        "ins445",
+        "445",
+        "Glycerol esters of wood rosin"
+      ],
+      "offIds": [
+        "en:e445"
+      ]
+    },
+    {
+      "id": "e445iii",
+      "name": "E445iii",
+      "synonyms": [
+        "e 445iii",
+        "ins 445iii",
+        "ins445iii",
+        "445iii",
+        "e445 iii",
+        "e 445 iii",
+        "ins 445 iii",
+        "445 iii"
+      ],
+      "offIds": [
+        "en:e445iii"
+      ]
+    },
+    {
+      "id": "e450",
+      "name": "E450 Diphosphates",
+      "synonyms": [
+        "e450",
+        "e 450",
+        "ins 450",
+        "ins450",
+        "450",
+        "Diphosphates"
+      ],
+      "offIds": [
+        "en:e450"
+      ]
+    },
+    {
+      "id": "e450i",
+      "name": "E450i Disodium diphosphate",
+      "synonyms": [
+        "e450i",
+        "e 450i",
+        "ins 450i",
+        "ins450i",
+        "450i",
+        "e450 i",
+        "e 450 i",
+        "ins 450 i",
+        "450 i",
+        "Disodium diphosphate"
+      ],
+      "offIds": [
+        "en:e450i"
+      ]
+    },
+    {
+      "id": "e450ii",
+      "name": "E450ii Trisodium diphosphate",
+      "synonyms": [
+        "e450ii",
+        "e 450ii",
+        "ins 450ii",
+        "ins450ii",
+        "450ii",
+        "e450 ii",
+        "e 450 ii",
+        "ins 450 ii",
+        "450 ii",
+        "Trisodium diphosphate"
+      ],
+      "offIds": [
+        "en:e450ii"
+      ]
+    },
+    {
+      "id": "e450iii",
+      "name": "E450iii Tetrasodium diphosphate",
+      "synonyms": [
+        "e450iii",
+        "e 450iii",
+        "ins 450iii",
+        "ins450iii",
+        "450iii",
+        "e450 iii",
+        "e 450 iii",
+        "ins 450 iii",
+        "450 iii",
+        "Tetrasodium diphosphate"
+      ],
+      "offIds": [
+        "en:e450iii"
+      ]
+    },
+    {
+      "id": "e450vi",
+      "name": "E450vi Dicalcium diphosphate",
+      "synonyms": [
+        "e450vi",
+        "e 450vi",
+        "ins 450vi",
+        "ins450vi",
+        "450vi",
+        "e450 vi",
+        "e 450 vi",
+        "ins 450 vi",
+        "450 vi",
+        "Dicalcium diphosphate"
+      ],
+      "offIds": [
+        "en:e450vi"
+      ]
+    },
+    {
+      "id": "e450vii",
+      "name": "E450vii Calcium dihydrogen diphosphate",
+      "synonyms": [
+        "e450vii",
+        "e 450vii",
+        "ins 450vii",
+        "ins450vii",
+        "450vii",
+        "e450 vii",
+        "e 450 vii",
+        "ins 450 vii",
+        "450 vii",
+        "Calcium dihydrogen diphosphate"
+      ],
+      "offIds": [
+        "en:e450vii"
+      ]
+    },
+    {
+      "id": "e451",
+      "name": "E451 Triphosphates",
+      "synonyms": [
+        "e451",
+        "e 451",
+        "ins 451",
+        "ins451",
+        "451",
+        "Triphosphates"
+      ],
+      "offIds": [
+        "en:e451"
+      ]
+    },
+    {
+      "id": "e451i",
+      "name": "E451i Pentasodium triphosphate",
+      "synonyms": [
+        "e451i",
+        "e 451i",
+        "ins 451i",
+        "ins451i",
+        "451i",
+        "e451 i",
+        "e 451 i",
+        "ins 451 i",
+        "451 i",
+        "Pentasodium triphosphate"
+      ],
+      "offIds": [
+        "en:e451i"
+      ]
+    },
+    {
+      "id": "e451ii",
+      "name": "E451ii Pentapotassium triphosphate",
+      "synonyms": [
+        "e451ii",
+        "e 451ii",
+        "ins 451ii",
+        "ins451ii",
+        "451ii",
+        "e451 ii",
+        "e 451 ii",
+        "ins 451 ii",
+        "451 ii",
+        "Pentapotassium triphosphate"
+      ],
+      "offIds": [
+        "en:e451ii"
+      ]
+    },
+    {
+      "id": "e452",
+      "name": "E452 Polyphosphates",
+      "synonyms": [
+        "e452",
+        "e 452",
+        "ins 452",
+        "ins452",
+        "452",
+        "Polyphosphates"
+      ],
+      "offIds": [
+        "en:e452"
+      ]
+    },
+    {
+      "id": "e452i",
+      "name": "E452i Sodium polyphosphate",
+      "synonyms": [
+        "e452i",
+        "e 452i",
+        "ins 452i",
+        "ins452i",
+        "452i",
+        "e452 i",
+        "e 452 i",
+        "ins 452 i",
+        "452 i",
+        "Sodium polyphosphate"
+      ],
+      "offIds": [
+        "en:e452i"
+      ]
+    },
+    {
+      "id": "e452ii",
+      "name": "E452ii Potassium polyphosphate",
+      "synonyms": [
+        "e452ii",
+        "e 452ii",
+        "ins 452ii",
+        "ins452ii",
+        "452ii",
+        "e452 ii",
+        "e 452 ii",
+        "ins 452 ii",
+        "452 ii",
+        "Potassium polyphosphate"
+      ],
+      "offIds": [
+        "en:e452ii"
+      ]
+    },
+    {
+      "id": "e452vi",
+      "name": "E452vi Sodium tripolyphosphate",
+      "synonyms": [
+        "e452vi",
+        "e 452vi",
+        "ins 452vi",
+        "ins452vi",
+        "452vi",
+        "e452 vi",
+        "e 452 vi",
+        "ins 452 vi",
+        "452 vi",
+        "Sodium tripolyphosphate"
+      ],
+      "offIds": [
+        "en:e452vi"
+      ]
+    },
+    {
+      "id": "e457",
+      "name": "E457 Alpha-Cyclodextrine",
+      "synonyms": [
+        "e457",
+        "e 457",
+        "ins 457",
+        "ins457",
+        "457",
+        "Alpha-Cyclodextrine"
+      ],
+      "offIds": [
+        "en:e457"
+      ]
+    },
+    {
+      "id": "e458",
+      "name": "E458 Gamma-Cyclodextrine",
+      "synonyms": [
+        "e458",
+        "e 458",
+        "ins 458",
+        "ins458",
+        "458",
+        "Gamma-Cyclodextrine"
+      ],
+      "offIds": [
+        "en:e458"
+      ]
+    },
+    {
+      "id": "e460",
+      "name": "E460 Cellulose",
+      "synonyms": [
+        "e460",
+        "e 460",
+        "ins 460",
+        "ins460",
+        "460",
+        "Cellulose"
+      ],
+      "offIds": [
+        "en:e460"
+      ]
+    },
+    {
+      "id": "e460i",
+      "name": "E460i Microcrystalline cellulose",
+      "synonyms": [
+        "e460i",
+        "e 460i",
+        "ins 460i",
+        "ins460i",
+        "460i",
+        "e460 i",
+        "e 460 i",
+        "ins 460 i",
+        "460 i",
+        "Microcrystalline cellulose"
+      ],
+      "offIds": [
+        "en:e460i"
+      ]
+    },
+    {
+      "id": "e461",
+      "name": "E461 methyl cellulose",
+      "synonyms": [
+        "e461",
+        "e 461",
+        "ins 461",
+        "ins461",
+        "461",
+        "methyl cellulose"
+      ],
+      "offIds": [
+        "en:e461"
+      ]
+    },
+    {
+      "id": "e462",
+      "name": "E462 Ethyl cellulose",
+      "synonyms": [
+        "e462",
+        "e 462",
+        "ins 462",
+        "ins462",
+        "462",
+        "Ethyl cellulose"
+      ],
+      "offIds": [
+        "en:e462"
+      ]
+    },
+    {
+      "id": "e464",
+      "name": "E464 Hydroxypropyl methyl cellulose",
+      "synonyms": [
+        "e464",
+        "e 464",
+        "ins 464",
+        "ins464",
+        "464",
+        "Hydroxypropyl methyl cellulose"
+      ],
+      "offIds": [
+        "en:e464"
+      ]
+    },
+    {
+      "id": "e465",
+      "name": "E465 Ethyl methyl cellulose",
+      "synonyms": [
+        "e465",
+        "e 465",
+        "ins 465",
+        "ins465",
+        "465",
+        "Ethyl methyl cellulose"
+      ],
+      "offIds": [
+        "en:e465"
+      ]
+    },
+    {
+      "id": "e466",
+      "name": "E466 Sodium carboxy methyl cellulose",
+      "synonyms": [
+        "e466",
+        "e 466",
+        "ins 466",
+        "ins466",
+        "466",
+        "Sodium carboxy methyl cellulose"
+      ],
+      "offIds": [
+        "en:e466"
+      ]
+    },
+    {
+      "id": "e468",
+      "name": "E468 Cross-linked sodium carboxymethylcellulose",
+      "synonyms": [
+        "e468",
+        "e 468",
+        "ins 468",
+        "ins468",
+        "468",
+        "Cross-linked sodium carboxymethylcellulose"
+      ],
+      "offIds": [
+        "en:e468"
+      ]
+    },
+    {
+      "id": "e469",
+      "name": "E469 Enzymatically hydrolysed carboxymethylcellulose",
+      "synonyms": [
+        "e469",
+        "e 469",
+        "ins 469",
+        "ins469",
+        "469",
+        "Enzymatically hydrolysed carboxymethylcellulose"
+      ],
+      "offIds": [
+        "en:e469"
+      ]
+    },
+    {
+      "id": "e470",
+      "name": "E470 Sodium/potassium/calcium and magnesium salts of fatty acids",
+      "synonyms": [
+        "e470",
+        "e 470",
+        "ins 470",
+        "ins470",
+        "470",
+        "Sodium/potassium/calcium and magnesium salts of fatty acids"
+      ],
+      "offIds": [
+        "en:e470"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e470a",
+      "name": "E470a Sodium/potassium and calcium salts of fatty acids",
+      "synonyms": [
+        "e470a",
+        "e 470a",
+        "ins 470a",
+        "ins470a",
+        "470a",
+        "e470 a",
+        "e 470 a",
+        "ins 470 a",
+        "470 a",
+        "Sodium/potassium and calcium salts of fatty acids"
+      ],
+      "offIds": [
+        "en:e470a"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e470ai",
+      "name": "E470ai Sodium salts of fatty acids",
+      "synonyms": [
+        "e470ai",
+        "e 470ai",
+        "ins 470ai",
+        "ins470ai",
+        "470ai",
+        "e470 ai",
+        "e 470 ai",
+        "ins 470 ai",
+        "470 ai",
+        "Sodium salts of fatty acids"
+      ],
+      "offIds": [
+        "en:e470ai"
+      ]
+    },
+    {
+      "id": "e470b",
+      "name": "E470b Magnesium salts of fatty acids",
+      "synonyms": [
+        "e470b",
+        "e 470b",
+        "ins 470b",
+        "ins470b",
+        "470b",
+        "e470 b",
+        "e 470 b",
+        "ins 470 b",
+        "470 b",
+        "Magnesium salts of fatty acids"
+      ],
+      "offIds": [
+        "en:e470b"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e470i",
+      "name": "E470i",
+      "synonyms": [
+        "e 470i",
+        "ins 470i",
+        "ins470i",
+        "470i",
+        "e470 i",
+        "e 470 i",
+        "ins 470 i",
+        "470 i"
+      ],
+      "offIds": [
+        "en:e470i"
+      ]
+    },
+    {
+      "id": "e470iii",
+      "name": "E470iii",
+      "synonyms": [
+        "e 470iii",
+        "ins 470iii",
+        "ins470iii",
+        "470iii",
+        "e470 iii",
+        "e 470 iii",
+        "ins 470 iii",
+        "470 iii"
+      ],
+      "offIds": [
+        "en:e470iii"
+      ]
+    },
+    {
+      "id": "e471",
+      "name": "E471 Mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e471",
+        "e 471",
+        "ins 471",
+        "ins471",
+        "471",
+        "Mono- and diglycerides of fatty acids",
+        "mono and diglycerides",
+        "mono and di glycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e471"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e472",
+      "name": "E472 acid esters of mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e472",
+        "e 472",
+        "ins 472",
+        "ins472",
+        "472",
+        "acid esters of mono- and diglycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e472"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e472a",
+      "name": "E472a Acetic acid esters of mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e472a",
+        "e 472a",
+        "ins 472a",
+        "ins472a",
+        "472a",
+        "e472 a",
+        "e 472 a",
+        "ins 472 a",
+        "472 a",
+        "Acetic acid esters of mono- and diglycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e472a"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e472b",
+      "name": "E472b Lactic acid esters of mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e472b",
+        "e 472b",
+        "ins 472b",
+        "ins472b",
+        "472b",
+        "e472 b",
+        "e 472 b",
+        "ins 472 b",
+        "472 b",
+        "Lactic acid esters of mono- and diglycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e472b"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e472c",
+      "name": "E472c Citric acid esters of mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e472c",
+        "e 472c",
+        "ins 472c",
+        "ins472c",
+        "472c",
+        "e472 c",
+        "e 472 c",
+        "ins 472 c",
+        "472 c",
+        "Citric acid esters of mono- and diglycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e472c"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e472e",
+      "name": "E472e Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids",
+      "synonyms": [
+        "e472e",
+        "e 472e",
+        "ins 472e",
+        "ins472e",
+        "472e",
+        "e472 e",
+        "e 472 e",
+        "ins 472 e",
+        "472 e",
+        "Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids"
+      ],
+      "offIds": [
+        "en:e472e"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e473",
+      "name": "E473 Sucrose esters of fatty acids",
+      "synonyms": [
+        "e473",
+        "e 473",
+        "ins 473",
+        "ins473",
+        "473",
+        "Sucrose esters of fatty acids"
+      ],
+      "offIds": [
+        "en:e473"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e475",
+      "name": "E475 Polyglycerol esters of fatty acids",
+      "synonyms": [
+        "e475",
+        "e 475",
+        "ins 475",
+        "ins475",
+        "475",
+        "Polyglycerol esters of fatty acids"
+      ],
+      "offIds": [
+        "en:e475"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e476",
+      "name": "E476 Polyglycerol polyricinoleate",
+      "synonyms": [
+        "e476",
+        "e 476",
+        "ins 476",
+        "ins476",
+        "476",
+        "Polyglycerol polyricinoleate"
+      ],
+      "offIds": [
+        "en:e476"
+      ]
+    },
+    {
+      "id": "e477",
+      "name": "E477 Propane-1‚2-diol esters of fatty acids",
+      "synonyms": [
+        "e477",
+        "e 477",
+        "ins 477",
+        "ins477",
+        "477",
+        "Propane-1‚2-diol esters of fatty acids"
+      ],
+      "offIds": [
+        "en:e477"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e478",
+      "name": "E478 Lactylated fatty acid esters of glycerol and propane-1",
+      "synonyms": [
+        "e478",
+        "e 478",
+        "ins 478",
+        "ins478",
+        "478",
+        "Lactylated fatty acid esters of glycerol and propane-1"
+      ],
+      "offIds": [
+        "en:e478"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e481",
+      "name": "E481 Sodium stearoyl-2-lactylate",
+      "synonyms": [
+        "e481",
+        "e 481",
+        "ins 481",
+        "ins481",
+        "481",
+        "Sodium stearoyl-2-lactylate"
+      ],
+      "offIds": [
+        "en:e481"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e481i",
+      "name": "E481i",
+      "synonyms": [
+        "e 481i",
+        "ins 481i",
+        "ins481i",
+        "481i",
+        "e481 i",
+        "e 481 i",
+        "ins 481 i",
+        "481 i"
+      ],
+      "offIds": [
+        "en:e481i"
+      ]
+    },
+    {
+      "id": "e487",
+      "name": "E487 sodium dodecyl sulfate",
+      "synonyms": [
+        "e487",
+        "e 487",
+        "ins 487",
+        "ins487",
+        "487",
+        "sodium dodecyl sulfate"
+      ],
+      "offIds": [
+        "en:e487"
+      ]
+    },
+    {
+      "id": "e490",
+      "name": "E490",
+      "synonyms": [
+        "e 490",
+        "ins 490",
+        "ins490",
+        "490"
+      ],
+      "offIds": [
+        "en:e490"
+      ]
+    },
+    {
+      "id": "e491",
+      "name": "E491 Sorbitan monostearate",
+      "synonyms": [
+        "e491",
+        "e 491",
+        "ins 491",
+        "ins491",
+        "491",
+        "Sorbitan monostearate"
+      ],
+      "offIds": [
+        "en:e491"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e492",
+      "name": "E492 Sorbitan tristearate",
+      "synonyms": [
+        "e492",
+        "e 492",
+        "ins 492",
+        "ins492",
+        "492",
+        "Sorbitan tristearate"
+      ],
+      "offIds": [
+        "en:e492"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e500",
+      "name": "E500 Sodium carbonates",
+      "synonyms": [
+        "e500",
+        "e 500",
+        "ins 500",
+        "ins500",
+        "500",
+        "Sodium carbonates"
+      ],
+      "offIds": [
+        "en:e500"
+      ]
+    },
+    {
+      "id": "e500i",
+      "name": "E500i Sodium carbonate",
+      "synonyms": [
+        "e500i",
+        "e 500i",
+        "ins 500i",
+        "ins500i",
+        "500i",
+        "e500 i",
+        "e 500 i",
+        "ins 500 i",
+        "500 i",
+        "Sodium carbonate"
+      ],
+      "offIds": [
+        "en:e500i"
+      ]
+    },
+    {
+      "id": "e500ii",
+      "name": "E500ii Sodium bicarbonate",
+      "synonyms": [
+        "e500ii",
+        "e 500ii",
+        "ins 500ii",
+        "ins500ii",
+        "500ii",
+        "e500 ii",
+        "e 500 ii",
+        "ins 500 ii",
+        "500 ii",
+        "Sodium bicarbonate",
+        "baking soda",
+        "sodium hydrogen carbonate",
+        "bicarbonate of soda",
+        "soda bicarb"
+      ],
+      "offIds": [
+        "en:e500ii"
+      ]
+    },
+    {
+      "id": "e500iii",
+      "name": "E500iii Sodium sesquicarbonate",
+      "synonyms": [
+        "e500iii",
+        "e 500iii",
+        "ins 500iii",
+        "ins500iii",
+        "500iii",
+        "e500 iii",
+        "e 500 iii",
+        "ins 500 iii",
+        "500 iii",
+        "Sodium sesquicarbonate"
+      ],
+      "offIds": [
+        "en:e500iii"
+      ]
+    },
+    {
+      "id": "e501",
+      "name": "E501 Potassium carbonates",
+      "synonyms": [
+        "e501",
+        "e 501",
+        "ins 501",
+        "ins501",
+        "501",
+        "Potassium carbonates"
+      ],
+      "offIds": [
+        "en:e501"
+      ]
+    },
+    {
+      "id": "e501i",
+      "name": "E501i Potassium carbonate",
+      "synonyms": [
+        "e501i",
+        "e 501i",
+        "ins 501i",
+        "ins501i",
+        "501i",
+        "e501 i",
+        "e 501 i",
+        "ins 501 i",
+        "501 i",
+        "Potassium carbonate"
+      ],
+      "offIds": [
+        "en:e501i"
+      ]
+    },
+    {
+      "id": "e501ii",
+      "name": "E501ii Potassium hydrogen carbonate",
+      "synonyms": [
+        "e501ii",
+        "e 501ii",
+        "ins 501ii",
+        "ins501ii",
+        "501ii",
+        "e501 ii",
+        "e 501 ii",
+        "ins 501 ii",
+        "501 ii",
+        "Potassium hydrogen carbonate"
+      ],
+      "offIds": [
+        "en:e501ii"
+      ]
+    },
+    {
+      "id": "e502",
+      "name": "E502 Carbonates",
+      "synonyms": [
+        "e502",
+        "e 502",
+        "ins 502",
+        "ins502",
+        "502",
+        "Carbonates"
+      ],
+      "offIds": [
+        "en:e502"
+      ]
+    },
+    {
+      "id": "e503",
+      "name": "E503 Ammonium carbonates",
+      "synonyms": [
+        "e503",
+        "e 503",
+        "ins 503",
+        "ins503",
+        "503",
+        "Ammonium carbonates"
+      ],
+      "offIds": [
+        "en:e503"
+      ]
+    },
+    {
+      "id": "e503i",
+      "name": "E503i Ammonium carbonate",
+      "synonyms": [
+        "e503i",
+        "e 503i",
+        "ins 503i",
+        "ins503i",
+        "503i",
+        "e503 i",
+        "e 503 i",
+        "ins 503 i",
+        "503 i",
+        "Ammonium carbonate"
+      ],
+      "offIds": [
+        "en:e503i"
+      ]
+    },
+    {
+      "id": "e503ii",
+      "name": "E503ii Ammonium bicarbonate",
+      "synonyms": [
+        "e503ii",
+        "e 503ii",
+        "ins 503ii",
+        "ins503ii",
+        "503ii",
+        "e503 ii",
+        "e 503 ii",
+        "ins 503 ii",
+        "503 ii",
+        "Ammonium bicarbonate",
+        "ammonium hydrogen carbonate"
+      ],
+      "offIds": [
+        "en:e503ii"
+      ]
+    },
+    {
+      "id": "e504",
+      "name": "E504 Magnesium carbonates",
+      "synonyms": [
+        "e504",
+        "e 504",
+        "ins 504",
+        "ins504",
+        "504",
+        "Magnesium carbonates"
+      ],
+      "offIds": [
+        "en:e504"
+      ]
+    },
+    {
+      "id": "e504i",
+      "name": "E504i Magnesium carbonate",
+      "synonyms": [
+        "e504i",
+        "e 504i",
+        "ins 504i",
+        "ins504i",
+        "504i",
+        "e504 i",
+        "e 504 i",
+        "ins 504 i",
+        "504 i",
+        "Magnesium carbonate"
+      ],
+      "offIds": [
+        "en:e504i"
+      ]
+    },
+    {
+      "id": "e508",
+      "name": "E508 Potassium chloride",
+      "synonyms": [
+        "e508",
+        "e 508",
+        "ins 508",
+        "ins508",
+        "508",
+        "Potassium chloride"
+      ],
+      "offIds": [
+        "en:e508"
+      ]
+    },
+    {
+      "id": "e509",
+      "name": "E509 Calcium chloride",
+      "synonyms": [
+        "e509",
+        "e 509",
+        "ins 509",
+        "ins509",
+        "509",
+        "Calcium chloride"
+      ],
+      "offIds": [
+        "en:e509"
+      ]
+    },
+    {
+      "id": "e510",
+      "name": "E510 ammonium chloride",
+      "synonyms": [
+        "e510",
+        "e 510",
+        "ins 510",
+        "ins510",
+        "510",
+        "ammonium chloride"
+      ],
+      "offIds": [
+        "en:e510"
+      ]
+    },
+    {
+      "id": "e511",
+      "name": "E511 Magnesium chloride",
+      "synonyms": [
+        "e511",
+        "e 511",
+        "ins 511",
+        "ins511",
+        "511",
+        "Magnesium chloride"
+      ],
+      "offIds": [
+        "en:e511"
+      ]
+    },
+    {
+      "id": "e514",
+      "name": "E514 Sodium sulphates",
+      "synonyms": [
+        "e514",
+        "e 514",
+        "ins 514",
+        "ins514",
+        "514",
+        "Sodium sulphates"
+      ],
+      "offIds": [
+        "en:e514"
+      ]
+    },
+    {
+      "id": "e514i",
+      "name": "E514i Sodium sulphate",
+      "synonyms": [
+        "e514i",
+        "e 514i",
+        "ins 514i",
+        "ins514i",
+        "514i",
+        "e514 i",
+        "e 514 i",
+        "ins 514 i",
+        "514 i",
+        "Sodium sulphate"
+      ],
+      "offIds": [
+        "en:e514i"
+      ]
+    },
+    {
+      "id": "e516",
+      "name": "E516 Calcium sulphate",
+      "synonyms": [
+        "e516",
+        "e 516",
+        "ins 516",
+        "ins516",
+        "516",
+        "Calcium sulphate"
+      ],
+      "offIds": [
+        "en:e516"
+      ]
+    },
+    {
+      "id": "e518",
+      "name": "E518 Magnesium sulphate",
+      "synonyms": [
+        "e518",
+        "e 518",
+        "ins 518",
+        "ins518",
+        "518",
+        "Magnesium sulphate"
+      ],
+      "offIds": [
+        "en:e518"
+      ]
+    },
+    {
+      "id": "e519",
+      "name": "E519 Copper sulphate",
+      "synonyms": [
+        "e519",
+        "e 519",
+        "ins 519",
+        "ins519",
+        "519",
+        "Copper sulphate"
+      ],
+      "offIds": [
+        "en:e519"
+      ]
+    },
+    {
+      "id": "e521",
+      "name": "E521 Aluminium sodium sulphate",
+      "synonyms": [
+        "e521",
+        "e 521",
+        "ins 521",
+        "ins521",
+        "521",
+        "Aluminium sodium sulphate"
+      ],
+      "offIds": [
+        "en:e521"
+      ]
+    },
+    {
+      "id": "e524",
+      "name": "E524 Sodium hydroxide",
+      "synonyms": [
+        "e524",
+        "e 524",
+        "ins 524",
+        "ins524",
+        "524",
+        "Sodium hydroxide"
+      ],
+      "offIds": [
+        "en:e524"
+      ]
+    },
+    {
+      "id": "e525",
+      "name": "E525 Potassium hydroxide",
+      "synonyms": [
+        "e525",
+        "e 525",
+        "ins 525",
+        "ins525",
+        "525",
+        "Potassium hydroxide"
+      ],
+      "offIds": [
+        "en:e525"
+      ]
+    },
+    {
+      "id": "e527",
+      "name": "E527 Ammonium hydroxide",
+      "synonyms": [
+        "e527",
+        "e 527",
+        "ins 527",
+        "ins527",
+        "527",
+        "Ammonium hydroxide"
+      ],
+      "offIds": [
+        "en:e527"
+      ]
+    },
+    {
+      "id": "e528",
+      "name": "E528 Magnesium hydroxide",
+      "synonyms": [
+        "e528",
+        "e 528",
+        "ins 528",
+        "ins528",
+        "528",
+        "Magnesium hydroxide"
+      ],
+      "offIds": [
+        "en:e528"
+      ]
+    },
+    {
+      "id": "e530",
+      "name": "E530 Magnesium oxide",
+      "synonyms": [
+        "e530",
+        "e 530",
+        "ins 530",
+        "ins530",
+        "530",
+        "Magnesium oxide"
+      ],
+      "offIds": [
+        "en:e530"
+      ]
+    },
+    {
+      "id": "e536",
+      "name": "E536 Potassium ferrocyanide",
+      "synonyms": [
+        "e536",
+        "e 536",
+        "ins 536",
+        "ins536",
+        "536",
+        "Potassium ferrocyanide"
+      ],
+      "offIds": [
+        "en:e536"
+      ]
+    },
+    {
+      "id": "e541",
+      "name": "E541 Sodium aluminium phosphate",
+      "synonyms": [
+        "e541",
+        "e 541",
+        "ins 541",
+        "ins541",
+        "541",
+        "Sodium aluminium phosphate"
+      ],
+      "offIds": [
+        "en:e541"
+      ]
+    },
+    {
+      "id": "e541i",
+      "name": "E541i Acid sodium aluminium phosphate",
+      "synonyms": [
+        "e541i",
+        "e 541i",
+        "ins 541i",
+        "ins541i",
+        "541i",
+        "e541 i",
+        "e 541 i",
+        "ins 541 i",
+        "541 i",
+        "Acid sodium aluminium phosphate"
+      ],
+      "offIds": [
+        "en:e541i"
+      ]
+    },
+    {
+      "id": "e550",
+      "name": "E550 Sodium silicate",
+      "synonyms": [
+        "e550",
+        "e 550",
+        "ins 550",
+        "ins550",
+        "550",
+        "Sodium silicate"
+      ],
+      "offIds": [
+        "en:e550"
+      ]
+    },
+    {
+      "id": "e550ii",
+      "name": "E550ii Sodium metasilicate",
+      "synonyms": [
+        "e550ii",
+        "e 550ii",
+        "ins 550ii",
+        "ins550ii",
+        "550ii",
+        "e550 ii",
+        "e 550 ii",
+        "ins 550 ii",
+        "550 ii",
+        "Sodium metasilicate"
+      ],
+      "offIds": [
+        "en:e550ii"
+      ]
+    },
+    {
+      "id": "e551",
+      "name": "E551 Silicon dioxide",
+      "synonyms": [
+        "e551",
+        "e 551",
+        "ins 551",
+        "ins551",
+        "551",
+        "Silicon dioxide",
+        "silica"
+      ],
+      "offIds": [
+        "en:e551"
+      ]
+    },
+    {
+      "id": "e552",
+      "name": "E552 Calcium silicate",
+      "synonyms": [
+        "e552",
+        "e 552",
+        "ins 552",
+        "ins552",
+        "552",
+        "Calcium silicate"
+      ],
+      "offIds": [
+        "en:e552"
+      ]
+    },
+    {
+      "id": "e553",
+      "name": "E553 Magnesium silicates",
+      "synonyms": [
+        "e553",
+        "e 553",
+        "ins 553",
+        "ins553",
+        "553",
+        "Magnesium silicates"
+      ],
+      "offIds": [
+        "en:e553"
+      ]
+    },
+    {
+      "id": "e553b",
+      "name": "E553b Talc",
+      "synonyms": [
+        "e553b",
+        "e 553b",
+        "ins 553b",
+        "ins553b",
+        "553b",
+        "e553 b",
+        "e 553 b",
+        "ins 553 b",
+        "553 b",
+        "Talc"
+      ],
+      "offIds": [
+        "en:e553b"
+      ]
+    },
+    {
+      "id": "e553i",
+      "name": "E553i Magnesium silicate‚ synthetic",
+      "synonyms": [
+        "e553i",
+        "e 553i",
+        "ins 553i",
+        "ins553i",
+        "553i",
+        "e553 i",
+        "e 553 i",
+        "ins 553 i",
+        "553 i",
+        "Magnesium silicate‚ synthetic"
+      ],
+      "offIds": [
+        "en:e553i"
+      ]
+    },
+    {
+      "id": "e553iii",
+      "name": "E553iii",
+      "synonyms": [
+        "e 553iii",
+        "ins 553iii",
+        "ins553iii",
+        "553iii",
+        "e553 iii",
+        "e 553 iii",
+        "ins 553 iii",
+        "553 iii"
+      ],
+      "offIds": [
+        "en:e553iii"
+      ]
+    },
+    {
+      "id": "e554",
+      "name": "E554 Sodium aluminium silicate",
+      "synonyms": [
+        "e554",
+        "e 554",
+        "ins 554",
+        "ins554",
+        "554",
+        "Sodium aluminium silicate"
+      ],
+      "offIds": [
+        "en:e554"
+      ]
+    },
+    {
+      "id": "e559",
+      "name": "E559 Aluminium silicate",
+      "synonyms": [
+        "e559",
+        "e 559",
+        "ins 559",
+        "ins559",
+        "559",
+        "Aluminium silicate"
+      ],
+      "offIds": [
+        "en:e559"
+      ]
+    },
+    {
+      "id": "e570",
+      "name": "E570 Fatty acids",
+      "synonyms": [
+        "e570",
+        "e 570",
+        "ins 570",
+        "ins570",
+        "570",
+        "Fatty acids"
+      ],
+      "offIds": [
+        "en:e570"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e572",
+      "name": "E572 Magnesium stearate",
+      "synonyms": [
+        "e572",
+        "e 572",
+        "ins 572",
+        "ins572",
+        "572",
+        "Magnesium stearate"
+      ],
+      "offIds": [
+        "en:e572"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e573",
+      "name": "E573 Aluminium stearate",
+      "synonyms": [
+        "e573",
+        "e 573",
+        "ins 573",
+        "ins573",
+        "573",
+        "Aluminium stearate"
+      ],
+      "offIds": [
+        "en:e573"
+      ]
+    },
+    {
+      "id": "e575",
+      "name": "E575 Glucono-delta-lactone",
+      "synonyms": [
+        "e575",
+        "e 575",
+        "ins 575",
+        "ins575",
+        "575",
+        "Glucono-delta-lactone"
+      ],
+      "offIds": [
+        "en:e575"
+      ]
+    },
+    {
+      "id": "e579",
+      "name": "E579 iron gluconate",
+      "synonyms": [
+        "e579",
+        "e 579",
+        "ins 579",
+        "ins579",
+        "579",
+        "iron gluconate"
+      ],
+      "offIds": [
+        "en:e579"
+      ]
+    },
+    {
+      "id": "e580",
+      "name": "E580 Magnesium Gluconate",
+      "synonyms": [
+        "e580",
+        "e 580",
+        "ins 580",
+        "ins580",
+        "580",
+        "Magnesium Gluconate"
+      ],
+      "offIds": [
+        "en:e580"
+      ]
+    },
+    {
+      "id": "e620",
+      "name": "E620 Glutamic acid",
+      "synonyms": [
+        "e620",
+        "e 620",
+        "ins 620",
+        "ins620",
+        "620",
+        "Glutamic acid"
+      ],
+      "offIds": [
+        "en:e620"
+      ]
+    },
+    {
+      "id": "e621",
+      "name": "E621 Monosodium glutamate (MSG)",
+      "synonyms": [
+        "e621",
+        "e 621",
+        "ins 621",
+        "ins621",
+        "621",
+        "Monosodium glutamate (MSG)",
+        "msg",
+        "monosodium glutamate",
+        "mono sodium glutamate"
+      ],
+      "offIds": [
+        "en:e621"
+      ]
+    },
+    {
+      "id": "e624",
+      "name": "E624 Monoammonium glutamate",
+      "synonyms": [
+        "e624",
+        "e 624",
+        "ins 624",
+        "ins624",
+        "624",
+        "Monoammonium glutamate"
+      ],
+      "offIds": [
+        "en:e624"
+      ]
+    },
+    {
+      "id": "e626",
+      "name": "E626 Guanylic acid",
+      "synonyms": [
+        "e626",
+        "e 626",
+        "ins 626",
+        "ins626",
+        "626",
+        "Guanylic acid"
+      ],
+      "offIds": [
+        "en:e626"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e627",
+      "name": "E627 Disodium guanylate",
+      "synonyms": [
+        "e627",
+        "e 627",
+        "ins 627",
+        "ins627",
+        "627",
+        "Disodium guanylate"
+      ],
+      "offIds": [
+        "en:e627"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e629",
+      "name": "E629 Calcium guanylate",
+      "synonyms": [
+        "e629",
+        "e 629",
+        "ins 629",
+        "ins629",
+        "629",
+        "Calcium guanylate"
+      ],
+      "offIds": [
+        "en:e629"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e630",
+      "name": "E630 Inosinic acid",
+      "synonyms": [
+        "e630",
+        "e 630",
+        "ins 630",
+        "ins630",
+        "630",
+        "Inosinic acid"
+      ],
+      "offIds": [
+        "en:e630"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e631",
+      "name": "E631 Disodium inosinate",
+      "synonyms": [
+        "e631",
+        "e 631",
+        "ins 631",
+        "ins631",
+        "631",
+        "Disodium inosinate"
+      ],
+      "offIds": [
+        "en:e631"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e635",
+      "name": "E635 Disodium 5'-ribonucleotide",
+      "synonyms": [
+        "e635",
+        "e 635",
+        "ins 635",
+        "ins635",
+        "635",
+        "Disodium 5'-ribonucleotide"
+      ],
+      "offIds": [
+        "en:e635"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e640",
+      "name": "E640 Glycine and its sodium salt",
+      "synonyms": [
+        "e640",
+        "e 640",
+        "ins 640",
+        "ins640",
+        "640",
+        "Glycine and its sodium salt"
+      ],
+      "offIds": [
+        "en:e640"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
+      "id": "e640i",
+      "name": "E640i Glycine",
+      "synonyms": [
+        "e640i",
+        "e 640i",
+        "ins 640i",
+        "ins640i",
+        "640i",
+        "e640 i",
+        "e 640 i",
+        "ins 640 i",
+        "640 i",
+        "Glycine"
+      ],
+      "offIds": [
+        "en:e640i"
+      ]
+    },
+    {
+      "id": "e641",
+      "name": "E641 Leucine",
+      "synonyms": [
+        "e641",
+        "e 641",
+        "ins 641",
+        "ins641",
+        "641",
+        "Leucine"
+      ],
+      "offIds": [
+        "en:e641"
+      ]
+    },
+    {
+      "id": "e900",
+      "name": "E900 Dimethylpolysiloxane and Methylphenylpolysiloxane",
+      "synonyms": [
+        "e900",
+        "e 900",
+        "ins 900",
+        "ins900",
+        "900",
+        "Dimethylpolysiloxane and Methylphenylpolysiloxane"
+      ],
+      "offIds": [
+        "en:e900"
+      ]
+    },
+    {
+      "id": "e900a",
+      "name": "E900a Dimethyl polysiloxane",
+      "synonyms": [
+        "e900a",
+        "e 900a",
+        "ins 900a",
+        "ins900a",
+        "900a",
+        "e900 a",
+        "e 900 a",
+        "ins 900 a",
+        "900 a",
+        "Dimethyl polysiloxane"
+      ],
+      "offIds": [
+        "en:e900a"
+      ]
+    },
+    {
+      "id": "e901",
+      "name": "E901 white and yellow beeswax",
+      "synonyms": [
+        "e901",
+        "e 901",
+        "ins 901",
+        "ins901",
+        "901",
+        "white and yellow beeswax"
+      ],
+      "offIds": [
+        "en:e901"
+      ],
+      "dietOrigin": {
+        "vegan": "no"
+      }
+    },
+    {
+      "id": "e903",
+      "name": "E903 Carnauba wax",
+      "synonyms": [
+        "e903",
+        "e 903",
+        "ins 903",
+        "ins903",
+        "903",
+        "Carnauba wax"
+      ],
+      "offIds": [
+        "en:e903"
+      ]
+    },
+    {
+      "id": "e904",
+      "name": "E904 Shellac",
+      "synonyms": [
+        "e904",
+        "e 904",
+        "ins 904",
+        "ins904",
+        "904",
+        "Shellac"
+      ],
+      "offIds": [
+        "en:e904"
+      ],
+      "dietOrigin": {
+        "vegetarian": "no",
+        "vegan": "no"
+      }
+    },
+    {
+      "id": "e905",
+      "name": "E905 Synthetic wax",
+      "synonyms": [
+        "e905",
+        "e 905",
+        "ins 905",
+        "ins905",
+        "905",
+        "Synthetic wax"
+      ],
+      "offIds": [
+        "en:e905"
+      ]
+    },
+    {
+      "id": "e905a",
+      "name": "E905a mineral oil",
+      "synonyms": [
+        "e905a",
+        "e 905a",
+        "ins 905a",
+        "ins905a",
+        "905a",
+        "e905 a",
+        "e 905 a",
+        "ins 905 a",
+        "905 a",
+        "mineral oil"
+      ],
+      "offIds": [
+        "en:e905a"
+      ]
+    },
+    {
+      "id": "e905b",
+      "name": "E905b petroleum jelly",
+      "synonyms": [
+        "e905b",
+        "e 905b",
+        "ins 905b",
+        "ins905b",
+        "905b",
+        "e905 b",
+        "e 905 b",
+        "ins 905 b",
+        "905 b",
+        "petroleum jelly"
+      ],
+      "offIds": [
+        "en:e905b"
+      ]
+    },
+    {
+      "id": "e905c",
+      "name": "E905c Petroleum wax",
+      "synonyms": [
+        "e905c",
+        "e 905c",
+        "ins 905c",
+        "ins905c",
+        "905c",
+        "e905 c",
+        "e 905 c",
+        "ins 905 c",
+        "905 c",
+        "Petroleum wax"
+      ],
+      "offIds": [
+        "en:e905c"
+      ]
+    },
+    {
+      "id": "e905ci",
+      "name": "E905ci Microcrystalline wax",
+      "synonyms": [
+        "e905ci",
+        "e 905ci",
+        "ins 905ci",
+        "ins905ci",
+        "905ci",
+        "e905 ci",
+        "e 905 ci",
+        "ins 905 ci",
+        "905 ci",
+        "Microcrystalline wax"
+      ],
+      "offIds": [
+        "en:e905ci"
+      ]
+    },
+    {
+      "id": "e913",
+      "name": "E913 Lanolin",
+      "synonyms": [
+        "e913",
+        "e 913",
+        "ins 913",
+        "ins913",
+        "913",
+        "Lanolin"
+      ],
+      "offIds": [
+        "en:e913"
+      ],
+      "dietOrigin": {
+        "vegan": "no"
+      }
+    },
+    {
+      "id": "e917",
+      "name": "E917 potassium iodate",
+      "synonyms": [
+        "e917",
+        "e 917",
+        "ins 917",
+        "ins917",
+        "917",
+        "potassium iodate"
+      ],
+      "offIds": [
+        "en:e917"
+      ]
+    },
+    {
+      "id": "e923",
+      "name": "E923 ammonium persulfate",
+      "synonyms": [
+        "e923",
+        "e 923",
+        "ins 923",
+        "ins923",
+        "923",
+        "ammonium persulfate"
+      ],
+      "offIds": [
+        "en:e923"
+      ]
+    },
+    {
+      "id": "e931",
+      "name": "E931",
+      "synonyms": [
+        "e 931",
+        "ins 931",
+        "ins931",
+        "931"
+      ],
+      "offIds": [
+        "en:e931"
+      ]
+    },
+    {
+      "id": "e941",
+      "name": "E941 Nitrogen",
+      "synonyms": [
+        "e941",
+        "e 941",
+        "ins 941",
+        "ins941",
+        "941",
+        "Nitrogen"
+      ],
+      "offIds": [
+        "en:e941"
+      ]
+    },
+    {
+      "id": "e943a",
+      "name": "E943a Butane",
+      "synonyms": [
+        "e943a",
+        "e 943a",
+        "ins 943a",
+        "ins943a",
+        "943a",
+        "e943 a",
+        "e 943 a",
+        "ins 943 a",
+        "943 a",
+        "Butane"
+      ],
+      "offIds": [
+        "en:e943a"
+      ]
+    },
+    {
+      "id": "e943b",
+      "name": "E943b Isobutane",
+      "synonyms": [
+        "e943b",
+        "e 943b",
+        "ins 943b",
+        "ins943b",
+        "943b",
+        "e943 b",
+        "e 943 b",
+        "ins 943 b",
+        "943 b",
+        "Isobutane"
+      ],
+      "offIds": [
+        "en:e943b"
+      ]
+    },
+    {
+      "id": "e944",
+      "name": "E944 Propane",
+      "synonyms": [
+        "e944",
+        "e 944",
+        "ins 944",
+        "ins944",
+        "944",
+        "Propane"
+      ],
+      "offIds": [
+        "en:e944"
+      ]
+    },
+    {
+      "id": "e950",
+      "name": "E950 Acesulfame k",
+      "synonyms": [
+        "e950",
+        "e 950",
+        "ins 950",
+        "ins950",
+        "950",
+        "Acesulfame k"
+      ],
+      "offIds": [
+        "en:e950"
+      ]
+    },
+    {
+      "id": "e951",
+      "name": "E951 Aspartame",
+      "synonyms": [
+        "e951",
+        "e 951",
+        "ins 951",
+        "ins951",
+        "951",
+        "Aspartame"
+      ],
+      "offIds": [
+        "en:e951"
+      ]
+    },
+    {
+      "id": "e953",
+      "name": "E953 isomalt",
+      "synonyms": [
+        "e953",
+        "e 953",
+        "ins 953",
+        "ins953",
+        "953",
+        "isomalt"
+      ],
+      "offIds": [
+        "en:e953"
+      ]
+    },
+    {
+      "id": "e954",
+      "name": "E954 saccharin and its salts",
+      "synonyms": [
+        "e954",
+        "e 954",
+        "ins 954",
+        "ins954",
+        "954",
+        "saccharin and its salts"
+      ],
+      "offIds": [
+        "en:e954"
+      ]
+    },
+    {
+      "id": "e955",
+      "name": "E955 Sucralose",
+      "synonyms": [
+        "e955",
+        "e 955",
+        "ins 955",
+        "ins955",
+        "955",
+        "Sucralose"
+      ],
+      "offIds": [
+        "en:e955"
+      ]
+    },
+    {
+      "id": "e956",
+      "name": "E956 Alitame",
+      "synonyms": [
+        "e956",
+        "e 956",
+        "ins 956",
+        "ins956",
+        "956",
+        "Alitame"
+      ],
+      "offIds": [
+        "en:e956"
+      ]
+    },
+    {
+      "id": "e957",
+      "name": "E957 Thaumatin",
+      "synonyms": [
+        "e957",
+        "e 957",
+        "ins 957",
+        "ins957",
+        "957",
+        "Thaumatin"
+      ],
+      "offIds": [
+        "en:e957"
+      ]
+    },
+    {
+      "id": "e958",
+      "name": "E958 Glycyrrhizin",
+      "synonyms": [
+        "e958",
+        "e 958",
+        "ins 958",
+        "ins958",
+        "958",
+        "Glycyrrhizin"
+      ],
+      "offIds": [
+        "en:e958"
+      ]
+    },
+    {
+      "id": "e960",
+      "name": "E960 Steviol glycosides (stevia)",
+      "synonyms": [
+        "e960",
+        "e 960",
+        "ins 960",
+        "ins960",
+        "960",
+        "Steviol glycosides (stevia)",
+        "stevia",
+        "stevia extract",
+        "steviol glycosides",
+        "stevia leaf extract"
+      ],
+      "offIds": [
+        "en:e960"
+      ]
+    },
+    {
+      "id": "e960a",
+      "name": "E960a Steviol glycosides from Stevia",
+      "synonyms": [
+        "e960a",
+        "e 960a",
+        "ins 960a",
+        "ins960a",
+        "960a",
+        "e960 a",
+        "e 960 a",
+        "ins 960 a",
+        "960 a",
+        "Steviol glycosides from Stevia"
+      ],
+      "offIds": [
+        "en:e960a"
+      ]
+    },
+    {
+      "id": "e965",
+      "name": "E965 maltitol",
+      "synonyms": [
+        "e965",
+        "e 965",
+        "ins 965",
+        "ins965",
+        "965"
+      ],
+      "offIds": [
+        "en:e965"
+      ]
+    },
+    {
+      "id": "e965i",
+      "name": "E965i D-Maltitol",
+      "synonyms": [
+        "e965i",
+        "e 965i",
+        "ins 965i",
+        "ins965i",
+        "965i",
+        "e965 i",
+        "e 965 i",
+        "ins 965 i",
+        "965 i",
+        "D-Maltitol"
+      ],
+      "offIds": [
+        "en:e965i"
+      ]
+    },
+    {
+      "id": "e965ii",
+      "name": "E965ii Maltitol syrup",
+      "synonyms": [
+        "e965ii",
+        "e 965ii",
+        "ins 965ii",
+        "ins965ii",
+        "965ii",
+        "e965 ii",
+        "e 965 ii",
+        "ins 965 ii",
+        "965 ii",
+        "Maltitol syrup"
+      ],
+      "offIds": [
+        "en:e965ii"
+      ]
+    },
+    {
+      "id": "e967",
+      "name": "E967 Xylitol",
+      "synonyms": [
+        "e967",
+        "e 967",
+        "ins 967",
+        "ins967",
+        "967",
+        "Xylitol"
+      ],
+      "offIds": [
+        "en:e967"
+      ]
+    },
+    {
+      "id": "e968",
+      "name": "E968 Erythritol",
+      "synonyms": [
+        "e968",
+        "e 968",
+        "ins 968",
+        "ins968",
+        "968",
+        "Erythritol"
+      ],
+      "offIds": [
+        "en:e968"
+      ]
+    },
+    {
+      "id": "e386",
+      "name": "E386",
+      "synonyms": [
+        "e 386",
+        "ins 386",
+        "ins386",
+        "386"
+      ],
+      "offIds": [
+        "xx:e386"
+      ]
     }
   ],
   "groups": [
@@ -3160,7 +9066,9 @@
         "soy",
         "soy-lecithin",
         "soy-sauce",
-        "soybean-oil"
+        "soybean-oil",
+        "e322",
+        "e322i"
       ],
       "rationale": "Ingredients from soybeans. Highly refined soybean oil is included to be cautious.",
       "offAllergenIds": [
@@ -3189,7 +9097,361 @@
         "glazing-agent",
         "sweetener",
         "sequestrant",
-        "antifoaming-agent"
+        "antifoaming-agent",
+        "e100",
+        "e100i",
+        "e100ii",
+        "e101",
+        "e101i",
+        "e102",
+        "e103",
+        "e110",
+        "e1100",
+        "e1100i",
+        "e1101",
+        "e1101i",
+        "e1101ii",
+        "e1101iii",
+        "e1102",
+        "e1103",
+        "e1104",
+        "e120",
+        "e1200",
+        "e1201",
+        "e1202",
+        "e1204",
+        "e1210",
+        "e122",
+        "e123",
+        "e124",
+        "e127",
+        "e129",
+        "e132",
+        "e133",
+        "e140",
+        "e1400",
+        "e1401",
+        "e1402",
+        "e1404",
+        "e1405",
+        "e140i",
+        "e141",
+        "e1411",
+        "e1412",
+        "e1414",
+        "e141ii",
+        "e142",
+        "e1420",
+        "e1422",
+        "e143",
+        "e1440",
+        "e1442",
+        "e1450",
+        "e1451",
+        "e150",
+        "e1503",
+        "e1504",
+        "e1505",
+        "e150a",
+        "e150c",
+        "e150d",
+        "e1510",
+        "e1518",
+        "e1519",
+        "e152",
+        "e1520",
+        "e1521",
+        "e155",
+        "e160",
+        "e160a",
+        "e160ai",
+        "e160aii",
+        "e160aiii",
+        "e160b",
+        "e160bii",
+        "e160c",
+        "e160ci",
+        "e160cii",
+        "e160d",
+        "e160e",
+        "e161b",
+        "e161h",
+        "e161j",
+        "e162",
+        "e163",
+        "e163c",
+        "e163ii",
+        "e163vi",
+        "e164",
+        "e170i",
+        "e171",
+        "e172",
+        "e172i",
+        "e172ii",
+        "e174",
+        "e175",
+        "e181",
+        "e200",
+        "e201",
+        "e202",
+        "e210",
+        "e211",
+        "e212",
+        "e216",
+        "e217",
+        "e218",
+        "e219",
+        "e220",
+        "e221",
+        "e222",
+        "e223",
+        "e224",
+        "e230",
+        "e232",
+        "e234",
+        "e235",
+        "e250",
+        "e252",
+        "e260",
+        "e261",
+        "e262",
+        "e262i",
+        "e262ii",
+        "e263",
+        "e280",
+        "e281",
+        "e282",
+        "e290",
+        "e296",
+        "e297",
+        "e300",
+        "e301",
+        "e302",
+        "e303",
+        "e304",
+        "e304i",
+        "e304ii",
+        "e306",
+        "e307",
+        "e307a",
+        "e307b",
+        "e307c",
+        "e310",
+        "e316",
+        "e319",
+        "e320",
+        "e321",
+        "e322",
+        "e322i",
+        "e322ii",
+        "e325",
+        "e327",
+        "e329",
+        "e330",
+        "e331",
+        "e331i",
+        "e331ii",
+        "e331iii",
+        "e332",
+        "e332i",
+        "e332ii",
+        "e334",
+        "e336",
+        "e336i",
+        "e337",
+        "e338",
+        "e339",
+        "e339i",
+        "e339ii",
+        "e339iii",
+        "e340",
+        "e340i",
+        "e340ii",
+        "e340iii",
+        "e341",
+        "e341i",
+        "e341ii",
+        "e341iii",
+        "e343",
+        "e343ii",
+        "e345",
+        "e350",
+        "e350ii",
+        "e355",
+        "e375",
+        "e381",
+        "e385",
+        "e392",
+        "e401",
+        "e404",
+        "e405",
+        "e406",
+        "e407",
+        "e407a",
+        "e410",
+        "e412",
+        "e413",
+        "e414",
+        "e415",
+        "e416",
+        "e417",
+        "e418",
+        "e419",
+        "e420",
+        "e420i",
+        "e420ii",
+        "e421",
+        "e422",
+        "e425",
+        "e433",
+        "e435",
+        "e436",
+        "e440",
+        "e440a",
+        "e440ii",
+        "e442",
+        "e445",
+        "e445iii",
+        "e450",
+        "e450i",
+        "e450ii",
+        "e450iii",
+        "e450vi",
+        "e450vii",
+        "e451",
+        "e451i",
+        "e451ii",
+        "e452",
+        "e452i",
+        "e452ii",
+        "e452vi",
+        "e457",
+        "e458",
+        "e460",
+        "e460i",
+        "e461",
+        "e462",
+        "e464",
+        "e465",
+        "e466",
+        "e468",
+        "e469",
+        "e470",
+        "e470a",
+        "e470ai",
+        "e470b",
+        "e470i",
+        "e470iii",
+        "e471",
+        "e472",
+        "e472a",
+        "e472b",
+        "e472c",
+        "e472e",
+        "e473",
+        "e475",
+        "e476",
+        "e477",
+        "e478",
+        "e481",
+        "e481i",
+        "e487",
+        "e490",
+        "e491",
+        "e492",
+        "e500",
+        "e500i",
+        "e500ii",
+        "e500iii",
+        "e501",
+        "e501i",
+        "e501ii",
+        "e502",
+        "e503",
+        "e503i",
+        "e503ii",
+        "e504",
+        "e504i",
+        "e508",
+        "e509",
+        "e510",
+        "e511",
+        "e514",
+        "e514i",
+        "e516",
+        "e518",
+        "e519",
+        "e521",
+        "e524",
+        "e525",
+        "e527",
+        "e528",
+        "e530",
+        "e536",
+        "e541",
+        "e541i",
+        "e550",
+        "e550ii",
+        "e551",
+        "e552",
+        "e553",
+        "e553b",
+        "e553i",
+        "e553iii",
+        "e554",
+        "e559",
+        "e570",
+        "e572",
+        "e573",
+        "e575",
+        "e579",
+        "e580",
+        "e620",
+        "e621",
+        "e624",
+        "e626",
+        "e627",
+        "e629",
+        "e630",
+        "e631",
+        "e635",
+        "e640",
+        "e640i",
+        "e641",
+        "e900",
+        "e900a",
+        "e901",
+        "e903",
+        "e904",
+        "e905",
+        "e905a",
+        "e905b",
+        "e905c",
+        "e905ci",
+        "e913",
+        "e917",
+        "e923",
+        "e931",
+        "e941",
+        "e943a",
+        "e943b",
+        "e944",
+        "e950",
+        "e951",
+        "e953",
+        "e954",
+        "e955",
+        "e956",
+        "e957",
+        "e958",
+        "e960",
+        "e960a",
+        "e965",
+        "e965i",
+        "e965ii",
+        "e967",
+        "e968",
+        "e386"
       ],
       "rationale": "Any additive class listed on the label."
     },
@@ -3261,7 +9523,8 @@
         "bee product"
       ],
       "members": [
-        "honey"
+        "honey",
+        "e901"
       ],
       "rationale": "Honey comes from bees. Ruled out for vegan and Jain diets."
     },
@@ -3287,8 +9550,519 @@
         "leek"
       ],
       "rationale": "Vegetables that grow underground, which Jain diets avoid. Dried ginger is included to be cautious. Turmeric is left out because dried turmeric is widely accepted; this is a judgement call that is easy to change here."
+    },
+    {
+      "id": "emulsifier-additives",
+      "name": "Emulsifier additives",
+      "synonyms": [],
+      "members": [
+        "emulsifier",
+        "soy-lecithin",
+        "e1201",
+        "e1400",
+        "e1401",
+        "e1402",
+        "e1404",
+        "e1405",
+        "e1411",
+        "e1412",
+        "e1414",
+        "e1420",
+        "e1422",
+        "e1440",
+        "e1442",
+        "e1450",
+        "e1451",
+        "e1503",
+        "e1505",
+        "e1518",
+        "e1520",
+        "e181",
+        "e322",
+        "e322i",
+        "e322ii",
+        "e325",
+        "e331i",
+        "e331ii",
+        "e339i",
+        "e339ii",
+        "e339iii",
+        "e340",
+        "e340i",
+        "e340ii",
+        "e340iii",
+        "e341ii",
+        "e341iii",
+        "e401",
+        "e405",
+        "e406",
+        "e407",
+        "e407a",
+        "e410",
+        "e412",
+        "e413",
+        "e414",
+        "e415",
+        "e416",
+        "e425",
+        "e433",
+        "e435",
+        "e436",
+        "e440",
+        "e440a",
+        "e440ii",
+        "e442",
+        "e445",
+        "e450ii",
+        "e450iii",
+        "e450vi",
+        "e450vii",
+        "e451",
+        "e451i",
+        "e451ii",
+        "e452",
+        "e452i",
+        "e452ii",
+        "e452vi",
+        "e460",
+        "e460i",
+        "e461",
+        "e464",
+        "e465",
+        "e466",
+        "e470",
+        "e470a",
+        "e470ai",
+        "e470b",
+        "e471",
+        "e472a",
+        "e472b",
+        "e472c",
+        "e472e",
+        "e473",
+        "e475",
+        "e476",
+        "e477",
+        "e481",
+        "e491",
+        "e492",
+        "e541",
+        "e541i",
+        "e900a",
+        "e965",
+        "e965i",
+        "e965ii",
+        "e967"
+      ],
+      "rationale": "Additives that keep oil and water mixed, such as lecithins (E322) and mono- and diglycerides (E471)."
+    },
+    {
+      "id": "raising-agent-additives",
+      "name": "Raising agent additives",
+      "synonyms": [],
+      "members": [
+        "raising-agent",
+        "e341",
+        "e341i",
+        "e450",
+        "e450i",
+        "e500",
+        "e500i",
+        "e500ii",
+        "e503",
+        "e503i",
+        "e503ii",
+        "e575"
+      ],
+      "rationale": "Additives that make dough rise, such as baking soda (E500ii) and ammonium bicarbonate (E503ii). OFF classes many of them as stabilisers; they are listed here by code."
+    },
+    {
+      "id": "acidity-regulator-additives",
+      "name": "Acidity regulator additives",
+      "synonyms": [],
+      "members": [
+        "acidity-regulator",
+        "e260",
+        "e296",
+        "e330",
+        "e331",
+        "e331iii",
+        "e334",
+        "e338",
+        "e339",
+        "e501",
+        "e501i",
+        "e501ii",
+        "e502",
+        "e504",
+        "e504i",
+        "e510",
+        "e514",
+        "e514i",
+        "e518",
+        "e519",
+        "e521",
+        "e524",
+        "e525",
+        "e527",
+        "e528",
+        "e530",
+        "e536"
+      ],
+      "rationale": "Acids and their salts that set sourness or acidity, such as citric acid (E330) and malic acid (E296)."
+    },
+    {
+      "id": "antioxidant-additives",
+      "name": "Antioxidant additives",
+      "synonyms": [],
+      "members": [
+        "antioxidant",
+        "e1102",
+        "e220",
+        "e221",
+        "e222",
+        "e223",
+        "e224",
+        "e300",
+        "e301",
+        "e302",
+        "e303",
+        "e304",
+        "e304i",
+        "e304ii",
+        "e306",
+        "e307",
+        "e307a",
+        "e307b",
+        "e307c",
+        "e310",
+        "e316",
+        "e319",
+        "e320",
+        "e321",
+        "e322",
+        "e322i",
+        "e322ii",
+        "e325",
+        "e385",
+        "e472c",
+        "e386"
+      ],
+      "rationale": "Additives that slow fats going rancid, such as ascorbic acid (E300), TBHQ (E319) and tocopherols (E306-E309)."
+    },
+    {
+      "id": "preservative-additives",
+      "name": "Preservative additives",
+      "synonyms": [],
+      "members": [
+        "preservative",
+        "e200",
+        "e201",
+        "e202",
+        "e210",
+        "e211",
+        "e212",
+        "e216",
+        "e217",
+        "e218",
+        "e219",
+        "e220",
+        "e221",
+        "e222",
+        "e223",
+        "e224",
+        "e230",
+        "e232",
+        "e234",
+        "e235",
+        "e250",
+        "e252",
+        "e261",
+        "e262",
+        "e262i",
+        "e262ii",
+        "e263",
+        "e280",
+        "e281",
+        "e282",
+        "e290",
+        "e297",
+        "e339i",
+        "e339ii",
+        "e339iii",
+        "e385",
+        "e508",
+        "e386"
+      ],
+      "rationale": "Additives that stop microbes growing, such as sodium benzoate (E211) and potassium sorbate (E202). Unspecified \"preservative\" on a label is included."
+    },
+    {
+      "id": "thickener-stabiliser-additives",
+      "name": "Thickener and stabiliser additives",
+      "synonyms": [],
+      "members": [
+        "thickener",
+        "stabiliser",
+        "e1101",
+        "e1103",
+        "e1200",
+        "e1201",
+        "e1202",
+        "e1204",
+        "e1400",
+        "e1401",
+        "e1402",
+        "e1404",
+        "e1405",
+        "e1411",
+        "e1412",
+        "e1414",
+        "e1420",
+        "e1422",
+        "e1440",
+        "e1442",
+        "e1450",
+        "e1451",
+        "e1505",
+        "e170i",
+        "e181",
+        "e263",
+        "e325",
+        "e327",
+        "e331i",
+        "e331ii",
+        "e332",
+        "e332i",
+        "e332ii",
+        "e337",
+        "e339i",
+        "e339ii",
+        "e339iii",
+        "e340",
+        "e340i",
+        "e340ii",
+        "e340iii",
+        "e341ii",
+        "e341iii",
+        "e343",
+        "e343ii",
+        "e401",
+        "e404",
+        "e405",
+        "e406",
+        "e407",
+        "e407a",
+        "e410",
+        "e412",
+        "e413",
+        "e414",
+        "e415",
+        "e416",
+        "e417",
+        "e418",
+        "e419",
+        "e420",
+        "e420i",
+        "e420ii",
+        "e421",
+        "e422",
+        "e425",
+        "e433",
+        "e435",
+        "e436",
+        "e440",
+        "e440a",
+        "e440ii",
+        "e445",
+        "e445iii",
+        "e450ii",
+        "e450iii",
+        "e450vi",
+        "e450vii",
+        "e451",
+        "e451i",
+        "e451ii",
+        "e452",
+        "e452i",
+        "e452ii",
+        "e452vi",
+        "e457",
+        "e458",
+        "e460",
+        "e460i",
+        "e461",
+        "e462",
+        "e464",
+        "e465",
+        "e466",
+        "e468",
+        "e469",
+        "e470",
+        "e470a",
+        "e470ai",
+        "e470b",
+        "e470i",
+        "e470iii",
+        "e471",
+        "e472",
+        "e472a",
+        "e472b",
+        "e472c",
+        "e472e",
+        "e473",
+        "e475",
+        "e478",
+        "e481",
+        "e481i",
+        "e487",
+        "e490",
+        "e492",
+        "e500iii",
+        "e508",
+        "e509",
+        "e511",
+        "e516",
+        "e541",
+        "e541i",
+        "e553",
+        "e553b",
+        "e953",
+        "e965",
+        "e965i",
+        "e965ii",
+        "e967",
+        "e386"
+      ],
+      "rationale": "Gums, starches and gels that thicken or keep texture, such as xanthan gum (E415) and guar gum (E412)."
+    },
+    {
+      "id": "flavour-enhancer-additives",
+      "name": "Flavour enhancer additives",
+      "synonyms": [],
+      "members": [
+        "flavour-enhancer",
+        "e620",
+        "e621",
+        "e624",
+        "e626",
+        "e627",
+        "e629",
+        "e630",
+        "e631",
+        "e635",
+        "e640",
+        "e640i"
+      ],
+      "rationale": "Glutamates and ribonucleotides that strengthen savoury taste, such as MSG (E621), E627 and E631. Unspecified \"flavour enhancer\" on a label is included."
+    },
+    {
+      "id": "artificial-sweeteners",
+      "name": "Artificial sweeteners",
+      "synonyms": [],
+      "members": [
+        "sweetener",
+        "e950",
+        "e951",
+        "e954",
+        "e955"
+      ],
+      "rationale": "Non-sugar sweeteners made by chemical synthesis: acesulfame K, aspartame, cyclamate, saccharin, sucralose, neotame, aspartame-acesulfame salt and advantame. Unspecified \"sweetener\" on a label is included because the label does not say which. Steviol glycosides (E960) and polyols such as sorbitol are not artificial sweeteners and are left out."
+    },
+    {
+      "id": "artificial-colours",
+      "name": "Artificial colours",
+      "synonyms": [],
+      "members": [
+        "colour",
+        "e102",
+        "e110",
+        "e122",
+        "e123",
+        "e124",
+        "e127",
+        "e129",
+        "e132",
+        "e133",
+        "e142",
+        "e143",
+        "e155"
+      ],
+      "rationale": "Synthetic dyes, such as tartrazine (E102), sunset yellow (E110), carmoisine (E122) and brilliant blue (E133). Unspecified or synthetic \"colour\" on a label is included because the label does not say it is natural. Caramel colours (E150a-d) count as natural colours."
+    },
+    {
+      "id": "natural-colours",
+      "name": "Natural colour additives",
+      "synonyms": [],
+      "members": [
+        "natural-colour",
+        "e100",
+        "e100i",
+        "e100ii",
+        "e101",
+        "e101i",
+        "e103",
+        "e120",
+        "e140",
+        "e140i",
+        "e141",
+        "e141ii",
+        "e150",
+        "e150a",
+        "e150c",
+        "e150d",
+        "e152",
+        "e160",
+        "e160a",
+        "e160ai",
+        "e160aii",
+        "e160aiii",
+        "e160b",
+        "e160bii",
+        "e160c",
+        "e160ci",
+        "e160cii",
+        "e160d",
+        "e160e",
+        "e161b",
+        "e161h",
+        "e161j",
+        "e162",
+        "e163",
+        "e163c",
+        "e163ii",
+        "e163vi",
+        "e164",
+        "e170i",
+        "e171",
+        "e172",
+        "e172i",
+        "e172ii",
+        "e174",
+        "e175",
+        "e181"
+      ],
+      "rationale": "Colours from plant, mineral or caramelised sources, such as curcumin (E100), paprika extract (E160c) and caramel (E150a-d). Colours listed as artificial are excluded from this group."
+    },
+    {
+      "id": "glazing-agent-additives",
+      "name": "Glazing agent additives",
+      "synonyms": [],
+      "members": [
+        "glazing-agent",
+        "e900",
+        "e901",
+        "e903",
+        "e904",
+        "e905",
+        "e905a",
+        "e905b",
+        "e905c",
+        "e905ci"
+      ],
+      "rationale": "Coatings that give a shine, such as beeswax (E901), carnauba wax (E903) and shellac (E904)."
     }
   ],
+  "additivesFrom": "2026-12-08",
   "offStopList": [
     "en:vegetable-oil",
     "en:vegetable-oil-and-fat",

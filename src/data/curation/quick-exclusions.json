@@ -1,0 +1,24 @@
+{
+  "$comment": [
+    "Quick exclusions on the browse page (ingredient-search, 'Quick exclusions' and 'Fewer additives preset').",
+    "Each switches one vocabulary term (usually a group) in and out of the exclude list. Display order is file order.",
+    "The fewer-additives preset is described by what it excludes; never call it 'clean'."
+  ],
+  "exclusions": [
+    { "id": "palm-oil", "termId": "palm-oil-group", "label": "Palm oil", "reason": "Often avoided for its saturated fat and its link to deforestation." },
+    { "id": "added-sugars", "termId": "added-sugars", "label": "Added sugars", "reason": "Sugars added in processing, not those naturally in fruit or milk." },
+    { "id": "refined-flour", "termId": "refined-flours", "label": "Refined flour", "reason": "Maida and other refined flours have little of the grain's fibre." },
+    { "id": "hydrogenated-fats", "termId": "hydrogenated-fats", "label": "Hydrogenated fats", "reason": "Vanaspati and partially hydrogenated oils can carry trans fats." },
+    { "id": "artificial-colours", "termId": "artificial-colours", "label": "Artificial colours", "reason": "Synthetic dyes such as tartrazine and sunset yellow." },
+    { "id": "artificial-sweeteners", "termId": "artificial-sweeteners", "label": "Artificial sweeteners", "reason": "Sucralose, aspartame, acesulfame K and similar." },
+    { "id": "flavour-enhancers", "termId": "flavour-enhancer-additives", "label": "Flavour enhancers", "reason": "MSG (INS 621) and related glutamates and ribonucleotides." },
+    { "id": "preservatives", "termId": "preservative-additives", "label": "Preservatives", "reason": "Benzoates, sorbates, sulphites and similar." }
+  ],
+  "presets": {
+    "fewer-additives": {
+      "label": "Fewer additives",
+      "description": "Excludes artificial colours, artificial sweeteners, preservatives and flavour enhancers. Other additives, such as emulsifiers and raising agents, are still allowed.",
+      "termIds": ["artificial-colours", "artificial-sweeteners", "preservative-additives", "flavour-enhancer-additives"]
+    }
+  }
+}

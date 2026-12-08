@@ -40,8 +40,9 @@ def test_label_statuses() -> None:
 
 
 def test_unrecognised_entries_keep_their_place_and_text() -> None:
-    d = run([OffEntry("Sugar"), OffEntry("Spices", contains=[OffEntry("INS 476", "en:e476")])])
-    assert d.unrecognised == [{"position": [1, 0], "text": "INS 476", "offId": "en:e476"}]
+    unknown = OffEntry("Sorghum syrup solids", "en:sorghum-syrup-solids")
+    d = run([OffEntry("Sugar"), OffEntry("Spices", contains=[unknown])])
+    assert d.unrecognised == [{"position": [1, 0], "text": "Sorghum syrup solids", "offId": "en:sorghum-syrup-solids"}]
 
 
 def test_fractionated_palm_oil_blend_is_a_text_hit() -> None:

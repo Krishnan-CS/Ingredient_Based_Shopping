@@ -1,0 +1,306 @@
+{
+  "$comment": [
+    "Shop-by shelves (spec: shelves). Order here is the order on the browse page.",
+    "A product is on a shelf when any of its OFF category tags is in offTags, or its name matches nameMatch,",
+    "and its name does not match excludeNameMatch. Patterns are case-insensitive regular expressions matched",
+    "on whole words. A product can be on several shelves, or none. Reload the catalog after editing."
+  ],
+  "shelves": [
+    {
+      "id": "breakfast-cereals",
+      "label": "Breakfast cereals",
+      "offTags": [
+        "en:breakfast-cereals",
+        "en:mueslis",
+        "en:granolas",
+        "en:cereal-flakes",
+        "en:corn-flakes",
+        "en:chocolate-cereals"
+      ],
+      "nameMatch": "corn ?flakes|chocos|muesli|granola|wheat flakes|cereal",
+      "excludeNameMatch": "bars?|biscuits?|cookies?"
+    },
+    {
+      "id": "muesli-granola",
+      "label": "Muesli and granola",
+      "offTags": [
+        "en:mueslis",
+        "en:granolas"
+      ],
+      "nameMatch": "muesli|granola",
+      "excludeNameMatch": "granola bars?|muesli bars?"
+    },
+    {
+      "id": "oats",
+      "label": "Oats",
+      "offTags": [
+        "en:oat",
+        "en:rolled-oats",
+        "en:oat-flakes",
+        "en:porridge-oats",
+        "en:instant-oats"
+      ],
+      "nameMatch": "oats?",
+      "excludeNameMatch": "biscuits?|cookies?|bars?|chocolate|cake|drink|milk|crackers?|chips|namkeen"
+    },
+    {
+      "id": "protein-bars",
+      "label": "Protein bars",
+      "offTags": [
+        "en:protein-bars"
+      ],
+      "nameMatch": "protein bars?"
+    },
+    {
+      "id": "snack-bars",
+      "label": "Snack and nut bars",
+      "offTags": [
+        "en:cereal-bars",
+        "en:nut-bars",
+        "en:peanut-bars",
+        "en:energy-bars",
+        "en:granola-bars"
+      ],
+      "nameMatch": "(granola|muesli|cereal|energy|nut|date|chikki) bars?|chikki",
+      "excludeNameMatch": "protein bars?"
+    },
+    {
+      "id": "biscuits-cookies",
+      "label": "Biscuits and cookies",
+      "offTags": [
+        "en:biscuits",
+        "en:cookies",
+        "en:biscuits-and-crackers",
+        "en:chocolate-biscuits",
+        "en:filled-biscuits",
+        "en:digestive-biscuits"
+      ],
+      "nameMatch": "biscuits?|cookies?|crackers?|digestive"
+    },
+    {
+      "id": "namkeen",
+      "label": "Namkeen",
+      "offTags": [
+        "en:namkeens",
+        "en:bhujia",
+        "en:indian-snacks"
+      ],
+      "nameMatch": "namkeen|bhujia|bhujiya|mixture|sev|chivda|chiwda|chevda|khatta meetha|dal ?moth|navratan|chakli|mathri|bhel|moong dal (namkeen|fried|crunchy)|masala (peanuts|chana)|aloo bhujia|soya sticks",
+      "excludeNameMatch": "sev(ai|iyan)|vermicelli|seviyan"
+    },
+    {
+      "id": "chips-crisps",
+      "label": "Chips and crisps",
+      "offTags": [
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:potato-crisps",
+        "en:corn-chips",
+        "en:salty-snacks-made-from-potato",
+        "en:tortilla-chips"
+      ],
+      "nameMatch": "chips|crisps|nachos",
+      "excludeNameMatch": "chocolate chips?|choco chips?|choc chips?|chip cookies?|frozen|fries"
+    },
+    {
+      "id": "instant-noodles",
+      "label": "Instant noodles and pasta",
+      "offTags": [
+        "en:instant-noodles",
+        "en:instant-pasta"
+      ],
+      "nameMatch": "noodles|ramen|instant pasta|cup noodles",
+      "excludeNameMatch": "stock|cubes?|seasoning|sauce"
+    },
+    {
+      "id": "chocolates",
+      "label": "Chocolates",
+      "offTags": [
+        "en:chocolates",
+        "en:chocolate-candies",
+        "en:milk-chocolates",
+        "en:dark-chocolates",
+        "en:candy-chocolate-bars",
+        "en:white-chocolates"
+      ],
+      "nameMatch": "(dark|milk|white) chocolate",
+      "excludeNameMatch": "biscuits?|cookies?|drink|shake|spread|cake|cereal|chips?"
+    },
+    {
+      "id": "spreads",
+      "label": "Spreads and nut butters",
+      "offTags": [
+        "en:peanut-butters",
+        "en:nut-butters",
+        "en:legume-butters",
+        "en:jams",
+        "en:sweet-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "nameMatch": "peanut butter|almond butter|nut butter|jam|hazelnut spread|chocolate spread|fruit spread"
+    },
+    {
+      "id": "juices-drinks",
+      "label": "Juices and soft drinks",
+      "offTags": [
+        "en:fruit-juices",
+        "en:juices-and-nectars",
+        "en:soft-drinks",
+        "en:carbonated-drinks",
+        "en:energy-drinks",
+        "en:coconut-waters",
+        "en:fruit-nectars",
+        "en:iced-teas"
+      ],
+      "nameMatch": "juice|nectar|soft drink|soda|cola|energy drink|coconut water"
+    },
+    {
+      "id": "dairy-drinks",
+      "label": "Milk drinks, lassi and buttermilk",
+      "offTags": [
+        "en:flavoured-milks",
+        "en:buttermilks",
+        "en:fermented-milk-drinks",
+        "en:milkshakes",
+        "en:dairy-drinks"
+      ],
+      "nameMatch": "lassi|buttermilk|chaas|chhach|milk ?shake|flavou?red milk|badam milk|cold coffee"
+    },
+    {
+      "id": "tea-coffee",
+      "label": "Tea and coffee",
+      "offTags": [
+        "en:teas",
+        "en:coffees",
+        "en:instant-coffees",
+        "en:green-teas",
+        "en:herbal-teas",
+        "en:black-teas"
+      ],
+      "nameMatch": "tea|coffee|chai",
+      "excludeNameMatch": "cold coffee|iced tea|tea ?time|biscuits?|cookies?|cake"
+    },
+    {
+      "id": "flours-atta",
+      "label": "Flours and atta",
+      "offTags": [
+        "en:flours",
+        "en:cereal-flours",
+        "en:wheat-flours",
+        "en:whole-wheat-flours",
+        "en:legume-flours",
+        "en:rice-flours"
+      ],
+      "nameMatch": "atta|besan|flour|maida|sooji|suji|rava|rawa",
+      "excludeNameMatch": "biscuits?|cookies?|bread|cake|noodles|pasta|namkeen|laddoo|ladoo|laddu|halwa|barfi|burfi|chips|upma"
+    },
+    {
+      "id": "pulses",
+      "label": "Pulses and dals",
+      "offTags": [
+        "en:pulses",
+        "en:lentils",
+        "en:legume-seeds",
+        "en:dried-legumes",
+        "en:chickpeas",
+        "en:kidney-beans"
+      ],
+      "nameMatch": "(toor|arhar|moong|masoor|urad|chana|tur) dal|rajma|kabuli chana|lentils",
+      "excludeNameMatch": "namkeen|fried|crunchy|masala|chips|soup|ready|instant"
+    },
+    {
+      "id": "breads-rusks",
+      "label": "Breads and rusks",
+      "offTags": [
+        "en:breads",
+        "en:rusks",
+        "en:flatbreads",
+        "en:special-breads",
+        "en:sliced-breads"
+      ],
+      "nameMatch": "bread|rusk|toast|pav|bun",
+      "excludeNameMatch": "breadsticks?|bread crumbs|garlic bread spread|papad|khakhra|khakra"
+    },
+    {
+      "id": "sauces-ketchup",
+      "label": "Sauces and ketchup",
+      "offTags": [
+        "en:sauces",
+        "en:ketchup",
+        "en:tomato-ketchup",
+        "en:tomato-sauces",
+        "en:soy-sauces",
+        "en:chutneys"
+      ],
+      "nameMatch": "ketchup|sauce|chutney",
+      "excludeNameMatch": "noodles|pasta"
+    },
+    {
+      "id": "pickles",
+      "label": "Pickles",
+      "offTags": [
+        "en:pickles",
+        "en:plant-based-pickles"
+      ],
+      "nameMatch": "pickle|achar|achaar"
+    },
+    {
+      "id": "spices-masalas",
+      "label": "Spices and masalas",
+      "offTags": [
+        "en:spice-blends",
+        "en:spice-mix",
+        "en:mixtures-of-herbs-and-spices",
+        "en:spices"
+      ],
+      "nameMatch": "garam masala|[a-z]+ masala (powder|mix)|spice mix|seasoning|(chilli|chili|turmeric|coriander|cumin|jeera|haldi|pepper|dhania|mirch|kashmiri) powder|(chole|chana|sambar|sambhar|rasam|pav bhaji|biryani|kitchen king|chaat|meat|chicken|paneer|tea|kasuri methi|pani ?puri|jaljeera) masala",
+      "excludeNameMatch": "noodles|chips|namkeen|peanuts|oats|pasta|papad|biscuits?|soda|drink|lemonade|popcorn|makhana|cashews?|oil|ghee"
+    },
+    {
+      "id": "oils-ghee",
+      "label": "Oils and ghee",
+      "offTags": [
+        "en:vegetable-oils",
+        "en:ghee",
+        "en:sunflower-oils",
+        "en:mustard-oils",
+        "en:coconut-oils",
+        "en:olive-oils",
+        "en:groundnut-oils",
+        "en:rice-bran-oils"
+      ],
+      "nameMatch": "ghee|(sunflower|mustard|coconut|olive|groundnut|rice bran|sesame|til|soybean|kachi ghani) oil",
+      "excludeNameMatch": "hair|massage|body|skin|mayonnaise|mayo|dressing|sauce|spread|pickle|chips|tuna|sardines?"
+    },
+    {
+      "id": "nuts-dried-fruit",
+      "label": "Nuts, seeds and dried fruit",
+      "offTags": [
+        "en:nuts",
+        "en:dried-fruits",
+        "en:cashew-nuts",
+        "en:almonds",
+        "en:roasted-nuts",
+        "en:salted-nuts",
+        "en:fox-nuts",
+        "en:raisins",
+        "en:dates"
+      ],
+      "nameMatch": "almonds?|cashews?|walnuts?|pistachios?|raisins?|makhana|dates|trail mix|seeds mix",
+      "excludeNameMatch": "biscuits?|cookies?|chocolate|bars?|milk|cake|butter|choco|cone|waffle|ice ?cream"
+    },
+    {
+      "id": "ice-creams-desserts",
+      "label": "Ice creams and frozen desserts",
+      "offTags": [
+        "en:ice-creams",
+        "en:ice-creams-and-sorbets",
+        "en:frozen-desserts",
+        "en:ice-cream-bars",
+        "en:kulfi"
+      ],
+      "nameMatch": "ice ?cream|kulfi|frozen dessert"
+    }
+  ]
+}

@@ -128,6 +128,10 @@ class Product(Model):
     diets: Diets
     nova_group: int | None
     """NOVA processing group 1-4, or null when unknown."""
+    shelves: list[str] = []
+    """The shop-by shelves the product is on (GET /shelves), in shelf order."""
+    diet_marks: list[str] = []
+    """Diet marks printed on the pack: "vegetarian" (green dot), "non-vegetarian" (brown dot), "vegan"."""
     recommendation: Recommendation | None = None
     """Score and reasons, in recommended order and in alternatives."""
     fit: Fit | None = None
@@ -144,6 +148,11 @@ class ProductPage(Model):
     """Requested term ids that are not in the vocabulary; they were not applied."""
     left_out: int | None = None
     """In recommended order: matching products left out because they break the profile's hard rules."""
+    ignored_shelf: str | None = None
+    """The requested shelf id when it is not a shelf; it was not applied."""
+    left_out_nutrition: int | None = None
+    """With nutrient thresholds: products that pass every other filter but do not state a filtered nutrient
+    (in recommended order, counted among eligible products only). Absent without thresholds."""
 
 
 class Alternatives(Model):
@@ -173,3 +182,17 @@ class VocabularyResponse(Model):
     groups: list[VocabularyGroup]
     counts: dict[str, int]
     """How many catalog products contain each term; terms in no product are absent."""
+
+
+class ShelfInfo(Model):
+    id: str
+    name: str
+    products: int
+    """Products on the shelf."""
+    complete: int
+    """Of those, products whose label status is complete."""
+
+
+class ShelvesResponse(Model):
+    shelves: list[ShelfInfo]
+    """In the curated order (src/data/curation/shelves.json)."""

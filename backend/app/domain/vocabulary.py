@@ -35,6 +35,7 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
                 synonyms=tuple(i.get("synonyms") or ()),
                 off_ids=tuple(i.get("offIds") or ()),
                 off_allergen_ids=tuple(i.get("offAllergenIds") or ()),
+                diet_origin=dict(i.get("dietOrigin") or {}),
             )
         )
     for g in data.get("groups", []):

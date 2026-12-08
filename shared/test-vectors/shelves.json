@@ -1,0 +1,80 @@
+{
+  "$comment": "Shelf assignment (spec: shelves) against src/data/curation/shelves.json. Run by backend/tests/test_shelves.py.",
+  "cases": [
+    {
+      "name": "OFF category tag puts a product on its shelf",
+      "productName": "Crunchy Clusters",
+      "offCategories": [
+        "en:breakfast-cereals",
+        "en:mueslis"
+      ],
+      "expected": [
+        "breakfast-cereals",
+        "muesli-granola"
+      ]
+    },
+    {
+      "name": "name match without category tags",
+      "productName": "Whole Truth Protein Bar Peanut",
+      "offCategories": [],
+      "expected": [
+        "protein-bars"
+      ]
+    },
+    {
+      "name": "exclusion beats a name match: muesli bar is not muesli",
+      "productName": "Fruit Muesli Bar",
+      "offCategories": [],
+      "expected": [
+        "snack-bars"
+      ]
+    },
+    {
+      "name": "exclusion beats a tag match: chocolate chip cookies are not chips",
+      "productName": "Choco Chip Cookies",
+      "offCategories": [
+        "en:biscuits"
+      ],
+      "expected": [
+        "biscuits-cookies"
+      ]
+    },
+    {
+      "name": "a product can be on several shelves",
+      "productName": "Rolled Oats",
+      "offCategories": [
+        "en:breakfast-cereals",
+        "en:rolled-oats"
+      ],
+      "expected": [
+        "breakfast-cereals",
+        "oats"
+      ]
+    },
+    {
+      "name": "whole words only: 'teak' is not tea",
+      "productName": "Teakwood Spoon",
+      "offCategories": [],
+      "expected": []
+    },
+    {
+      "name": "no tag or name match: no shelf",
+      "productName": "Paneer",
+      "offCategories": [
+        "en:cheeses"
+      ],
+      "expected": []
+    },
+    {
+      "name": "cooking oil tagged as spice stays off the spice shelf",
+      "productName": "Kachi Ghani Mustard Oil",
+      "offCategories": [
+        "en:spices",
+        "en:mustard-oils"
+      ],
+      "expected": [
+        "oils-ghee"
+      ]
+    }
+  ]
+}

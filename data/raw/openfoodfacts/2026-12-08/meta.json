@@ -4,7 +4,7 @@
   "url": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet",
   "revision": "a9df5ff3511fbaa7a6cb6ffd1e9c3166d0e9e1d0",
   "exportedAt": "2026-12-08T09:01:35.000Z",
-  "extractedAt": "2026-12-08T09:56:01+00:00",
+  "extractedAt": "2026-12-08T16:37:08+00:00",
   "licence": "Open Database License (ODbL) 1.0, \u00a9 Open Food Facts contributors",
   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
   "attribution": "https://world.openfoodfacts.org",
@@ -16,7 +16,8 @@
   },
   "files": {
     "products": "india.parquet",
-    "taxonomy": "ingredients-taxonomy.json.gz"
+    "taxonomy": "ingredients-taxonomy.json.gz",
+    "additives": "additives-taxonomy.json.gz"
   },
   "columns": [
     "code",
@@ -30,6 +31,7 @@
     "ingredients",
     "ingredients_tags",
     "ingredients_analysis_tags",
+    "labels_tags",
     "allergens_tags",
     "traces_tags",
     "nutriments",

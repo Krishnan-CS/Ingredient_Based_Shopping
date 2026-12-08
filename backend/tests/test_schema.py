@@ -41,7 +41,7 @@ def test_upgrade_is_idempotent(db_url: str, loader_db: Engine) -> None:
     command.upgrade(alembic_config(db_url), "head")
     assert sorted(inspect(loader_db).get_table_names(schema="catalog")) == before
     with loader_db.connect() as conn:
-        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0004"
+        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0005"
 
 
 def test_india_migration_downgrades_and_upgrades_with_the_sample_loaded(db_url: str, sample_db: Engine) -> None:
@@ -51,7 +51,7 @@ def test_india_migration_downgrades_and_upgrades_with_the_sample_loaded(db_url: 
         before = conn.execute(text("SELECT id, name, brand, category FROM catalog.product ORDER BY id")).all()
     cfg = alembic_config(db_url)
     try:
-        command.downgrade(cfg, "-1")
+        command.downgrade(cfg, "0003")
         with sample_db.connect() as conn:
             assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0003"
             assert (
@@ -63,6 +63,22 @@ def test_india_migration_downgrades_and_upgrades_with_the_sample_loaded(db_url: 
     with sample_db.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM userdata.profile WHERE id = :id"), {"id": pid}).scalar_one() == 1
         assert len(before) == 35
+
+
+def test_shelves_migration_downgrades_and_upgrades(db_url: str, sample_db: Engine) -> None:
+    """0005 can be reverted and re-applied with the sample catalog loaded."""
+    cfg = alembic_config(db_url)
+    columns = lambda: {c["name"] for c in inspect(sample_db).get_columns("product", schema="catalog")}  # noqa: E731
+    try:
+        command.downgrade(cfg, "0004")
+        assert not {"shelves", "diet_marks"} & columns()
+    finally:
+        command.upgrade(cfg, "head")
+    assert {"shelves", "diet_marks"} <= columns()
+    indexes = {i["name"] for i in inspect(sample_db).get_indexes("product", schema="catalog")}
+    assert "product_shelves_gin" in indexes
+    with sample_db.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM catalog.product")).scalar_one() == 35
 
 
 def test_api_role_can_read_product_features(sample_db: Engine, api_db: Engine) -> None:

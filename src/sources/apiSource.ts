@@ -1,7 +1,8 @@
+import { NUTRIENT_BOUNDS } from '../domain/match'
 import { buildVocabulary } from '../domain/vocabulary'
-import type { FilterState, IndexedProduct, Product } from '../domain/types'
+import type { DietMark, FilterState, IndexedProduct, NutrientBound, Product } from '../domain/types'
 import type { components } from '../api/schema'
-import type { Alternatives, CatalogService, ProductPage, ProductView, ResultItem } from './CatalogService'
+import type { Alternatives, CatalogService, ProductPage, ProductView, ResultItem, ShelfSummary } from './CatalogService'
 import { ProfileLostError } from '../profile/ProfileService'
 
 type ApiProduct = components['schemas']['Product']
@@ -9,6 +10,7 @@ type ApiProductPage = components['schemas']['ProductPage']
 type ApiVocabulary = components['schemas']['VocabularyResponse']
 type ApiAlternatives = components['schemas']['Alternatives']
 type ApiReason = components['schemas']['Reason']
+type ApiShelves = components['schemas']['ShelvesResponse']
 
 /** Base URL of the catalog API. The page's own origin by default: the dev server and nginx proxy /api. */
 export const API_BASE: string = import.meta.env.VITE_API_BASE ?? '/api/v1'
@@ -88,10 +90,14 @@ export function toProduct(p: ApiProduct): IndexedProduct {
     traces: p.traces,
     diets: p.diets,
     ...(p.novaGroup != null ? { novaGroup: p.novaGroup } : {}),
+    shelves: p.shelves,
+    dietMarks: p.dietMarks.filter((m): m is DietMark => DIET_MARKS.has(m)),
   }
   // The server has already applied text hits; the browser never filters API results again.
   return { ...product, composition: new Set(p.composition), textHits: new Set() }
 }
+
+const DIET_MARKS = new Set<string>(['vegetarian', 'non-vegetarian', 'vegan'] satisfies DietMark[])
 
 /** Drop null fields of a reason or broken rule. */
 function compact<T extends object>(o: T): { [K in keyof T]: Exclude<T[K], null> } {
@@ -121,6 +127,11 @@ function filterParams(filters: FilterState, limit: number, offset: number): URLS
   if (filters.include.length) params.set('in', filters.include.join(','))
   if (filters.exclude.length) params.set('ex', filters.exclude.join(','))
   if (filters.completeOnly) params.set('complete', '1')
+  if (filters.shelf) params.set('shelf', filters.shelf)
+  for (const name of Object.keys(NUTRIENT_BOUNDS) as NutrientBound[]) {
+    const value = filters.nutrients?.[name]
+    if (value !== undefined) params.set(name, String(value))
+  }
   return params
 }
 
@@ -130,6 +141,7 @@ function toPage(body: ApiProductPage): ProductPage {
     total: body.total,
     nextOffset: body.nextOffset,
     ...(body.leftOut != null ? { leftOut: body.leftOut } : {}),
+    ...(body.leftOutNutrition != null ? { leftOutNutrition: body.leftOutNutrition } : {}),
   }
 }
 
@@ -143,6 +155,9 @@ export const apiService: CatalogService = {
     })
     if (errors.length) console.warn('Vocabulary from the API has problems', errors)
     return { vocabulary, counts: new Map(Object.entries(body.counts)) }
+  },
+  async loadShelves(signal): Promise<ShelfSummary[]> {
+    return (await getJson<ApiShelves>('/shelves', signal)).shelves
   },
   async searchProducts(filters: FilterState, { limit, offset }, signal) {
     return toPage(await getJson<ApiProductPage>(`/products?${filterParams(filters, limit, offset)}`, signal))

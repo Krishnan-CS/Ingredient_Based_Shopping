@@ -53,6 +53,20 @@ export interface ProductPage {
   nextOffset: number | null
   /** Recommended order only: matching products left out by the profile's hard rules. */
   leftOut?: number
+  /**
+   * With nutrient thresholds: products that pass every other filter but whose labels do not state a filtered
+   * nutrient (in recommended order, among eligible products only).
+   */
+  leftOutNutrition?: number
+}
+
+/** A shop-by shelf with its counts (catalog-api, "Shelves endpoint"). */
+export interface ShelfSummary {
+  id: string
+  name: string
+  products: number
+  /** Of those, products with a complete label. */
+  complete: number
 }
 
 export interface Alternatives {
@@ -75,6 +89,8 @@ export interface CatalogService {
   id: string
   loadVocabulary(signal?: AbortSignal): Promise<CatalogVocabulary>
   searchProducts(filters: FilterState, page: PageRequest, signal?: AbortSignal): Promise<ProductPage>
+  /** The shelves in curated order, with product counts. */
+  loadShelves(signal?: AbortSignal): Promise<ShelfSummary[]>
   /** null when there is no product with this id. With a profile token, the product carries its `fit`. */
   getProduct(id: string, signal?: AbortSignal, token?: string | null): Promise<ProductView | null>
   /**

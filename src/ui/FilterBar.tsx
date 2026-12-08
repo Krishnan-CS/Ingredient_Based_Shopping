@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { addTerm, clearAll, hasFilters, listOf, removeTerm } from '../domain/filters'
-import type { FilterList, FilterState } from '../domain/types'
+import { addTerm, clearAll, hasFilters, listOf, removeTerm, setBound, setShelf } from '../domain/filters'
+import { shelfLabel } from '../domain/shelves'
+import type { FilterList, FilterState, NutrientBound } from '../domain/types'
 import { useCatalog } from './catalogContext'
 import { IngredientCombobox } from './IngredientCombobox'
+import { chipLabel, NUTRIENT_ORDER } from './nutrients'
 
 interface Props {
   filters: FilterState
@@ -50,8 +52,22 @@ function ChipLists({ filters, setFilters }: Props) {
   const { vocabulary } = useCatalog()
   if (!hasFilters(filters)) return null
 
+  const bounds = NUTRIENT_ORDER.filter((b) => filters.nutrients?.[b] !== undefined)
   return (
     <div className="chips">
+      {filters.shelf && (
+        <div className="chip-group">
+          <h2 className="chip-heading">Shelf</h2>
+          <ul className="chip-list">
+            <RemovableChip
+              className="chip-shelf"
+              name={shelfLabel(filters.shelf)}
+              removeLabel={`Remove shelf ${shelfLabel(filters.shelf)}`}
+              onRemove={() => setFilters(setShelf(filters, undefined))}
+            />
+          </ul>
+        </div>
+      )}
       {(['include', 'exclude'] as const).map(
         (list) =>
           filters[list].length > 0 && (
@@ -81,9 +97,49 @@ function ChipLists({ filters, setFilters }: Props) {
             </div>
           ),
       )}
+      {bounds.length > 0 && (
+        <div className="chip-group">
+          <h2 className="chip-heading">Nutrition</h2>
+          <ul className="chip-list">
+            {bounds.map((b: NutrientBound) => {
+              const label = chipLabel(b, filters.nutrients![b]!)
+              return (
+                <RemovableChip
+                  key={b}
+                  className="chip-nutrient"
+                  name={label}
+                  removeLabel={`Remove ${label}`}
+                  onRemove={() => setFilters(setBound(filters, b, undefined))}
+                />
+              )
+            })}
+          </ul>
+        </div>
+      )}
       <button type="button" className="clear-all" onClick={() => setFilters(clearAll(filters))}>
         Clear all
       </button>
     </div>
+  )
+}
+
+function RemovableChip({
+  className,
+  name,
+  removeLabel,
+  onRemove,
+}: {
+  className: string
+  name: string
+  removeLabel: string
+  onRemove: () => void
+}) {
+  return (
+    <li className={`chip ${className}`}>
+      <span className="chip-name">{name}</span>
+      <button type="button" className="chip-remove" aria-label={removeLabel} onClick={onRemove}>
+        <span aria-hidden="true">×</span>
+      </button>
+    </li>
   )
 }
