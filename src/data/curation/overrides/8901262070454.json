@@ -1,0 +1,31 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Dark Chocolate",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Cocoa Solids"
+    },
+    {
+      "text": "Cocoa Butter"
+    },
+    {
+      "text": "Permitted Emulsifiers (E322, E476)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "Artificial Flavouring Substances (Cocoa, Vanilla)",
+      "contains": [
+        {
+          "text": "Cocoa"
+        },
+        {
+          "text": "Vanilla"
+        }
+      ]
+    }
+  ]
+}

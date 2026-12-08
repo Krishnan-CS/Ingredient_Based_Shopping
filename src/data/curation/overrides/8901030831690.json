@@ -1,0 +1,65 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Mixed Fruit Jam",
+  "brand": "Kissan",
+  "category": "Spreads",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Mixed Fruit Pulp Blend - 60% (Papaya Pulp, Pear Pulp, Apple Juice, Banana Pulp, Pineapple Juice, Orange Juice, Mango Pulp, Grape Juice)",
+      "contains": [
+        {
+          "text": "Papaya Pulp"
+        },
+        {
+          "text": "Pear Pulp"
+        },
+        {
+          "text": "Apple Juice"
+        },
+        {
+          "text": "Banana Pulp"
+        },
+        {
+          "text": "Pineapple Juice"
+        },
+        {
+          "text": "Orange Juice"
+        },
+        {
+          "text": "Mango Pulp"
+        },
+        {
+          "text": "Grape Juice"
+        }
+      ]
+    },
+    {
+      "text": "Acidity Regulator E330",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Thickener E440",
+      "id": "thickener"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Vitamins & Mineral"
+    },
+    {
+      "text": "Preservative-E202",
+      "id": "preservative"
+    },
+    {
+      "text": "Natural Flavouring Substances"
+    },
+    {
+      "text": "Food Colour-E122",
+      "id": "colour"
+    }
+  ]
+}

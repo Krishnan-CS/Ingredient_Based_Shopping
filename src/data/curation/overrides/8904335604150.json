@@ -1,0 +1,102 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Millet Muesli",
+  "category": "Breakfast cereals",
+  "ingredients": [
+    {
+      "text": "Whole Grains 58.0% (Millets 26.0% (Ragi 16%, Jowar 10%), Rolled Oats 22%, Brown Rice Flakes)",
+      "id": "cereal-mix",
+      "contains": [
+        {
+          "text": "Millets 26.0% (Ragi 16%, Jowar 10%)",
+          "id": "millet",
+          "contains": [
+            {
+              "text": "Ragi 16%"
+            },
+            {
+              "text": "Jowar 10%"
+            }
+          ]
+        },
+        {
+          "text": "Rolled Oats 22%"
+        },
+        {
+          "text": "Brown Rice Flakes"
+        }
+      ]
+    },
+    {
+      "text": "Corn Flakes (Corn Grits, Unrefined Sugar, Iodized Salt, Malt Extract, Soy Lecithin)",
+      "contains": [
+        {
+          "text": "Corn Grits"
+        },
+        {
+          "text": "Unrefined Sugar"
+        },
+        {
+          "text": "Iodized Salt"
+        },
+        {
+          "text": "Malt Extract"
+        },
+        {
+          "text": "Soy Lecithin"
+        }
+      ]
+    },
+    {
+      "text": "Nuts & Seeds 9.5% (Flax, Pumpkin, Almond)",
+      "contains": [
+        {
+          "text": "Flax"
+        },
+        {
+          "text": "Pumpkin"
+        },
+        {
+          "text": "Almond"
+        }
+      ]
+    },
+    {
+      "text": "Rice Crispy"
+    },
+    {
+      "text": "Dehydrated Fruits 4.8% (Raisins, Cranberry)",
+      "contains": [
+        {
+          "text": "Raisins"
+        },
+        {
+          "text": "Cranberry"
+        }
+      ]
+    },
+    {
+      "text": "Jaggery Syrup"
+    },
+    {
+      "text": "Honey"
+    },
+    {
+      "text": "Rice Bran Oil"
+    },
+    {
+      "text": "Natural Flavors (Almond, Rosemary Extract)",
+      "contains": [
+        {
+          "text": "Almond"
+        },
+        {
+          "text": "Rosemary Extract"
+        }
+      ]
+    },
+    {
+      "text": "Himalayan Pink Salt"
+    }
+  ]
+}

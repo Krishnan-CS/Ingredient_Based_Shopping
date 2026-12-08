@@ -238,11 +238,12 @@ describe('nutrition table', () => {
 })
 
 describe('footer', () => {
-  it('shows the sample-data disclaimer and credits Open Food Facts', async () => {
-    await renderAt('#/')
+  it.each(['#/', '#/p/oat-plain', '#/preferences'])('shows the crowdsourced-data disclaimer and credits Open Food Facts on %s', async (hash) => {
+    await renderAt(hash)
     const footer = screen.getByRole('contentinfo')
-    expect(footer).toHaveTextContent(/Sample data/)
+    expect(footer).toHaveTextContent('Product data is crowdsourced from Open Food Facts and may be incomplete or out of date.')
+    expect(footer).toHaveTextContent('Always check the pack')
     expect(within(footer).getByRole('link', { name: 'Open Food Facts' })).toHaveAttribute('href', 'https://world.openfoodfacts.org')
-    expect(within(footer).getByRole('link', { name: /ODbL/ })).toBeInTheDocument()
+    expect(within(footer).getByRole('link', { name: /ODbL/ })).toHaveAttribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/')
   })
 })

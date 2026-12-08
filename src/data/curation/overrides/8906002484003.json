@@ -1,0 +1,83 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Milk Solids"
+    },
+    {
+      "text": "Cocoa Butter"
+    },
+    {
+      "text": "Cocoa Solids"
+    },
+    {
+      "text": "Edible vegetable fats < 5% (Sal fat, Palm oil)",
+      "contains": [
+        {
+          "text": "Sal fat"
+        },
+        {
+          "text": "Palm oil"
+        }
+      ]
+    },
+    {
+      "text": "Dextrose"
+    },
+    {
+      "text": "Emulsifier (E322)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "Liquid Glucose"
+    },
+    {
+      "text": "Peanuts (14%)"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Hydrogenated vegetable oil (Palm oil)",
+      "contains": [
+        {
+          "text": "Palm oil"
+        }
+      ]
+    },
+    {
+      "text": "Milk Solids"
+    },
+    {
+      "text": "Iodized Salt"
+    },
+    {
+      "text": "Cocoa Butter"
+    },
+    {
+      "text": "Cocoa Solids"
+    },
+    {
+      "text": "Edible vegetable fats < 5% (Sal fat, Palm oil)",
+      "contains": [
+        {
+          "text": "Sal fat"
+        },
+        {
+          "text": "Palm oil"
+        }
+      ]
+    },
+    {
+      "text": "Dextrose"
+    },
+    {
+      "text": "Emulsifier (E322)",
+      "id": "emulsifier"
+    }
+  ]
+}

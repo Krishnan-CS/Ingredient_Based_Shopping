@@ -1,0 +1,36 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Sauces",
+  "ingredients": [
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Tomato Paste (28%)"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Iodised Salt Acidity Regulator-E260",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Stabilizers-E1422, E415",
+      "id": "stabiliser"
+    },
+    {
+      "text": "Preservative-E211",
+      "id": "preservative"
+    },
+    {
+      "text": "Onion Powder"
+    },
+    {
+      "text": "Garlic Powder"
+    },
+    {
+      "text": "Spices And Condiments"
+    }
+  ]
+}

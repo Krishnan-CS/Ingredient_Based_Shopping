@@ -1,0 +1,152 @@
+{
+  "products": [
+    {
+      "id": "complete-palm",
+      "labelStatus": "complete",
+      "composition": [
+        "palm-oil",
+        "palm-oil-group",
+        "sugar",
+        "added-sugars"
+      ],
+      "textHits": []
+    },
+    {
+      "id": "complete-oats",
+      "labelStatus": "complete",
+      "composition": [
+        "oats",
+        "whole-grains",
+        "sugar",
+        "added-sugars"
+      ],
+      "textHits": []
+    },
+    {
+      "id": "partial-sugar",
+      "labelStatus": "partial",
+      "composition": [
+        "sugar",
+        "added-sugars"
+      ],
+      "textHits": []
+    },
+    {
+      "id": "partial-palm-text",
+      "labelStatus": "partial",
+      "composition": [
+        "potato",
+        "root-vegetables"
+      ],
+      "textHits": [
+        "palm-oil",
+        "palm-oil-group"
+      ]
+    },
+    {
+      "id": "missing",
+      "labelStatus": "missing",
+      "composition": [],
+      "textHits": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "no filters list every label status",
+      "include": [],
+      "exclude": [],
+      "completeOnly": false,
+      "expected": [
+        "complete-palm",
+        "complete-oats",
+        "partial-sugar",
+        "partial-palm-text",
+        "missing"
+      ]
+    },
+    {
+      "name": "missing label never matches an exclude",
+      "include": [],
+      "exclude": [
+        "milk-and-dairy"
+      ],
+      "completeOnly": false,
+      "expected": [
+        "complete-palm",
+        "complete-oats",
+        "partial-sugar",
+        "partial-palm-text"
+      ]
+    },
+    {
+      "name": "partial label passes an exclude of something it does not contain",
+      "include": [],
+      "exclude": [
+        "palm-oil"
+      ],
+      "completeOnly": false,
+      "expected": [
+        "complete-oats",
+        "partial-sugar"
+      ]
+    },
+    {
+      "name": "excluded name in unrecognised text fails the product",
+      "include": [],
+      "exclude": [
+        "palm-oil-group"
+      ],
+      "completeOnly": false,
+      "expected": [
+        "complete-oats",
+        "partial-sugar"
+      ]
+    },
+    {
+      "name": "include uses recognised ingredients only",
+      "include": [
+        "palm-oil"
+      ],
+      "exclude": [],
+      "completeOnly": false,
+      "expected": [
+        "complete-palm"
+      ]
+    },
+    {
+      "name": "include and exclude combined",
+      "include": [
+        "added-sugars"
+      ],
+      "exclude": [
+        "palm-oil"
+      ],
+      "completeOnly": false,
+      "expected": [
+        "complete-oats",
+        "partial-sugar"
+      ]
+    },
+    {
+      "name": "only fully recognised labels",
+      "include": [],
+      "exclude": [
+        "palm-oil"
+      ],
+      "completeOnly": true,
+      "expected": [
+        "complete-oats"
+      ]
+    },
+    {
+      "name": "only fully recognised labels without other filters",
+      "include": [],
+      "exclude": [],
+      "completeOnly": true,
+      "expected": [
+        "complete-palm",
+        "complete-oats"
+      ]
+    }
+  ]
+}

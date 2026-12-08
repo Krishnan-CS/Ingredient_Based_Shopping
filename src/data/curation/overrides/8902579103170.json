@@ -1,0 +1,50 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Frooti Mango Drink",
+  "category": "Beverages",
+  "ingredients": [
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Mango Pulp (11.2%)"
+    },
+    {
+      "text": "ACIDITY REGULATORS [INS 330, INS 331 (iii)]",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Nature - Identical Flavouring Substances (Mango)",
+      "contains": [
+        {
+          "text": "Mango"
+        }
+      ]
+    },
+    {
+      "text": "Stabilizers (Ins 466, Ins 415)",
+      "id": "stabiliser"
+    },
+    {
+      "text": "Preservative (Ins 211)",
+      "id": "preservative"
+    },
+    {
+      "text": "Antioxidant (Ins 300)",
+      "id": "antioxidant"
+    },
+    {
+      "text": "FOOD COLOUR (INS 110) AND ANTIFOAMING AGENT (INS 900a)",
+      "id": "colour",
+      "contains": [
+        {
+          "text": "INS 110) AND ANTIFOAMING AGENT (INS 900a",
+          "id": "antifoaming-agent"
+        }
+      ]
+    }
+  ]
+}

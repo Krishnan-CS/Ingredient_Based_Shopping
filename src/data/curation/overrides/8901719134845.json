@@ -1,0 +1,46 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Parle-G Gluco Biscuits",
+  "category": "Biscuits",
+  "ingredients": [
+    {
+      "text": "Refined Wheat Flour (Maida) 68%",
+      "contains": [
+        {
+          "text": "Maida"
+        }
+      ]
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Refined Palm Oil"
+    },
+    {
+      "text": "Invert Sugar Syrup (Sugar, Citric Acid)",
+      "contains": [
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "Citric Acid"
+        }
+      ]
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "RAISING AGENTS [INS 503(ii), 500(ii)]",
+      "id": "raising-agent"
+    },
+    {
+      "text": "Milk Solids"
+    },
+    {
+      "text": "FLOUR TREATMENT AGENTS [INS 1101(ii)] AND EMULSIFIER OF VEGETABLE ORIGIN [INS 472e] CONTAINS ADDED FLAVOURS (ARTIFICIAL FLAVOURING SUBSTANCE - VANILLA)mm",
+      "id": "emulsifier"
+    }
+  ]
+}

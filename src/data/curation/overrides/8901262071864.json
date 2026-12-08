@@ -1,0 +1,13 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Cocoa solids"
+    },
+    {
+      "text": "emulsifiers (322,476)",
+      "id": "emulsifier"
+    }
+  ]
+}

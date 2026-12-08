@@ -1,0 +1,31 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Sugar Free Chocolate",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Cocoa solids"
+    },
+    {
+      "text": "maltitol"
+    },
+    {
+      "text": "cocoa butter"
+    },
+    {
+      "text": "emulsifiers (322, 476)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "artificial flavouring substances (cocoa, vanilla)",
+      "contains": [
+        {
+          "text": "cocoa"
+        },
+        {
+          "text": "vanilla"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import resolutionCases from '../../shared/test-vectors/resolution.json'
 import compositionCases from '../../shared/test-vectors/composition.json'
 import filterCases from '../../shared/test-vectors/filters.json'
 import validationCases from '../../shared/test-vectors/validation.json'
+import labelFilters from '../../shared/test-vectors/label-filters.json'
+import type { IndexedProduct, LabelStatus } from './types'
 import { normalize, normalizeLabelText } from './normalize'
 import { buildVocabulary, resolveIngredient } from './vocabulary'
 import { validateCatalog } from './catalog'
@@ -61,6 +63,9 @@ describe('shared vectors: validation', () => {
     const messages = buildVocabulary(input).errors.map((e) => e.message)
     for (const fragment of errors) expect(messages.some((m) => m.includes(fragment))).toBe(true)
   })
+  it.each(validationCases.validVocabulary)('$name is valid', ({ vocabulary: input }) => {
+    expect(buildVocabulary(input).errors).toEqual([])
+  })
 })
 
 describe('shared vectors: sample catalog filters (API parity)', async () => {
@@ -70,5 +75,20 @@ describe('shared vectors: sample catalog filters (API parity)', async () => {
   const sampleIndexed = indexProducts(sample.products, sample.vocabulary)
   it.each(sampleFilters)('in=$include ex=$exclude', ({ include, exclude, expected }) => {
     expect(filterProducts(sampleIndexed, { include, exclude }).map((p) => p.id).sort()).toEqual(expected)
+  })
+})
+
+describe('shared vectors: filters on incomplete labels', () => {
+  const products = labelFilters.products.map(
+    (p) =>
+      ({
+        id: p.id,
+        labelStatus: p.labelStatus as LabelStatus,
+        composition: new Set(p.composition),
+        textHits: new Set(p.textHits),
+      }) as unknown as IndexedProduct,
+  )
+  it.each(labelFilters.cases)('$name', ({ include, exclude, completeOnly, expected }) => {
+    expect(filterProducts(products, { include, exclude, completeOnly }).map((p) => p.id)).toEqual(expected)
   })
 })

@@ -1,0 +1,103 @@
+"""Resolve OFF ingredient entries to our vocabulary (design.md, decision 3).
+
+For each entry, in order:
+1. an explicit term id set by a curated override;
+2. our synonyms, on the normalised label text (a compound such as "Spices (chilli, cumin)" also by its head);
+3. the entry's OFF taxonomy id, through the vocabulary's `offIds`;
+4. the OFF taxonomy parents of that id, nearest first, at most `MAX_PARENT_LEVELS` up. A stop-listed parent
+   (a broad concept such as "vegetable oil" or "emulsifier") ends that branch of the walk, so a specific
+   ingredient is never generalised into one of them;
+5. otherwise the entry stays unrecognised, with its text.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import re
+from collections.abc import Iterator, Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Literal
+
+from app.domain.normalize import normalize_label_text
+from app.domain.types import TermId, Vocabulary
+from app.ingest.off_map import OffEntry
+
+MAX_PARENT_LEVELS = 3
+
+Via = Literal["override", "synonym", "taxonomy", "parent"]
+Taxonomy = Mapping[str, Sequence[str]]
+"""OFF taxonomy id → its parent ids."""
+
+_HEAD = re.compile(r"[(\[{:]")
+
+
+@dataclass
+class ResolvedEntry:
+    text: str
+    id: TermId | None
+    """None when unrecognised."""
+    via: Via | None = None
+    off_id: str | None = None
+    contains: list[ResolvedEntry] = field(default_factory=list)
+
+
+def load_taxonomy(path: Path) -> dict[str, list[str]]:
+    """Parents of every taxonomy id, from OFF's ingredients.json (optionally gzipped)."""
+    raw = path.read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return {tid: list(node.get("parents") or ()) for tid, node in json.loads(raw).items()}
+
+
+def _by_text(text: str, has_parts: bool, vocabulary: Vocabulary) -> TermId | None:
+    term = vocabulary.ingredient_lookup.get(normalize_label_text(text))
+    if term is None and has_parts:
+        term = vocabulary.ingredient_lookup.get(normalize_label_text(_HEAD.split(text, maxsplit=1)[0]))
+    return term
+
+
+def _by_parents(off_id: str, vocabulary: Vocabulary, taxonomy: Taxonomy) -> TermId | None:
+    frontier = list(taxonomy.get(off_id, ()))
+    seen = {off_id}
+    for _ in range(MAX_PARENT_LEVELS):
+        upward: list[str] = []
+        for parent in frontier:
+            if parent in seen or parent in vocabulary.off_stop_list:
+                continue
+            seen.add(parent)
+            if parent in vocabulary.off_lookup:
+                return vocabulary.off_lookup[parent]
+            upward.extend(taxonomy.get(parent, ()))
+        frontier = upward
+    return None
+
+
+def resolve_entry(entry: OffEntry, vocabulary: Vocabulary, taxonomy: Taxonomy) -> ResolvedEntry:
+    contains = [resolve_entry(c, vocabulary, taxonomy) for c in entry.contains]
+    term: TermId | None = None
+    via: Via | None = None
+    if entry.explicit_id is not None:
+        found = vocabulary.terms.get(entry.explicit_id)
+        if found is not None and found.kind == "ingredient":
+            term, via = found.id, "override"
+    if term is None and (term := _by_text(entry.text, bool(entry.contains), vocabulary)) is not None:
+        via = "synonym"
+    if term is None and entry.off_id:
+        if (term := vocabulary.off_lookup.get(entry.off_id)) is not None:
+            via = "taxonomy"
+        elif (term := _by_parents(entry.off_id, vocabulary, taxonomy)) is not None:
+            via = "parent"
+    return ResolvedEntry(text=entry.text, id=term, via=via, off_id=entry.off_id, contains=contains)
+
+
+def resolve_entries(entries: Sequence[OffEntry], vocabulary: Vocabulary, taxonomy: Taxonomy) -> list[ResolvedEntry]:
+    return [resolve_entry(e, vocabulary, taxonomy) for e in entries]
+
+
+def walk(entries: Sequence[ResolvedEntry]) -> Iterator[ResolvedEntry]:
+    """Every entry, sub-entries included (depth first, label order)."""
+    for e in entries:
+        yield e
+        yield from walk(e.contains)

@@ -1,0 +1,139 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Korean Noodles",
+  "category": "Instant foods",
+  "ingredients": [
+    {
+      "text": "Noodles",
+      "contains": [
+        {
+          "text": "Refined wheat flour (Maida)",
+          "contains": [
+            {
+              "text": "Maida"
+            }
+          ]
+        },
+        {
+          "text": "Palm oil"
+        },
+        {
+          "text": "Wheat gluten"
+        },
+        {
+          "text": "Iodized salt"
+        },
+        {
+          "text": "Thickeners (508 & 412)",
+          "id": "thickener"
+        },
+        {
+          "text": "Acidity regulators (501(i) & 500 (i))",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "Humectant (451(i))",
+          "id": "humectant"
+        }
+      ]
+    },
+    {
+      "text": "Tastemaker",
+      "contains": [
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "Soya sauce powder (Soya sauce, Maltodextrin, Iodized salt, Color (150c))",
+          "contains": [
+            {
+              "text": "Soya sauce"
+            },
+            {
+              "text": "Maltodextrin"
+            },
+            {
+              "text": "Iodized salt"
+            },
+            {
+              "text": "Color (150c)",
+              "id": "colour"
+            }
+          ]
+        },
+        {
+          "text": "Garlic powder"
+        },
+        {
+          "text": "Red chilli powder (11%)"
+        },
+        {
+          "text": "Thickener (508)",
+          "id": "thickener"
+        },
+        {
+          "text": "Iodized salt"
+        },
+        {
+          "text": "Flavour enhancer (635)",
+          "id": "flavour-enhancer"
+        },
+        {
+          "text": "Natural flavouring substance"
+        },
+        {
+          "text": "Onion powder"
+        },
+        {
+          "text": "Nature identical flavouring substances"
+        },
+        {
+          "text": "Spice extract blend"
+        },
+        {
+          "text": "Palm oil"
+        },
+        {
+          "text": "Curry spice extract blend"
+        },
+        {
+          "text": "Acidity regulator (330)",
+          "id": "acidity-regulator"
+        },
+        {
+          "text": "Black pepper"
+        },
+        {
+          "text": "Cinnamon powder"
+        },
+        {
+          "text": "Star anise powder"
+        },
+        {
+          "text": "Colour (150d)",
+          "id": "colour"
+        },
+        {
+          "text": "Sunflower oil"
+        },
+        {
+          "text": "Rosemary extract"
+        }
+      ]
+    },
+    {
+      "text": "Seasoning Oil",
+      "contains": [
+        {
+          "text": "High oleic sunflower oil"
+        },
+        {
+          "text": "Curry spice extract blend"
+        },
+        {
+          "text": "Spice extract blend"
+        }
+      ]
+    }
+  ]
+}

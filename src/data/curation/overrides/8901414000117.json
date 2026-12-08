@@ -1,0 +1,66 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Bikaneri Bhujia",
+  "brand": "Bikano",
+  "category": "Snacks",
+  "ingredients": [
+    {
+      "text": "Husked Dew Gram Flour (46%)"
+    },
+    {
+      "text": "Edible Vegetable Oil (contains one or more of the following: Palmolein Oil, Cottonseed Oil and Ricebran Oil)",
+      "contains": [
+        {
+          "text": "Palmolein Oil"
+        },
+        {
+          "text": "Cottonseed Oil"
+        },
+        {
+          "text": "Ricebran Oil"
+        }
+      ]
+    },
+    {
+      "text": "Chickpea Flour"
+    },
+    {
+      "text": "Iodized Salt"
+    },
+    {
+      "text": "Mixed Spices (Red Chilly Powder, Black Pepper Powder, Clove Powder, Dry Ginger Powder, Long Pepper Powder, Mace Powder, Fennel Powder, Nutmeg Powder, Cardamom Powder, Asafoetida)",
+      "contains": [
+        {
+          "text": "Red Chilly Powder"
+        },
+        {
+          "text": "Black Pepper Powder"
+        },
+        {
+          "text": "Clove Powder"
+        },
+        {
+          "text": "Dry Ginger Powder"
+        },
+        {
+          "text": "Long Pepper Powder"
+        },
+        {
+          "text": "Mace Powder"
+        },
+        {
+          "text": "Fennel Powder"
+        },
+        {
+          "text": "Nutmeg Powder"
+        },
+        {
+          "text": "Cardamom Powder"
+        },
+        {
+          "text": "Asafoetida"
+        }
+      ]
+    }
+  ]
+}

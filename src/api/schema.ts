@@ -54,6 +54,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/products/{product_id}/alternatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Better choices in the same category for your profile */
+        get: operations["get_alternatives_api_v1_products__product_id__alternatives_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/profiles": {
         parameters: {
             query?: never;
@@ -111,6 +128,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Alternatives */
+        Alternatives: {
+            /** Items */
+            items: components["schemas"]["Product"][];
+            /** Viewedeligible */
+            viewedEligible: boolean;
+            /** Viewedscore */
+            viewedScore: number | null;
+        };
+        /** BrokenRule */
+        BrokenRule: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "label" | "diet" | "avoid-ingredient" | "avoid-text" | "avoid-allergen" | "avoid-trace";
+            /** Termid */
+            termId?: string | null;
+            /** Text */
+            text: string;
+        };
         /** CreatedProfile */
         CreatedProfile: {
             /**
@@ -122,6 +160,39 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** Diets */
+        Diets: {
+            /**
+             * Eggetarian
+             * @enum {string}
+             */
+            eggetarian: "yes" | "no" | "unknown";
+            /**
+             * Jain
+             * @enum {string}
+             */
+            jain: "yes" | "no" | "unknown";
+            /**
+             * Vegan
+             * @enum {string}
+             */
+            vegan: "yes" | "no" | "unknown";
+            /**
+             * Vegetarian
+             * @enum {string}
+             */
+            vegetarian: "yes" | "no" | "unknown";
+        };
+        /**
+         * Fit
+         * @description How the product fits the profile's hard rules (only with a profile that has preferences).
+         */
+        Fit: {
+            /** Brokenrules */
+            brokenRules: components["schemas"]["BrokenRule"][];
+            /** Eligible */
+            eligible: boolean;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -132,7 +203,7 @@ export interface components {
             /** Contains */
             contains: components["schemas"]["IngredientEntry"][];
             /** Id */
-            id: string;
+            id: string | null;
             /** Text */
             text: string;
         };
@@ -218,27 +289,43 @@ export interface components {
         };
         /** Product */
         Product: {
+            /** Allergens */
+            allergens: string[];
             /** Brand */
             brand: string;
             /** Category */
             category: string;
             /** Composition */
             composition: string[];
+            diets: components["schemas"]["Diets"];
+            fit?: components["schemas"]["Fit"] | null;
             /** Gtin */
             gtin: string | null;
             /** Id */
             id: string;
             /** Ingredients */
             ingredients: components["schemas"]["IngredientEntry"][];
+            /**
+             * Labelstatus
+             * @enum {string}
+             */
+            labelStatus: "complete" | "partial" | "missing";
             /** Name */
             name: string;
-            netQuantity: components["schemas"]["NetQuantity"];
+            netQuantity: components["schemas"]["NetQuantity"] | null;
             /** Notes */
             notes: string | null;
+            /** Novagroup */
+            novaGroup: number | null;
             nutrition: components["schemas"]["Nutrition"];
+            /** Nutritioncomplete */
+            nutritionComplete: boolean;
             /** Offers */
             offers: components["schemas"]["Offer"][];
             provenance: components["schemas"]["Provenance"] | null;
+            recommendation?: components["schemas"]["Recommendation"] | null;
+            /** Traces */
+            traces: string[];
         };
         /** ProductPage */
         ProductPage: {
@@ -246,6 +333,8 @@ export interface components {
             ignoredTerms: string[];
             /** Items */
             items: components["schemas"]["Product"][];
+            /** Leftout */
+            leftOut?: number | null;
             /** Limit */
             limit: number;
             /** Nextoffset */
@@ -282,6 +371,38 @@ export interface components {
             source: string;
             /** Url */
             url: string;
+        };
+        /**
+         * Reason
+         * @description One reason a product was recommended or suggested; `text` is ready to show, the rest is for checking.
+         */
+        Reason: {
+            /** Basis */
+            basis?: ("100g" | "100ml") | null;
+            /** Goal */
+            goal?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "diet" | "avoid" | "prefer" | "limit" | "goal-met" | "goal-missed";
+            /** Othervalue */
+            otherValue?: number | null;
+            /** Termid */
+            termId?: string | null;
+            /** Text */
+            text: string;
+            /** Unit */
+            unit?: string | null;
+            /** Value */
+            value?: number | null;
+        };
+        /** Recommendation */
+        Recommendation: {
+            /** Reasons */
+            reasons: components["schemas"]["Reason"][];
+            /** Score */
+            score: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -365,9 +486,13 @@ export interface operations {
                 in?: string | null;
                 /** @description Comma-separated term ids; none may be contained */
                 ex?: string | null;
+                /** @description Only products whose label status is complete (every ingredient recognised) */
+                complete?: boolean;
                 /** @description Page size; at most 100 */
                 limit?: number;
                 offset?: number;
+                /** @description recommended: only products eligible for your profile, by score (needs a profile token) */
+                order?: "name" | "recommended";
             };
             header?: never;
             path?: never;
@@ -413,6 +538,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Product"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_alternatives_api_v1_products__product_id__alternatives_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alternatives"];
                 };
             };
             /** @description Validation Error */

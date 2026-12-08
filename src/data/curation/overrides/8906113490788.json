@@ -1,0 +1,74 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Breakfast cereals",
+  "ingredients": [
+    {
+      "text": "Rolled Oats (35%)"
+    },
+    {
+      "text": "Whole Wheat Flakes (20%)"
+    },
+    {
+      "text": "Millets (16%) [Ragi (9.7%), Jowar (6.3%)]",
+      "id": "millet",
+      "contains": [
+        {
+          "text": "Ragi"
+        },
+        {
+          "text": "Jowar"
+        }
+      ]
+    },
+    {
+      "text": "Refined Sugar"
+    },
+    {
+      "text": "Corn Flakes (5%)"
+    },
+    {
+      "text": "Invert Sugar Syrup"
+    },
+    {
+      "text": "Almond (3%)"
+    },
+    {
+      "text": "Raisins (3%)"
+    },
+    {
+      "text": "Honey (1.3%)"
+    },
+    {
+      "text": "Malt Extract"
+    },
+    {
+      "text": "Wheat Bran"
+    },
+    {
+      "text": "Edible Vegetable Oil (Palmolein)",
+      "contains": [
+        {
+          "text": "Palmolein"
+        }
+      ]
+    },
+    {
+      "text": "Emulsifier (INS 322(i))",
+      "id": "emulsifier"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Anticaking Agent (INS 1700)",
+      "id": "anticaking-agent"
+    },
+    {
+      "text": "Natural Flavour"
+    },
+    {
+      "text": "Antioxidant (INS 320)",
+      "id": "antioxidant"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Snacks",
+  "ingredients": [
+    {
+      "text": "Gram Flour (22%)"
+    },
+    {
+      "text": "Edible Vegetable Oil (Palmolein Oil, Corn Oil)",
+      "contains": [
+        {
+          "text": "Palmolein Oil"
+        },
+        {
+          "text": "Corn Oil"
+        }
+      ]
+    },
+    {
+      "text": "Potato Flakes (13%)"
+    },
+    {
+      "text": "Maize Starch (6%)"
+    },
+    {
+      "text": "Tepary Beans Flour"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Refined Sugar"
+    },
+    {
+      "text": "Spices & Condiments (Chilli, Cumin, Ginger, Turmeric, Clove, Cinnamon Powder)",
+      "contains": [
+        {
+          "text": "Chilli"
+        },
+        {
+          "text": "Cumin"
+        },
+        {
+          "text": "Ginger"
+        },
+        {
+          "text": "Turmeric"
+        },
+        {
+          "text": "Clove"
+        },
+        {
+          "text": "Cinnamon Powder"
+        }
+      ]
+    },
+    {
+      "text": "Onion"
+    },
+    {
+      "text": "Garlic"
+    },
+    {
+      "text": "Dried Mango Powder"
+    },
+    {
+      "text": "Asafoetida"
+    },
+    {
+      "text": "Maltodextrin"
+    },
+    {
+      "text": "Acidity Regulator (INS 330)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Hydrolised Vegetable Protein"
+    },
+    {
+      "text": "Yeast Extract Powder"
+    },
+    {
+      "text": "Mint"
+    },
+    {
+      "text": "Methi Leaf"
+    },
+    {
+      "text": "Flavour Enhancer (INS 627,631)",
+      "id": "flavour-enhancer"
+    },
+    {
+      "text": "Anticaking Agent (INS 551)",
+      "id": "anticaking-agent"
+    }
+  ]
+}

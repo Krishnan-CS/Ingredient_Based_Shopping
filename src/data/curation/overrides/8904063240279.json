@@ -1,0 +1,60 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Snacks",
+  "ingredients": [
+    {
+      "text": "Potatoes"
+    },
+    {
+      "text": "Vegetable Oil"
+    },
+    {
+      "text": "Chickpeas Flour"
+    },
+    {
+      "text": "Tepary Beans Flour"
+    },
+    {
+      "text": "Rice"
+    },
+    {
+      "text": "Potato Starch"
+    },
+    {
+      "text": "Salt"
+    },
+    {
+      "text": "Coriander Powder"
+    },
+    {
+      "text": "Cumin Powder"
+    },
+    {
+      "text": "Mango Powder"
+    },
+    {
+      "text": "Garlic Powder"
+    },
+    {
+      "text": "Onion Powder"
+    },
+    {
+      "text": "Lemon Powder"
+    },
+    {
+      "text": "Red Chilli Powder"
+    },
+    {
+      "text": "Turmeric Powder"
+    },
+    {
+      "text": "Mint Leaves Powder"
+    },
+    {
+      "text": "Citric Acid Powder"
+    },
+    {
+      "text": "Silicon Dioxide"
+    }
+  ]
+}

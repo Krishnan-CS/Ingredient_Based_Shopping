@@ -1,23 +1,31 @@
 import { clearAll } from '../domain/filters'
-import type { FilterState, IndexedProduct } from '../domain/types'
+import type { FilterState } from '../domain/types'
+import { useProfile } from '../profile/profileContext'
+import type { ResultItem } from '../sources/CatalogService'
 import { useCatalog } from './catalogContext'
 import { FilterBar } from './FilterBar'
 import { formatQuantity, priceLabel, productHref } from './format'
 import { LoadError } from './LoadError'
 import { useFilters } from './useFilters'
-import { useProducts } from './useProducts'
+import { useProducts, useResultsOrder, type MoreState } from './useProducts'
+
+/** Reasons shown on a result card in recommended order. */
+const CARD_REASONS = 3
 
 export function ResultsView() {
   const { vocabulary } = useCatalog()
   const { filters, query, setFilters } = useFilters()
-  const { state, retry } = useProducts(filters)
+  const { state, retry, loadMore, more, recommended } = useProducts(filters)
   const nameOf = (id: string) => vocabulary.terms.get(id)?.name ?? id
+
+  const tools = <ResultsTools filters={filters} setFilters={setFilters} />
 
   // The filter bar stays usable while results load or after a failure; the URL keeps the filters.
   if (state.status !== 'ready') {
     return (
       <>
         <FilterBar filters={filters} setFilters={setFilters} />
+        {tools}
         <section className="results" aria-labelledby="results-count" aria-busy={state.status === 'loading'}>
           <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
             {state.status === 'loading' ? 'Loading products…' : 'Products could not be loaded'}
@@ -28,16 +36,25 @@ export function ResultsView() {
     )
   }
 
-  const { items: results, total } = state.data
+  const { items: results, total, nextOffset, leftOut } = state.data
   return (
     <>
       <FilterBar filters={filters} setFilters={setFilters} />
+      {tools}
       <section className="results" aria-labelledby="results-count">
         <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
           {total} {total === 1 ? 'product' : 'products'}
         </p>
-        {results.length === 0 ? (
-          <EmptyState filters={filters} nameOf={nameOf} onClear={() => setFilters(clearAll())} />
+        {recommended && leftOut !== undefined && leftOut > 0 && (
+          <p className="left-out">
+            {leftOut} matching {leftOut === 1 ? 'product was' : 'products were'} left out by your preferences.{' '}
+            <a href="#/preferences">Review your preferences</a>
+          </p>
+        )}
+        {results.length === 0 && recommended && leftOut ? (
+          <p className="empty-title">None of the matching products fit your preferences.</p>
+        ) : results.length === 0 ? (
+          <EmptyState filters={filters} nameOf={nameOf} onClear={() => setFilters(clearAll(filters))} />
         ) : (
           <ul className="result-grid">
             {results.map((p) => (
@@ -47,12 +64,84 @@ export function ResultsView() {
             ))}
           </ul>
         )}
+        {nextOffset !== null && <ShowMore shown={results.length} total={total} state={more} onClick={loadMore} />}
       </section>
     </>
   )
 }
 
-function ProductCard({ product, query, excluded }: { product: IndexedProduct; query: string; excluded: string[] }) {
+/** "Only fully recognised labels", and the order switch (or the invitation to set preferences). */
+function ResultsTools({ filters, setFilters }: { filters: FilterState; setFilters: (next: FilterState) => void }) {
+  const profile = useProfile()
+  const { offered, recommended } = useResultsOrder(filters)
+  return (
+    <div className="results-tools">
+      <label className="choice">
+        <input
+          type="checkbox"
+          checked={filters.completeOnly === true}
+          onChange={(e) => setFilters({ ...filters, completeOnly: e.target.checked || undefined })}
+        />
+        Only fully recognised labels
+      </label>
+      {offered ? (
+        <div className="segmented" role="group" aria-label="Order">
+          <button
+            type="button"
+            className="segment"
+            aria-pressed={!recommended}
+            onClick={() => setFilters({ ...filters, order: undefined })}
+          >
+            A to Z
+          </button>
+          <button
+            type="button"
+            className="segment"
+            aria-pressed={recommended}
+            onClick={() => setFilters({ ...filters, order: 'recommended' })}
+          >
+            Recommended for you
+          </button>
+        </div>
+      ) : (
+        profile.status === 'ready' &&
+        !profile.hasPreferences && (
+          <p className="invitation">
+            <a href="#/preferences">Set your preferences</a> to see products recommended for you.
+          </p>
+        )
+      )}
+    </div>
+  )
+}
+
+function ShowMore({ shown, total, state, onClick }: { shown: number; total: number; state: MoreState; onClick: () => void }) {
+  return (
+    <div className="show-more">
+      <p className="show-more-count">
+        Showing {shown} of {total}
+      </p>
+      <button type="button" className="button" onClick={onClick} disabled={state === 'loading'}>
+        {state === 'loading' ? 'Loading more…' : 'Show more'}
+      </button>
+      {state === 'error' && (
+        <p role="alert" className="show-more-error">
+          More products could not be loaded. Please try again.
+        </p>
+      )}
+    </div>
+  )
+}
+
+function LabelBadge({ status }: { status: ResultItem['labelStatus'] }) {
+  if (status === 'partial') return <span className="badge badge-warn">Some ingredients not recognised</span>
+  if (status === 'missing') return <span className="badge badge-warn">No ingredient list</span>
+  return null
+}
+
+function ProductCard({ product, query, excluded }: { product: ResultItem; query: string; excluded: string[] }) {
+  const reasons = product.recommendation?.reasons.slice(0, CARD_REASONS) ?? []
+  const showBadges = excluded.length > 0 || product.labelStatus !== 'complete'
   return (
     <a className="card" href={productHref(product.id, query)}>
       <span className="card-brand">{product.brand}</span>
@@ -61,11 +150,22 @@ function ProductCard({ product, query, excluded }: { product: IndexedProduct; qu
         <span>{formatQuantity(product.netQuantity)}</span>
         <span className="card-price">{priceLabel(product)}</span>
       </span>
-      {excluded.length > 0 && (
+      {showBadges && (
         <span className="card-badges">
           {excluded.map((name) => (
             <span key={name} className="badge badge-free">
               No {name.toLowerCase()} listed
+            </span>
+          ))}
+          <LabelBadge status={product.labelStatus} />
+        </span>
+      )}
+      {reasons.length > 0 && (
+        <span className="card-reasons">
+          <span className="visually-hidden">Why it is recommended: </span>
+          {reasons.map((r, i) => (
+            <span key={i} className={`reason reason-${r.kind}`}>
+              {r.text}
             </span>
           ))}
         </span>
@@ -82,6 +182,7 @@ function EmptyState({ filters, nameOf, onClear }: { filters: FilterState; nameOf
       <ul className="empty-filters">
         {filters.include.length > 0 && <li>Must contain: {describe(filters.include)}</li>}
         {filters.exclude.length > 0 && <li>Must not contain: {describe(filters.exclude)}</li>}
+        {filters.completeOnly && <li>Only fully recognised labels</li>}
       </ul>
       <button type="button" className="button" onClick={onClear}>
         Clear all filters

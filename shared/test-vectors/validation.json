@@ -447,6 +447,151 @@
       "errors": [
         "\"Palm Oil\""
       ]
+    },
+    {
+      "name": "taxonomy id shared by two ingredients",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "palm-oil",
+            "name": "Palm oil",
+            "offIds": [
+              "en:palm-oil",
+              "en:palm-olein"
+            ]
+          },
+          {
+            "id": "vegetable-oil",
+            "name": "Vegetable oil",
+            "offIds": [
+              "en:palm-olein"
+            ]
+          }
+        ],
+        "groups": []
+      },
+      "errors": [
+        "\"en:palm-olein\" maps to both \"palm-oil\" and \"vegetable-oil\""
+      ]
+    },
+    {
+      "name": "allergen tag shared by two terms",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "milk",
+            "name": "Milk",
+            "offAllergenIds": [
+              "en:milk"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "milk-and-dairy",
+            "name": "Milk and dairy",
+            "members": [
+              "milk"
+            ],
+            "offAllergenIds": [
+              "en:milk"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "\"en:milk\" maps to both \"milk\" and \"milk-and-dairy\""
+      ]
+    },
+    {
+      "name": "taxonomy id on a group",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "ragi",
+            "name": "Ragi"
+          }
+        ],
+        "groups": [
+          {
+            "id": "millets",
+            "name": "Millets",
+            "members": [
+              "ragi"
+            ],
+            "offIds": [
+              "en:millet"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "\"millets\" lists taxonomy ids"
+      ]
+    },
+    {
+      "name": "malformed taxonomy id",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "sugar",
+            "name": "Sugar",
+            "offIds": [
+              "sugar"
+            ]
+          }
+        ],
+        "groups": []
+      },
+      "errors": [
+        "\"sugar\" on \"sugar\""
+      ]
+    }
+  ],
+  "validVocabulary": [
+    {
+      "name": "taxonomy ids and allergen tags",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "palm-oil",
+            "name": "Palm oil",
+            "offIds": [
+              "en:palm-oil",
+              "en:palm-olein"
+            ]
+          },
+          {
+            "id": "milk",
+            "name": "Milk",
+            "offIds": [
+              "en:milk"
+            ]
+          },
+          {
+            "id": "vegetable-oil",
+            "name": "Vegetable oil",
+            "offIds": [
+              "en:vegetable-oil"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "milk-and-dairy",
+            "name": "Milk and dairy",
+            "members": [
+              "milk"
+            ],
+            "offAllergenIds": [
+              "en:milk"
+            ]
+          }
+        ],
+        "offStopList": [
+          "en:vegetable-oil"
+        ]
+      }
     }
   ]
 }

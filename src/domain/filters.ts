@@ -14,8 +14,9 @@ export function removeTerm(state: FilterState, list: FilterList, id: TermId): Fi
   return { ...state, [list]: state[list].filter((t) => t !== id) }
 }
 
-export function clearAll(): FilterState {
-  return { include: [], exclude: [] }
+/** Remove every filter. The chosen order is kept: it is not a filter. */
+export function clearAll(state?: FilterState): FilterState {
+  return state?.order ? { include: [], exclude: [], order: state.order } : { include: [], exclude: [] }
 }
 
 export function hasFilters(state: FilterState): boolean {

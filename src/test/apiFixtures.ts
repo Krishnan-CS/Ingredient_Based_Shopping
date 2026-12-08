@@ -29,4 +29,10 @@ export const apiProduct: ApiProduct = {
   offers: [{ source: 'shop', priceInr: 40, mrpInr: null, url: null, available: null, updatedAt: null }],
   notes: null,
   composition: ['oats'],
+  labelStatus: 'complete',
+  nutritionComplete: true,
+  allergens: [],
+  traces: [],
+  diets: { vegetarian: 'yes', eggetarian: 'yes', vegan: 'yes', jain: 'yes' },
+  novaGroup: null,
 }

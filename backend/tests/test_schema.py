@@ -22,10 +22,18 @@ def test_upgrade_creates_both_schemas(loader_db: Engine) -> None:
         "product",
         "offer",
         "term_count",
+        "product_features",
     }
     assert set(insp.get_table_names(schema="userdata")) == {"profile", "profile_preference", "profile_term"}
     indexes = {ix["name"] for ix in insp.get_indexes("product", schema="catalog")}
-    assert "product_composition_gin" in indexes
+    assert {
+        "product_composition_gin",
+        "product_text_hits_gin",
+        "product_allergens_gin",
+        "product_traces_gin",
+        "product_category",
+        "product_label_status",
+    } <= indexes
 
 
 def test_upgrade_is_idempotent(db_url: str, loader_db: Engine) -> None:
@@ -33,7 +41,33 @@ def test_upgrade_is_idempotent(db_url: str, loader_db: Engine) -> None:
     command.upgrade(alembic_config(db_url), "head")
     assert sorted(inspect(loader_db).get_table_names(schema="catalog")) == before
     with loader_db.connect() as conn:
-        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0003"
+        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0004"
+
+
+def test_india_migration_downgrades_and_upgrades_with_the_sample_loaded(db_url: str, sample_db: Engine) -> None:
+    """0004 can be reverted and re-applied on a database that holds the sample catalog and a profile."""
+    with sample_db.begin() as conn:
+        pid = _new_profile(conn)
+        before = conn.execute(text("SELECT id, name, brand, category FROM catalog.product ORDER BY id")).all()
+    cfg = alembic_config(db_url)
+    try:
+        command.downgrade(cfg, "-1")
+        with sample_db.connect() as conn:
+            assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0003"
+            assert (
+                conn.execute(text("SELECT id, name, brand, category FROM catalog.product ORDER BY id")).all() == before
+            )
+            assert "product_features" not in inspect(sample_db).get_table_names(schema="catalog")
+    finally:
+        command.upgrade(cfg, "head")
+    with sample_db.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM userdata.profile WHERE id = :id"), {"id": pid}).scalar_one() == 1
+        assert len(before) == 35
+
+
+def test_api_role_can_read_product_features(sample_db: Engine, api_db: Engine) -> None:
+    with api_db.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM catalog.product_features")).scalar_one() == 35
 
 
 def _new_profile(conn) -> uuid.UUID:  # type: ignore[no-untyped-def]

@@ -4,7 +4,9 @@ const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR',
 
 export const formatInr = (n: number) => inr.format(n)
 
-export function formatQuantity(q: NetQuantity): string {
+/** "Quantity not stated" when the source's quantity could not be read. */
+export function formatQuantity(q: NetQuantity | undefined): string {
+  if (!q) return 'Quantity not stated'
   if (q.unit === 'pieces') return `${q.value} ${q.value === 1 ? 'piece' : 'pieces'}`
   if (q.value >= 1000) return `${+(q.value / 1000).toFixed(2)} ${q.unit === 'g' ? 'kg' : 'L'}`
   return `${q.value} ${q.unit}`

@@ -1,0 +1,54 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "name": "Mixed Fruit Jam",
+  "category": "Spreads",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Mix Fruit PULP (Papaya Pulp, Guava Pulp, Banana Pulp, Mango Pulp, Pineapple Pulp, Apple Pulp, Orange Juice, Strawberry Pulp)",
+      "contains": [
+        {
+          "text": "Papaya Pulp"
+        },
+        {
+          "text": "Guava Pulp"
+        },
+        {
+          "text": "Banana Pulp"
+        },
+        {
+          "text": "Mango Pulp"
+        },
+        {
+          "text": "Pineapple Pulp"
+        },
+        {
+          "text": "Apple Pulp"
+        },
+        {
+          "text": "Orange Juice"
+        },
+        {
+          "text": "Strawberry Pulp"
+        }
+      ]
+    },
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Acidity Regulator (INS-330)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Thickener (INS-440)",
+      "id": "thickener"
+    },
+    {
+      "text": "Preservative (INS-211)",
+      "id": "preservative"
+    }
+  ]
+}

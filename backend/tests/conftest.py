@@ -69,7 +69,7 @@ def api_db(db_url: str) -> Iterator[Engine]:
 
 TABLES = (
     "userdata.profile_term, userdata.profile_preference, userdata.profile, "
-    "catalog.offer, catalog.product, catalog.term_count, catalog.group_member, "
+    "catalog.offer, catalog.product_features, catalog.product, catalog.term_count, catalog.group_member, "
     "catalog.term_synonym, catalog.term, catalog.catalog_load"
 )
 
@@ -95,6 +95,28 @@ def sample_db(clean_db: Engine) -> Engine:
 @pytest.fixture
 def client(sample_db: Engine, api_db: Engine):  # type: ignore[no-untyped-def]
     """API client connected as ibs_api, with the sample catalog loaded."""
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    with TestClient(create_app(api_db), raise_server_exceptions=False) as c:
+        yield c
+
+
+@pytest.fixture
+def india_db(clean_db: Engine, tmp_path_factory: pytest.TempPathFactory) -> Engine:
+    """Empty tables, then a small India snapshot (tests/test_load_india.py, rows_v1) loaded."""
+    from app.ingest.load import load_build
+
+    from .test_load_india import build_from, rows_v1
+
+    load_build(clean_db, build_from(tmp_path_factory.mktemp("snap"), "2026-12-01", rows_v1()))
+    return clean_db
+
+
+@pytest.fixture
+def india_client(india_db: Engine, api_db: Engine):  # type: ignore[no-untyped-def]
+    """API client with the small India snapshot loaded."""
     from fastapi.testclient import TestClient
 
     from app.main import create_app

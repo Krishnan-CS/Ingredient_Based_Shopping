@@ -1,0 +1,725 @@
+[
+  {
+    "name": "Kurkure (real record)",
+    "product": {
+      "code": "8901491100519",
+      "product_name": "Kurkure",
+      "brands": "Kurkure",
+      "quantity": "78 g",
+      "ingredients_text_en": "Cereal Products (66%) (Rice Meal (43.5%), Corn Meal (23%)), Edible Vegetable Oil (Palmolein),*Seasoning (~Spices and Condiments, lodised Salt, Sugar, Flavour (Natural and Nature Identical Flavouring Substances), Black Salt, Tomato Powder, Acidity Regulators (330, 296, 334), Colour(160c), Maltodextrin) , Gram Meal (0.5%).",
+      "ingredients_text": "Cereal Products (66%) (Rice Meal (43.5%), Corn Meal (23%)), Edible Vegetable Oil (Palmolein),*Seasoning (~Spices and Condiments, lodised Salt, Sugar, Flavour (Natural and Nature Identical Flavouring Substances), Black Salt, Tomato Powder, Acidity Regulators (330, 296, 334), Colour(160c), Maltodextrin) , Gram Meal (0.5%).",
+      "nutriments": {
+        "added-sugars_100g": 0.8,
+        "carbohydrates_100g": 57.7,
+        "energy-kcal_100g": 557,
+        "energy-kj_100g": 2329.8,
+        "energy_100g": 2329.8,
+        "fat_100g": 33.7,
+        "fiber_100g": 0,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0.99,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0.99,
+        "nova-group_100g": 4,
+        "proteins_100g": 6,
+        "salt_100g": 1.99,
+        "saturated-fat_100g": 7.7,
+        "sodium_100g": 0.796,
+        "sugars_100g": 2.2,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Kurkure",
+      "brand": "Kurkure",
+      "netQuantity": {
+        "value": 78,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 557,
+        "proteinG": 6,
+        "carbsG": 57.7,
+        "totalSugarsG": 2.2,
+        "fatG": 33.7,
+        "satFatG": 7.7,
+        "sodiumMg": 796,
+        "addedSugarsG": 0.8,
+        "transFatG": 0.1,
+        "fibreG": 0
+      }
+    }
+  },
+  {
+    "name": "real record 8901030897542",
+    "product": {
+      "code": "8901030897542",
+      "product_name": "kissan fresh tomato",
+      "brands": "Kissan",
+      "quantity": "90g",
+      "ingredients_text_en": "water, tomato paste (28%), sugar, iodised salt, acidity regulator-E260, stabilizers - E1422, E415, Preservetive - E211, Onion power, garlic powder, spices and condiments.",
+      "ingredients_text": "water, tomato paste (28%), sugar, iodised salt, acidity regulator-E260, stabilizers - E1422, E415, Preservetive - E211, Onion power, garlic powder, spices and condiments.",
+      "nutriments": {
+        "added-sugars_100g": 26,
+        "carbohydrates_100g": 31,
+        "cholesterol_100g": 0,
+        "energy-kcal_100g": 133,
+        "energy-kj_100g": 557,
+        "energy_100g": 557,
+        "fat_100g": 0.4,
+        "fiber_100g": 0.6,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 28.63,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 28.63,
+        "nova-group_100g": 4,
+        "proteins_100g": 1.1,
+        "salt_100g": 2.37,
+        "saturated-fat_100g": 0.03,
+        "sodium_100g": 0.948,
+        "sugars_100g": 29.2,
+        "trans-fat_100g": 0
+      }
+    },
+    "expected": {
+      "name": "kissan fresh tomato",
+      "brand": "Kissan",
+      "netQuantity": {
+        "value": 90,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 133,
+        "proteinG": 1.1,
+        "carbsG": 31,
+        "totalSugarsG": 29.2,
+        "fatG": 0.4,
+        "satFatG": 0.03,
+        "sodiumMg": 948,
+        "addedSugarsG": 26,
+        "transFatG": 0,
+        "fibreG": 0.6,
+        "cholesterolMg": 0
+      }
+    }
+  },
+  {
+    "name": "real record 8901058005233",
+    "product": {
+      "code": "8901058005233",
+      "product_name": "Kitkat mini chocolate coated wafer",
+      "brands": "KitKat, Nestle nutrition",
+      "quantity": "11.9g",
+      "ingredients_text_en": "Sugar, Milk Solids. Fractionated vegetable Fat, Hydrogenated Vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent, Artificial flavouring substance (vanilla), Iodised salt, Flour treatment agent (516) and Nature Identical flavoring substance",
+      "ingredients_text": "Sugar, Milk Solids. Fractionated vegetable Fat, Hydrogenated Vegetable fats, Refined Wheat flour (Maida), Cocoa solids (4.5%), Emulsifier (Soya lecithin), Yeast, Raising agent, Artificial flavouring substance (vanilla), Iodised salt, Flour treatment agent (516) and Nature Identical flavoring substance",
+      "nutriments": {
+        "added-sugars_100g": 28.9,
+        "alcohol_100g": 0,
+        "carbohydrates_100g": 47.4,
+        "energy-kcal_100g": 438,
+        "energy-kj_100g": 1834,
+        "energy_100g": 1834,
+        "fat_100g": 24.8,
+        "fiber_100g": 0,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 4,
+        "proteins_100g": 6.4,
+        "salt_100g": 0.2435,
+        "saturated-fat_100g": 24.5,
+        "sodium_100g": 0.0974,
+        "sugars_100g": 35.1,
+        "trans-fat_100g": 0.04
+      }
+    },
+    "expected": {
+      "name": "Kitkat mini chocolate coated wafer",
+      "brand": "KitKat",
+      "netQuantity": {
+        "value": 11.9,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 438,
+        "proteinG": 6.4,
+        "carbsG": 47.4,
+        "totalSugarsG": 35.1,
+        "fatG": 24.8,
+        "satFatG": 24.5,
+        "sodiumMg": 97,
+        "addedSugarsG": 28.9,
+        "transFatG": 0.04,
+        "fibreG": 0
+      }
+    }
+  },
+  {
+    "name": "real record 8901262070454 (no fibre)",
+    "product": {
+      "code": "8901262070454",
+      "product_name": "Amul Dark Chocolate",
+      "brands": "Amul",
+      "quantity": "40g",
+      "ingredients_text_en": "SUGAR, COCOA SOLIDS, COCOA BUTTER, PERMITTED EMULSIFIERS (E322, E476), ARTIFICIAL FLAVOURING SUBSTANCES (COCOA, VANILLA)",
+      "ingredients_text": "SUGAR, COCOA SOLIDS, COCOA BUTTER, PERMITTED EMULSIFIERS (E322, E476), ARTIFICIAL FLAVOURING SUBSTANCES (COCOA, VANILLA)",
+      "nutriments": {
+        "added-sugars_100g": 43,
+        "carbohydrates_100g": 51.4,
+        "energy-kcal_100g": 521,
+        "energy-kj_100g": 2207.3,
+        "energy_100g": 2207.3,
+        "fat_100g": 33.1,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 4,
+        "proteins_100g": 6.4,
+        "salt_100g": 0.095,
+        "saturated-fat_100g": 18.6,
+        "sodium_100g": 0.038,
+        "sugars_100g": 42,
+        "trans-fat_100g": 0
+      }
+    },
+    "expected": {
+      "name": "Amul Dark Chocolate",
+      "brand": "Amul",
+      "netQuantity": {
+        "value": 40,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 521,
+        "proteinG": 6.4,
+        "carbsG": 51.4,
+        "totalSugarsG": 42,
+        "fatG": 33.1,
+        "satFatG": 18.6,
+        "sodiumMg": 38,
+        "addedSugarsG": 43,
+        "transFatG": 0
+      }
+    }
+  },
+  {
+    "name": "real record 8906010500016",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "sold by volume: 100 ml basis",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "250 ml",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 250,
+        "unit": "ml"
+      },
+      "nutrition": {
+        "basis": "100ml",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "sodium 0.4 g per 100 g is 400 mg",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 1,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.4,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 400,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "sodium from salt",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 1.25,
+        "saturated-fat_100g": 15.7,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 500,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "energy from kJ only",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kj_100g": 2092,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 500,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "quantity in kg",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "1.5 kg",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 1500,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "quantity from product_quantity",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Balaji Wafers",
+      "quantity": "70",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      },
+      "product_quantity": 70,
+      "product_quantity_unit": "g"
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 70,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "English name preferred",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "मैगी",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      },
+      "product_name_en": "Maggi Noodles"
+    },
+    "expected": {
+      "name": "Maggi Noodles",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "main-language name when no English",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "मैगी मसाला",
+      "brands": "Balaji Wafers",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      },
+      "product_name_en": ""
+    },
+    "expected": {
+      "name": "मैगी मसाला",
+      "brand": "Balaji Wafers",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  },
+  {
+    "name": "first brand, entities decoded",
+    "product": {
+      "code": "8906010500016",
+      "product_name": "Simply Salted",
+      "brands": "Tata Consumer Products &amp; Co, Tata",
+      "quantity": "30 g",
+      "ingredients_text_en": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "ingredients_text": "Potato (89%), Edible Vegetable Oil (Palmolein), Iodized Salt (0.4%).",
+      "nutriments": {
+        "added-sugars_100g": 0,
+        "carbohydrates_100g": 53.4,
+        "cholesterol_100g": 0.001,
+        "energy-kcal_100g": 554,
+        "energy-kj_100g": 2313.6,
+        "energy_100g": 2313.6,
+        "fat_100g": 32.9,
+        "fiber_100g": 7.2,
+        "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+        "fruits-vegetables-nuts-estimate-from-ingredients_100g": 0,
+        "nova-group_100g": 3,
+        "proteins_100g": 7.7,
+        "salt_100g": 0.9625,
+        "saturated-fat_100g": 15.7,
+        "sodium_100g": 0.385,
+        "sugars_100g": 0.8,
+        "trans-fat_100g": 0.1
+      }
+    },
+    "expected": {
+      "name": "Simply Salted",
+      "brand": "Tata Consumer Products & Co",
+      "netQuantity": {
+        "value": 30,
+        "unit": "g"
+      },
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 554,
+        "proteinG": 7.7,
+        "carbsG": 53.4,
+        "totalSugarsG": 0.8,
+        "fatG": 32.9,
+        "satFatG": 15.7,
+        "sodiumMg": 385,
+        "addedSugarsG": 0,
+        "transFatG": 0.1,
+        "fibreG": 7.2,
+        "cholesterolMg": 1
+      }
+    }
+  }
+]

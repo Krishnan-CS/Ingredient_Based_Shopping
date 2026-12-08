@@ -1,0 +1,81 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "brand": "Ching's",
+  "category": "Sauces",
+  "ingredients": [
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Sunflower Oil"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Iodised Salt"
+    },
+    {
+      "text": "Chilli"
+    },
+    {
+      "text": "Corn Starch"
+    },
+    {
+      "text": "Garlic"
+    },
+    {
+      "text": "Onion"
+    },
+    {
+      "text": "Ginger"
+    },
+    {
+      "text": "Thickener (INS 1422)",
+      "id": "thickener"
+    },
+    {
+      "text": "Flavour Enhancer (INS 635)",
+      "id": "flavour-enhancer"
+    },
+    {
+      "text": "Acidity Regulator (INS 260)",
+      "id": "acidity-regulator"
+    },
+    {
+      "text": "Spices (White Pepper, Schezwan Pepper)",
+      "contains": [
+        {
+          "text": "White Pepper"
+        },
+        {
+          "text": "Schezwan Pepper"
+        }
+      ]
+    },
+    {
+      "text": "Preservatives (INS 202, INS 211)",
+      "id": "preservative"
+    },
+    {
+      "text": "Celery"
+    },
+    {
+      "text": "Soy Sauce Powder (Soybean, Wheat, Salt)",
+      "contains": [
+        {
+          "text": "Soybean"
+        },
+        {
+          "text": "Wheat"
+        },
+        {
+          "text": "Salt"
+        }
+      ]
+    },
+    {
+      "text": "Natural Flavouring Substances"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Chocolates",
+  "ingredients": [
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "hydrogenated edible vegetable oil (palm kernel oil)",
+      "contains": [
+        {
+          "text": "palm kernel oil"
+        }
+      ]
+    },
+    {
+      "text": "milk solids"
+    },
+    {
+      "text": "cocoa solids"
+    },
+    {
+      "text": "emulsifiers (492, 322)",
+      "id": "emulsifier"
+    },
+    {
+      "text": "artificial flavouring substances (cocoa, vanilla)",
+      "contains": [
+        {
+          "text": "cocoa"
+        },
+        {
+          "text": "vanilla"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$comment": "Curated sample product (src/data/products.json). Regenerate: python -m app.ingest.sample_overrides",
+  "category": "Sauces",
+  "ingredients": [
+    {
+      "text": "Refined Soybean Oil (Fortified with Vitamin A & D)",
+      "id": "soybean-oil",
+      "contains": [
+        {
+          "text": "Fortified with Vitamin A & D",
+          "id": "vitamins"
+        }
+      ]
+    },
+    {
+      "text": "Water"
+    },
+    {
+      "text": "Sugar"
+    },
+    {
+      "text": "Thickeners-E 1442, E 1450",
+      "id": "thickener"
+    },
+    {
+      "text": "Natural Vinegar"
+    },
+    {
+      "text": "iodised Salt"
+    },
+    {
+      "text": "Spices & Condiments"
+    },
+    {
+      "text": "Lemon Juice Concentrate"
+    },
+    {
+      "text": "Preservative-E 202",
+      "id": "preservative"
+    },
+    {
+      "text": "Nature Identical and Natural Flavouring Substances"
+    },
+    {
+      "text": "Sequestrant-E 385",
+      "id": "sequestrant"
+    }
+  ]
+}

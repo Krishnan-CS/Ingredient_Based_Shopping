@@ -10,6 +10,7 @@ from .normalize import normalize
 from .types import CatalogError, Term, TermId, Vocabulary
 
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_OFF_ID = re.compile(r"^[a-z]{2,3}:\S+$")
 
 
 def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogError]]:
@@ -26,7 +27,16 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
         terms[term.id] = term
 
     for i in data.get("ingredients", []):
-        add(Term(id=i["id"], name=i["name"], kind="ingredient", synonyms=tuple(i.get("synonyms") or ())))
+        add(
+            Term(
+                id=i["id"],
+                name=i["name"],
+                kind="ingredient",
+                synonyms=tuple(i.get("synonyms") or ()),
+                off_ids=tuple(i.get("offIds") or ()),
+                off_allergen_ids=tuple(i.get("offAllergenIds") or ()),
+            )
+        )
     for g in data.get("groups", []):
         add(
             Term(
@@ -36,8 +46,11 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
                 synonyms=tuple(g.get("synonyms") or ()),
                 members=tuple(g["members"]),
                 rationale=g.get("rationale"),
+                off_allergen_ids=tuple(g.get("offAllergenIds") or ()),
             )
         )
+        if g.get("offIds"):
+            errors.append(CatalogError(f'Group "{g["id"]}" lists taxonomy ids; only ingredients may'))
 
     owner: dict[str, TermId] = {}
     ingredient_lookup: dict[str, TermId] = {}
@@ -67,7 +80,36 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
                 continue
             groups_of.setdefault(m, []).append(term.id)
 
-    return Vocabulary(terms=terms, ingredient_lookup=ingredient_lookup, groups_of=groups_of), errors
+    # Every OFF taxonomy id and allergen tag must point to exactly one term.
+    off_lookup: dict[str, TermId] = {}
+    off_allergen_lookup: dict[str, TermId] = {}
+    for term in terms.values():
+        for lookup, ids, label in (
+            (off_lookup, term.off_ids, "Taxonomy id"),
+            (off_allergen_lookup, term.off_allergen_ids, "Allergen tag"),
+        ):
+            for off_id in ids:
+                if not _OFF_ID.match(off_id):
+                    errors.append(CatalogError(f'{label} "{off_id}" on "{term.id}" is not of the form "en:name"'))
+                    continue
+                existing = lookup.get(off_id)
+                if existing is not None and existing != term.id:
+                    errors.append(CatalogError(f'{label} "{off_id}" maps to both "{existing}" and "{term.id}"'))
+                    continue
+                lookup[off_id] = term.id
+
+    # The stop list only limits the parent walk; a stop-listed id may still be mapped directly.
+    stop_list = frozenset(data.get("offStopList") or ())
+
+    vocabulary = Vocabulary(
+        terms=terms,
+        ingredient_lookup=ingredient_lookup,
+        groups_of=groups_of,
+        off_lookup=off_lookup,
+        off_allergen_lookup=off_allergen_lookup,
+        off_stop_list=stop_list,
+    )
+    return vocabulary, errors
 
 
 def resolve_ingredient(vocabulary: Vocabulary, name: str) -> TermId | None:

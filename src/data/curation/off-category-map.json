@@ -1,0 +1,677 @@
+{
+  "$comment": "Open Food Facts category tag -> app category. When a product has several mapped tags, the highest priority wins (10 = broad family, 20 = type, 30 = specific type); ties go to the tag listed last by OFF (the more specific one). Unmapped products get \"Other\". Edit, then reload the catalog.",
+  "categories": {
+    "en:almonds": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:appetizers": {
+      "category": "Snacks",
+      "priority": 10
+    },
+    "en:baby-cereals": {
+      "category": "Baby foods",
+      "priority": 30
+    },
+    "en:baby-foods": {
+      "category": "Baby foods",
+      "priority": 30
+    },
+    "en:baby-milks": {
+      "category": "Baby foods",
+      "priority": 30
+    },
+    "en:basmati-rices": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:beans": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:beverages": {
+      "category": "Beverages",
+      "priority": 10
+    },
+    "en:bhujia": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:biscuits": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:biscuits-and-cakes": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:breads": {
+      "category": "Breads",
+      "priority": 30
+    },
+    "en:breakfast-cereals": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:buns": {
+      "category": "Breads",
+      "priority": 30
+    },
+    "en:butters": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:cakes": {
+      "category": "Cakes and pastries",
+      "priority": 30
+    },
+    "en:candies": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:canned-fishes": {
+      "category": "Meat and fish",
+      "priority": 20
+    },
+    "en:carbonated-drinks": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:cashew-nuts": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:cereal-grains": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:cereals-and-their-products": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:cheeses": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:chewing-gum": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:chickpeas": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:chips-and-fries": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:chocolate-bars": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:chocolate-candies": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:chocolates": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:chutneys": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:cocoa-and-chocolate-powders": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:cocoa-and-hazelnuts-spreads": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:coconut-oils": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:coffees": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:condiments": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:confectioneries": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:cookies": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:corn-chips": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:cornflakes": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:crackers": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:crackers-biscuits": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:cream-biscuits": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:creams": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:crisps": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:dairies": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:dairy-desserts": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:dark-chocolates": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:dates": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:digestive-biscuits": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:dips": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:dried-fruits": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:dried-lentils": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:energy-drinks": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:extruded-snacks": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:fats": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:filled-chocolates": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:fishes": {
+      "category": "Meat and fish",
+      "priority": 20
+    },
+    "en:flatbreads": {
+      "category": "Breads",
+      "priority": 30
+    },
+    "en:flavoured-milks": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:flours": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:frozen-foods": {
+      "category": "Frozen foods",
+      "priority": 20
+    },
+    "en:frozen-snacks": {
+      "category": "Frozen foods",
+      "priority": 20
+    },
+    "en:frozen-vegetables": {
+      "category": "Frozen foods",
+      "priority": 20
+    },
+    "en:fruit-based-beverages": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:fruit-juices": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:fruit-preserves": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:ghee": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:granola": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:gummies": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:hazelnut-spreads": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:herbs": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:honeys": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:ice-creams": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:iced-teas": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:indian-pickles": {
+      "category": "Pickles",
+      "priority": 30
+    },
+    "en:indian-snacks": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:indian-sweets": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:instant-coffees": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:instant-meals": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:instant-mixes": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:instant-noodles": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:instant-soups": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:jams": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:juices-and-nectars": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:ketchup": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:legumes": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:lentils": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:lollipops": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:malt-drinks": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:margarines": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:masalas": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:mayonnaises": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:meals": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:meats": {
+      "category": "Meat and fish",
+      "priority": 20
+    },
+    "en:milk-chocolates": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:milk-drinks": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:milks": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:millets": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:mithai": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:mixed-nuts": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:mueslis": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:muffins": {
+      "category": "Cakes and pastries",
+      "priority": 30
+    },
+    "en:mustard-oils": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:nachos": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:namkeen": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:noodles": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:nut-butters": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:nuts": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:nuts-and-their-products": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:oat-flakes": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:olive-oils": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:paneer": {
+      "category": "Dairy",
+      "priority": 20
+    },
+    "en:pastas": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:pastries": {
+      "category": "Cakes and pastries",
+      "priority": 30
+    },
+    "en:pav": {
+      "category": "Breads",
+      "priority": 30
+    },
+    "en:peanut-butters": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:pickled-vegetables": {
+      "category": "Pickles",
+      "priority": 30
+    },
+    "en:pickles": {
+      "category": "Pickles",
+      "priority": 30
+    },
+    "en:plant-based-beverages": {
+      "category": "Beverages",
+      "priority": 10
+    },
+    "en:poha": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:popcorn": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:porridge": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:potato-crisps": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:poultries": {
+      "category": "Meat and fish",
+      "priority": 20
+    },
+    "en:powdered-drinks": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:puffed-salty-snacks": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:pulses": {
+      "category": "Pulses",
+      "priority": 20
+    },
+    "en:raisins": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:ready-meals": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:rices": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:rolled-oats": {
+      "category": "Breakfast cereals",
+      "priority": 30
+    },
+    "en:rusks": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:salad-dressings": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:salts": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:salty-snacks": {
+      "category": "Snacks",
+      "priority": 10
+    },
+    "en:sauces": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:seafood": {
+      "category": "Meat and fish",
+      "priority": 20
+    },
+    "en:seasonings": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:seeds": {
+      "category": "Nuts and dried fruit",
+      "priority": 20
+    },
+    "en:semolinas": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:shortbread-cookies": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:sliced-breads": {
+      "category": "Breads",
+      "priority": 30
+    },
+    "en:snacks": {
+      "category": "Snacks",
+      "priority": 10
+    },
+    "en:sodas": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:soups": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:soy-sauces": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:spice-mixes": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:spices": {
+      "category": "Spices and masalas",
+      "priority": 30
+    },
+    "en:sponge-cakes": {
+      "category": "Cakes and pastries",
+      "priority": 30
+    },
+    "en:spreads": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:sunflower-oils": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:sweet-biscuits": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:sweet-snacks": {
+      "category": "Sweets and confectionery",
+      "priority": 20
+    },
+    "en:sweet-spreads": {
+      "category": "Spreads",
+      "priority": 30
+    },
+    "en:syrups": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:tea-bags": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:teas": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:tomato-sauces": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:tortilla-chips": {
+      "category": "Snacks",
+      "priority": 20
+    },
+    "en:vegetable-fats": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:vegetable-oils": {
+      "category": "Oils and fats",
+      "priority": 20
+    },
+    "en:vermicelli": {
+      "category": "Instant foods",
+      "priority": 30
+    },
+    "en:vinegars": {
+      "category": "Sauces",
+      "priority": 30
+    },
+    "en:wafers": {
+      "category": "Biscuits",
+      "priority": 30
+    },
+    "en:waters": {
+      "category": "Beverages",
+      "priority": 20
+    },
+    "en:wheat-flours": {
+      "category": "Flours and grains",
+      "priority": 20
+    },
+    "en:white-chocolates": {
+      "category": "Chocolates",
+      "priority": 30
+    },
+    "en:yogurts": {
+      "category": "Dairy",
+      "priority": 20
+    }
+  }
+}
