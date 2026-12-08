@@ -2,7 +2,15 @@ import { normalize } from './normalize'
 import type { CatalogError, Term, TermId, Vocabulary } from './types'
 
 export interface VocabularyInput {
-  ingredients: { id: string; name: string; synonyms?: string[]; offIds?: string[]; offAllergenIds?: string[] }[]
+  ingredients: {
+    id: string
+    name: string
+    synonyms?: string[]
+    offIds?: string[]
+    offAllergenIds?: string[]
+    /** Additives only: diets this ingredient may rule out ("no" always, "maybe" depending on source). Used by the backend's diet rules. */
+    dietOrigin?: Record<string, string | undefined>
+  }[]
   groups: {
     id: string
     name: string

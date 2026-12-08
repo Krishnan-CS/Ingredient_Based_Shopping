@@ -24,6 +24,7 @@ function controlledService() {
     id: 'controlled',
     loadVocabulary: (signal) => real.loadVocabulary(signal),
     getProduct: (id, signal) => real.getProduct(id, signal),
+    loadShelves: (signal) => real.loadShelves(signal),
     searchProducts(filters, page, signal) {
       return new Promise<ProductPage>((resolve, reject) => {
         if (down) return reject(new Error('service down'))

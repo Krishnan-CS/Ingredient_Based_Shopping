@@ -47,6 +47,7 @@ def as_json(p: MappedProduct) -> dict[str, Any]:
         "ingredientsText": p.ingredients_text,
         "allergens": p.allergens,
         "traces": p.traces,
+        "dietMarks": p.diet_marks,
         "novaGroup": p.nova_group,
         "popularity": p.popularity,
         "url": p.url,

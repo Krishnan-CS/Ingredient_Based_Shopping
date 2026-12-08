@@ -1,11 +1,16 @@
-import { clearAll } from '../domain/filters'
-import type { FilterState } from '../domain/types'
+import { clearAll, hasFilters } from '../domain/filters'
+import { shelfLabel } from '../domain/shelves'
+import type { FilterState, NutrientBound } from '../domain/types'
 import { useProfile } from '../profile/profileContext'
 import type { ResultItem } from '../sources/CatalogService'
 import { useCatalog } from './catalogContext'
 import { FilterBar } from './FilterBar'
 import { formatQuantity, priceLabel, productHref } from './format'
 import { LoadError } from './LoadError'
+import { chipLabel, NUTRIENT_ORDER, nutrientList } from './nutrients'
+import { NutritionFilters } from './NutritionFilters'
+import { QuickExclusions } from './QuickExclusions'
+import { ShelfGrid } from './ShelfGrid'
 import { useFilters } from './useFilters'
 import { useProducts, useResultsOrder, type MoreState } from './useProducts'
 
@@ -18,7 +23,15 @@ export function ResultsView() {
   const { state, retry, loadMore, more, recommended } = useProducts(filters)
   const nameOf = (id: string) => vocabulary.terms.get(id)?.name ?? id
 
-  const tools = <ResultsTools filters={filters} setFilters={setFilters} />
+  // Search and filter bar, quick exclusions, nutrition, then the shelves (only before any filter is set).
+  const tools = (
+    <>
+      <QuickExclusions filters={filters} setFilters={setFilters} />
+      <NutritionFilters filters={filters} setFilters={setFilters} />
+      {!hasFilters(filters) && <ShelfGrid filters={filters} setFilters={setFilters} />}
+      <ResultsTools filters={filters} setFilters={setFilters} />
+    </>
+  )
 
   // The filter bar stays usable while results load or after a failure; the URL keeps the filters.
   if (state.status !== 'ready') {
@@ -36,7 +49,8 @@ export function ResultsView() {
     )
   }
 
-  const { items: results, total, nextOffset, leftOut } = state.data
+  const { items: results, total, nextOffset, leftOut, leftOutNutrition } = state.data
+  const bounds = NUTRIENT_ORDER.filter((b) => filters.nutrients?.[b] !== undefined)
   return (
     <>
       <FilterBar filters={filters} setFilters={setFilters} />
@@ -49,6 +63,12 @@ export function ResultsView() {
           <p className="left-out">
             {leftOut} matching {leftOut === 1 ? 'product was' : 'products were'} left out by your preferences.{' '}
             <a href="#/preferences">Review your preferences</a>
+          </p>
+        )}
+        {leftOutNutrition !== undefined && leftOutNutrition > 0 && (
+          <p className="left-out left-out-nutrition">
+            {leftOutNutrition} {leftOutNutrition === 1 ? 'product was' : 'products were'} left out because{' '}
+            {leftOutNutrition === 1 ? 'its label doesn’t' : 'their labels don’t'} state {nutrientList(bounds)}.
           </p>
         )}
         {results.length === 0 && recommended && leftOut ? (
@@ -183,6 +203,10 @@ function EmptyState({ filters, nameOf, onClear }: { filters: FilterState; nameOf
         {filters.include.length > 0 && <li>Must contain: {describe(filters.include)}</li>}
         {filters.exclude.length > 0 && <li>Must not contain: {describe(filters.exclude)}</li>}
         {filters.completeOnly && <li>Only fully recognised labels</li>}
+        {filters.shelf && <li>Shelf: {shelfLabel(filters.shelf)}</li>}
+        {NUTRIENT_ORDER.filter((b: NutrientBound) => filters.nutrients?.[b] !== undefined).map((b) => (
+          <li key={b}>{chipLabel(b, filters.nutrients![b]!)}</li>
+        ))}
       </ul>
       <button type="button" className="button" onClick={onClear}>
         Clear all filters

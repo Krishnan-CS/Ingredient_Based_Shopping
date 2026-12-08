@@ -1,5 +1,5 @@
 import { entryMatchesTerm } from '../domain/match'
-import type { Diet, DietValue, IngredientEntry, LabelStatus, Nutrition, TermId, Vocabulary } from '../domain/types'
+import type { Diet, DietMark, DietValue, IngredientEntry, LabelStatus, Nutrition, TermId, Vocabulary } from '../domain/types'
 import { useProfile } from '../profile/profileContext'
 import type { Fit, ProductView } from '../sources/CatalogService'
 import { useCatalog } from './catalogContext'
@@ -98,6 +98,7 @@ export function ProductDetail({ id }: { id: string }) {
           </p>
         )}
         {product.diets && <DietBadges diets={product.diets} />}
+        {product.dietMarks && product.dietMarks.length > 0 && <PackMarks marks={product.dietMarks} />}
       </header>
 
       {product.fit && <FitStatement fit={product.fit} />}
@@ -147,6 +148,26 @@ function DietBadges({ diets }: { diets: Record<Diet, DietValue> }) {
       {(Object.keys(DIET_NAMES) as Diet[]).map((d) => (
         <li key={d} className={`badge badge-diet badge-diet-${diets[d]}`}>
           {DIET_TEXT[diets[d]](DIET_NAMES[d])}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const MARK_TEXT: Record<DietMark, string> = {
+  vegetarian: 'Vegetarian mark on pack',
+  'non-vegetarian': 'Non-vegetarian mark on pack',
+  vegan: 'Vegan mark on pack',
+}
+
+/** Diet marks the manufacturer printed (product-catalog, "Diet marks on the pack"), shown as the pack's claim. */
+function PackMarks({ marks }: { marks: DietMark[] }) {
+  return (
+    <ul className="pack-marks" aria-label="Marks on the pack">
+      {marks.map((m) => (
+        <li key={m} className={`pack-mark pack-mark-${m}`}>
+          <span className="pack-dot" aria-hidden="true" />
+          {MARK_TEXT[m]}
         </li>
       ))}
     </ul>

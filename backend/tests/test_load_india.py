@@ -27,6 +27,13 @@ def e(text_: str, off_id: str | None = None, *parts: dict[str, Any]) -> dict[str
     return node
 
 
+def nutriments(**values: float) -> list[dict[str, object]]:
+    """An OFF nutriments list (per 100 g; sodium in g, as OFF gives it)."""
+    return [
+        {"name": n.replace("_", "-"), "value": v, "100g": v, "serving": None, "unit": "g"} for n, v in values.items()
+    ]
+
+
 def rows_v1() -> list[dict[str, object]]:
     return [
         product_row(
@@ -34,11 +41,12 @@ def rows_v1() -> list[dict[str, object]]:
             "Complete Biscuit",
             [e("Refined wheat flour", "en:wheat-flour"), e("Sugar"), e("Palmolein", "en:refined-palmolein-oil")],
             categories_tags=["en:snacks", "en:biscuits"],
+            labels_tags=["en:green-dot-india", "en:vegetarian"],
         ),
         product_row(
             "8900000000002",
             "Kokum Candy",
-            [e("Sugar"), e("Kokum"), e("INS 471", "en:e471")],
+            [e("Sugar"), e("Kokum"), e("Sorghum syrup solids", "en:sorghum-syrup-solids")],
             traces_tags=["en:peanuts"],
         ),
         product_row("8900000000003", "Mystery Namkeen", None, brands=None, quantity=None, product_quantity=None),
@@ -47,15 +55,19 @@ def rows_v1() -> list[dict[str, object]]:
             "Masala Chips",
             [
                 e("Potato"),
-                e("INS 471", "en:e471"),
+                e("Sorghum syrup solids", "en:sorghum-syrup-solids"),
                 e("Spices", "en:spice", e("Chilli"), e("Fractionated palm oil blend")),
             ],
+            nutriments=nutriments(energy_kcal=520, proteins=12, carbohydrates=50, sugars=2, fat=30, saturated_fat=12),
         ),
         product_row(
             "8900000000005",
             "Butter Cookies",
-            [e("Maida"), e("Butter"), e("INS 471", "en:e471")],
+            [e("Maida"), e("Butter"), e("Sorghum syrup solids", "en:sorghum-syrup-solids")],
             ingredients_analysis_tags=["en:non-vegetarian"],
+            nutriments=nutriments(
+                energy_kcal=480, proteins=3, carbohydrates=65, sugars=25, fat=22, saturated_fat=12, sodium=0.05
+            ),
         ),
         product_row("8900000000006", None, [e("Sugar")]),  # no name: skipped
         product_row("8900000000001", "Duplicate Biscuit", [e("Sugar")]),  # duplicate barcode: skipped
@@ -106,6 +118,19 @@ def test_loads_every_named_product_with_a_label_status(clean_db: Engine, tmp_pat
     assert tuple(namkeen) == (None, "Snacks", None, [])
     assert (load.source, load.snapshot, load.status) == ("off-india", "2026-12-01", "succeeded")
     assert load.summary["skipped"] == {"duplicate-id": 1, "no-name": 1, "obsolete": 2}
+    shelves = {k: v for k, v in load.summary["shelves"].items() if v["products"]}
+    assert shelves == {
+        "biscuits-cookies": {"products": 2, "complete": 1},
+        "namkeen": {"products": 1, "complete": 0},
+        "chips-crisps": {"products": 1, "complete": 0},
+    }
+    assert load.summary["dietMarks"] == {"vegetarian": 1}
+    with clean_db.connect() as conn:
+        rows = dict(conn.execute(text("SELECT id, shelves FROM catalog.product")).all())
+        marks = conn.execute(text("SELECT diet_marks FROM catalog.product WHERE id = 'off-8900000000001'")).scalar()
+    assert rows["off-8900000000001"] == ["biscuits-cookies"]
+    assert rows["off-8900000000002"] == []
+    assert marks == ["vegetarian"]
 
 
 def test_same_snapshot_twice_gives_identical_rows(clean_db: Engine, tmp_path: Path) -> None:
@@ -176,7 +201,7 @@ def test_derived_columns(clean_db: Engine, tmp_path: Path) -> None:
     assert "peanuts" in candy.traces and "peanuts" not in candy.composition
     assert {"palm-oil", "palm-oil-group"} <= set(chips.text_hits)
     assert chips.unrecognised == [
-        {"position": [1], "text": "INS 471", "offId": "en:e471"},
+        {"position": [1], "text": "Sorghum syrup solids", "offId": "en:sorghum-syrup-solids"},
         {"position": [2, 1], "text": "Fractionated palm oil blend", "offId": None},
     ]
     assert chips.ingredients[2]["contains"][1] == {"text": "Fractionated palm oil blend", "id": None, "contains": []}
@@ -193,10 +218,10 @@ def test_coverage_ranks_the_most_common_gaps_first(tmp_path: Path) -> None:
     rows = rows_v1()
     summary = summarise(build_from(tmp_path, "2026-12-01", rows))
     texts = [row["text"] for row in summary["unrecognisedTexts"]]
-    assert texts.index("INS 471") < texts.index("Kokum")
-    assert summary["unrecognisedTexts"][0] == {"text": "INS 471", "products": 3}
+    assert texts.index("Sorghum syrup solids") < texts.index("Kokum")
+    assert summary["unrecognisedTexts"][0] == {"text": "Sorghum syrup solids", "products": 3}
     assert {"text": "Kokum", "products": 1} in summary["unrecognisedTexts"]
-    assert summary["unmappedOffIds"][0] == {"offId": "en:e471", "products": 3}
+    assert summary["unmappedOffIds"][0] == {"offId": "en:sorghum-syrup-solids", "products": 3}
     assert summary["labelStatus"] == {"complete": 1, "partial": 3, "missing": 1}
     assert summary["dietDisagreements"]["products"] == 0  # cookies already "unknown": partial label
     total = summary["ingredientEntries"]

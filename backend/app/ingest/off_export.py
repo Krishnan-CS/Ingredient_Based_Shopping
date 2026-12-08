@@ -37,6 +37,9 @@ USER_AGENT = "IngredientShoppingPrototype/0.1 (offline catalog import)"
 LICENCE = "Open Database License (ODbL) 1.0, © Open Food Facts contributors"
 CHUNK = 8 * 1024 * 1024
 TAXONOMY_FILE = "ingredients-taxonomy.json.gz"
+ADDITIVES_URL = "https://static.openfoodfacts.org/data/taxonomies/additives.json"
+ADDITIVES_FILE = "additives-taxonomy.json.gz"
+"""OFF's additives taxonomy: names, classes and vegetarian/vegan flags (scripts/build-vocabulary.py reads it)."""
 
 # Only these columns are kept in the India extract (design.md, decision 1).
 COLUMNS = (
@@ -51,6 +54,7 @@ COLUMNS = (
     "ingredients",
     "ingredients_tags",
     "ingredients_analysis_tags",
+    "labels_tags",
     "allergens_tags",
     "traces_tags",
     "nutriments",
@@ -110,8 +114,7 @@ def download(client: httpx.Client | None = None, target_dir: Path | None = None)
             local = json.loads(meta_path.read_text())
             if local.get("etag") == info.etag and target.stat().st_size == info.size:
                 log.info("food.parquet is current (revision %s); nothing to download.", info.revision[:12])
-                if not (d / TAXONOMY_FILE).exists():
-                    fetch_taxonomy(client, d / TAXONOMY_FILE)
+                fetch_missing_taxonomies(client, d)
                 return target
         # A partial file is only resumed if it belongs to the same remote version.
         part_meta = d / "food.parquet.part.json"
@@ -141,15 +144,23 @@ def download(client: httpx.Client | None = None, target_dir: Path | None = None)
         part_meta.unlink(missing_ok=True)
         log.info("Saved %s", target)
         fetch_taxonomy(client, d / TAXONOMY_FILE)
+        fetch_taxonomy(client, d / ADDITIVES_FILE, ADDITIVES_URL)
         return target
     finally:
         if own:
             client.close()
 
 
-def fetch_taxonomy(client: httpx.Client, target: Path) -> Path:
-    """Save OFF's ingredient taxonomy (gzipped) so parent lookups are reproducible offline."""
-    res = client.get(TAXONOMY_URL, follow_redirects=True)
+def fetch_missing_taxonomies(client: httpx.Client, d: Path) -> None:
+    if not (d / TAXONOMY_FILE).exists():
+        fetch_taxonomy(client, d / TAXONOMY_FILE)
+    if not (d / ADDITIVES_FILE).exists():
+        fetch_taxonomy(client, d / ADDITIVES_FILE, ADDITIVES_URL)
+
+
+def fetch_taxonomy(client: httpx.Client, target: Path, url: str = TAXONOMY_URL) -> Path:
+    """Save an OFF taxonomy (gzipped) so lookups are reproducible offline."""
+    res = client.get(url, follow_redirects=True)
     res.raise_for_status()
     json.loads(res.content)  # refuse to save something that is not the taxonomy
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -170,10 +181,11 @@ def extract(
     taxonomy: Path,
     out_root: Path | None = None,
     con: duckdb.DuckDBPyConnection | None = None,
+    additives: Path | None = None,
 ) -> ExtractResult:
     """Select India-tagged, non-obsolete products from `source` (a Parquet path or hf:// / https:// URL).
 
-    Writes `<out_root>/<export-date>/india.parquet`, the taxonomy and `meta.json`. The export date is the
+    Writes `<out_root>/<export-date>/india.parquet`, the taxonomies and `meta.json`. The export date is the
     dataset's last-modified date, so extracting the same export twice gives the same snapshot directory.
     """
     con = con or connect()
@@ -192,8 +204,13 @@ def extract(
     )
     tmp.replace(target)
     extracted = (con.sql(f"SELECT count(*) FROM read_parquet('{_sql_str(str(target))}')").fetchone() or (0,))[0]
-    if taxonomy.resolve() != (snapshot / TAXONOMY_FILE).resolve():
-        shutil.copyfile(taxonomy, snapshot / TAXONOMY_FILE)
+    files = {"products": target.name, "taxonomy": TAXONOMY_FILE}
+    for given, name, key in ((taxonomy, TAXONOMY_FILE, "taxonomy"), (additives, ADDITIVES_FILE, "additives")):
+        if given is None:
+            continue
+        if given.resolve() != (snapshot / name).resolve():
+            shutil.copyfile(given, snapshot / name)
+        files[key] = name
     meta: dict[str, object] = {
         "source": "Open Food Facts",
         "dataset": DATASET,
@@ -206,7 +223,7 @@ def extract(
         "attribution": "https://world.openfoodfacts.org",
         "filter": f"{INDIA} AND NOT {OBSOLETE}",
         "counts": {"indiaTagged": india_total, "obsolete": obsolete, "extracted": extracted},
-        "files": {"products": target.name, "taxonomy": TAXONOMY_FILE},
+        "files": files,
         "columns": list(COLUMNS),
     }
     (snapshot / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -244,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
                 info = remote_info(client)
                 source = f"hf://datasets/{DATASET}@{info.revision}/food.parquet" if info.revision else EXPORT_URL
                 taxonomy = fetch_taxonomy(client, export_dir() / TAXONOMY_FILE)
+                fetch_taxonomy(client, export_dir() / ADDITIVES_FILE, ADDITIVES_URL)
             else:
                 d = export_dir()
                 if not (d / "food.parquet").exists():
@@ -257,9 +275,8 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 source = str(d / "food.parquet")
                 taxonomy = d / TAXONOMY_FILE
-                if not taxonomy.exists():
-                    fetch_taxonomy(client, taxonomy)
-        extract(source, info, taxonomy)
+                fetch_missing_taxonomies(client, d)
+        extract(source, info, taxonomy, additives=export_dir() / ADDITIVES_FILE)
     return 0
 
 

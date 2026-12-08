@@ -5,8 +5,12 @@
  */
 import { vi } from 'vitest'
 import type { components } from '../api/schema'
+import { leftOutForNutrition, NUTRIENT_BOUNDS, passesNutrients } from '../domain/match'
+import { SHELVES } from '../domain/shelves'
+import type { NutrientBound, NutrientBounds } from '../domain/types'
 import { apiProduct } from './apiFixtures'
 import { testVocabulary } from './fixtures'
+import type { VocabularyInput } from '../domain/vocabulary'
 
 type ApiProduct = components['schemas']['Product']
 type ApiPreferences = components['schemas']['Preferences']
@@ -19,6 +23,8 @@ export function item(id: string, extra: Partial<ApiProduct> = {}): ApiProduct {
 
 export interface FakeApiConfig {
   products: ApiProduct[]
+  /** The vocabulary served; the shared fixture vocabulary by default. */
+  vocabulary?: VocabularyInput
   /** Saved profiles by token. */
   profiles?: Record<string, ApiPreferences>
   /** Recommended order: the eligible products, best first, each with its reasons. */
@@ -51,8 +57,8 @@ export function fakeApi(config: FakeApiConfig) {
 
     if (path === '/vocabulary') {
       return json({
-        ingredients: testVocabulary.ingredients.map((i) => ({ synonyms: [], ...i })),
-        groups: testVocabulary.groups.map((g) => ({ synonyms: [], rationale: null, ...g })),
+        ingredients: (config.vocabulary ?? testVocabulary).ingredients.map((i) => ({ synonyms: [], ...i })),
+        groups: (config.vocabulary ?? testVocabulary).groups.map((g) => ({ synonyms: [], rationale: null, ...g })),
         counts: {},
       })
     }
@@ -69,19 +75,36 @@ export function fakeApi(config: FakeApiConfig) {
       }
       return json({ id: 'p', preferences: profiles.get(token!), createdAt: '', updatedAt: '' })
     }
+    if (path === '/shelves') {
+      return json({
+        shelves: SHELVES.map((s) => {
+          const on = config.products.filter((p) => p.shelves.includes(s.id))
+          return { id: s.id, name: s.label, products: on.length, complete: on.filter((p) => p.labelStatus === 'complete').length }
+        }),
+      })
+    }
     if (path === '/products') {
       const inc = url.searchParams.get('in')?.split(',') ?? []
       const exc = url.searchParams.get('ex')?.split(',') ?? []
+      const shelf = url.searchParams.get('shelf')
+      const bounds: NutrientBounds = {}
+      for (const name of Object.keys(NUTRIENT_BOUNDS) as NutrientBound[]) {
+        const value = url.searchParams.get(name)
+        if (value !== null) bounds[name] = Number(value)
+      }
       const filtering = inc.length > 0 || exc.length > 0
-      const matches = config.products
-        .filter(
-          (p) =>
-            (!filtering || p.labelStatus !== 'missing') &&
-            inc.every((t) => p.composition.includes(t)) &&
-            !exc.some((t) => p.composition.includes(t)) &&
-            (url.searchParams.get('complete') !== '1' || p.labelStatus === 'complete'),
-        )
-        .sort((a, b) => a.name.localeCompare(b.name))
+      const others = config.products.filter(
+        (p) =>
+          (!filtering || p.labelStatus !== 'missing') &&
+          inc.every((t) => p.composition.includes(t)) &&
+          !exc.some((t) => p.composition.includes(t)) &&
+          (url.searchParams.get('complete') !== '1' || p.labelStatus === 'complete') &&
+          (shelf === null || p.shelves.includes(shelf)),
+      )
+      const matches = others.filter((p) => passesNutrients(p.nutrition, bounds)).sort((a, b) => a.name.localeCompare(b.name))
+      const leftOutNutrition = Object.keys(bounds).length
+        ? others.filter((p) => leftOutForNutrition(p.nutrition, bounds)).length
+        : null
       const limit = Number(url.searchParams.get('limit'))
       const offset = Number(url.searchParams.get('offset'))
       let items: ApiProduct[] = matches
@@ -102,6 +125,7 @@ export function fakeApi(config: FakeApiConfig) {
         nextOffset: next < items.length ? next : null,
         ignoredTerms: [],
         leftOut,
+        leftOutNutrition,
       })
     }
     const alt = /^\/products\/([^/]+)\/alternatives$/.exec(path)

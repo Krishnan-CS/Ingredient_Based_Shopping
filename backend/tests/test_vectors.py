@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from app.domain.catalog import validate_catalog
-from app.domain.diet import diet_flags
+from app.domain.diet import additive_origins, diet_flags
 from app.domain.match import composition_of, matches
 from app.domain.normalize import normalize, normalize_label_text
 from app.domain.types import IngredientEntry
@@ -42,6 +42,19 @@ def test_normalize_label_text(text: str, expected: str) -> None:
 @pytest.mark.parametrize("case", load("resolution.json"), ids=lambda c: c["name"])
 def test_resolution(case: dict[str, Any]) -> None:
     assert resolve_ingredient(VOCABULARY, case["name"]) == case["expected"]
+
+
+REAL_VOCAB_CASES = load("real-vocabulary.json")["cases"]
+
+
+@pytest.mark.parametrize("case", REAL_VOCAB_CASES, ids=lambda c: c["name"])
+def test_real_vocabulary(case: dict[str, Any]) -> None:
+    vocab, errors = build_vocabulary(json.loads((REPO_ROOT / "src" / "data" / "vocabulary.json").read_text()))
+    assert errors == []
+    got = resolve_ingredient(vocab, case["name"])
+    assert got == case["expected"]
+    if got is not None:
+        assert set(case["inGroups"]) <= set(vocab.groups_of.get(got, []))
 
 
 def test_fixture_catalog_is_valid() -> None:
@@ -102,11 +115,16 @@ REAL_VOCABULARY, _ = build_vocabulary(json.loads((REPO_ROOT / "src" / "data" / "
 @pytest.mark.parametrize("case", DIETS, ids=lambda c: c["name"])
 def test_diet_flags(case: dict[str, Any]) -> None:
     entries = []
-    for text in case["ingredients"]:
-        term = resolve_ingredient(REAL_VOCABULARY, text)
-        assert term is not None, f"{text!r} does not resolve in src/data/vocabulary.json"
+    for item in case["ingredients"]:
+        # An item is a label name, or {"text": label text, "resolvesAs": the name it resolves by}.
+        text, name = (item["text"], item["resolvesAs"]) if isinstance(item, dict) else (item, item)
+        term = resolve_ingredient(REAL_VOCABULARY, name)
+        assert term is not None, f"{name!r} does not resolve in src/data/vocabulary.json"
         entries.append(IngredientEntry(text=text, id=term))
-    result = diet_flags(composition_of(entries, REAL_VOCABULARY), case["status"], case.get("off", []))
+    origins = additive_origins(((e.id, e.text) for e in entries if e.id is not None), REAL_VOCABULARY)
+    result = diet_flags(
+        composition_of(entries, REAL_VOCABULARY), case["status"], case.get("off", []), origins, case.get("marks", [])
+    )
     assert result.flags == case["expected"]
     assert result.disagreements == case.get("disagreements", [])
 
@@ -126,3 +144,17 @@ def test_label_filters(case: dict[str, Any]) -> None:
         )
     ]
     assert got == case["expected"]
+
+
+NUTRIENT_FILTERS = load("nutrient-filters.json")
+
+
+@pytest.mark.parametrize("case", NUTRIENT_FILTERS["cases"], ids=lambda c: c["name"])
+def test_nutrient_filters(case: dict[str, Any]) -> None:
+    from app.domain.match import left_out_for_nutrition, passes_nutrients
+
+    products = NUTRIENT_FILTERS["products"]
+    assert [p["id"] for p in products if passes_nutrients(p["nutrition"], case["bounds"])] == case["expected"]
+    assert [p["id"] for p in products if left_out_for_nutrition(p["nutrition"], case["bounds"])] == case[
+        "leftOutNutrition"
+    ]

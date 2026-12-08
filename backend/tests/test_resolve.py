@@ -64,9 +64,15 @@ def test_hindi_entry_resolves_through_its_taxonomy_id() -> None:
     assert (r.id, r.text) == ("peanuts", "मूंगफली")
 
 
-def test_ins_476_stays_unrecognised() -> None:
-    r = resolve("INS 476", "en:e476")
-    assert r.id is None and r.via is None and r.text == "INS 476"
+def test_additive_code_resolves() -> None:
+    """improve-browsing: additives are in the vocabulary, by INS/E number and by OFF id."""
+    assert resolve("INS 476", "en:e476").id == "e476"
+    assert resolve("E 476").id == "e476"
+
+
+def test_unknown_entry_stays_unrecognised() -> None:
+    r = resolve("Sorghum syrup solids", "en:sorghum-syrup-solids")
+    assert r.id is None and r.via is None and r.text == "Sorghum syrup solids"
 
 
 def test_override_id_wins() -> None:
@@ -79,7 +85,7 @@ def test_override_id_wins() -> None:
 def test_sub_entries_resolve_too() -> None:
     r = resolve("Spices (Chilli, INS 476)", "en:spice", contains=[OffEntry("Chilli"), OffEntry("INS 476", "en:e476")])
     assert r.id == "spices"  # by the compound's head
-    assert [c.id for c in r.contains] == ["chilli", None]
+    assert [c.id for c in r.contains] == ["chilli", "e476"]
 
 
 def test_stop_list_comes_from_the_vocabulary() -> None:

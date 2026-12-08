@@ -19,6 +19,7 @@ from typing import Any
 import duckdb
 
 from app.domain.catalog import Product, validate_catalog
+from app.domain.shelves import assign_shelves, load_shelves
 from app.domain.types import CatalogError, IngredientEntry, Vocabulary
 from app.domain.vocabulary import build_vocabulary
 from app.ingest.categories import load_category_map
@@ -58,6 +59,10 @@ class ProductRecord:
     nova_group: int | None = None
     popularity: int | None = None
     offers: list[dict[str, Any]] = field(default_factory=list)
+    shelves: list[str] = field(default_factory=list)
+    """Shelf ids (spec: shelves), in shelf order."""
+    diet_marks: list[str] = field(default_factory=list)
+    """Diet marks on the pack (product-catalog, "Diet marks on the pack")."""
 
     @property
     def nutrition_complete(self) -> bool:
@@ -143,6 +148,7 @@ def _sample_record(p: Product, vocabulary: Vocabulary, matcher: TextMatcher) -> 
         nutrition=nutrition,
         entries=entries,
         derived=derive(entries, nutrition, (), (), (), vocabulary, matcher),
+        shelves=assign_shelves(d.name, (), load_shelves()),
         notes=d.notes,
         provenance=(d.provenance.source, d.provenance.url, d.provenance.fetched_at) if d.provenance else None,
         offers=[
@@ -218,6 +224,7 @@ def build_snapshot(
     build.orphan_overrides = apply_overrides(mapped, overrides)
 
     matcher = TextMatcher(vocabulary)
+    shelves = load_shelves()
     for p in mapped.values():
         entries = resolve_entries(p.entries, vocabulary, taxonomy) if p.entries is not None else None
         build.records.append(
@@ -230,12 +237,16 @@ def build_snapshot(
                 net_quantity=p.net_quantity,
                 nutrition=p.nutrition,
                 entries=entries,
-                derived=derive(entries, p.nutrition, p.allergens, p.traces, p.analysis, vocabulary, matcher),
+                derived=derive(
+                    entries, p.nutrition, p.allergens, p.traces, p.analysis, vocabulary, matcher, p.diet_marks
+                ),
                 notes=p.notes,
                 provenance=("openfoodfacts", p.url, p.fetched_at),
                 off_categories=p.off_categories,
                 nova_group=p.nova_group,
                 popularity=p.popularity,
+                shelves=assign_shelves(p.name, p.off_categories, shelves),
+                diet_marks=p.diet_marks,
             )
         )
     return build
@@ -276,6 +287,8 @@ def summarise(build: Build, top: int | None = None) -> dict[str, Any]:
         for row in ranked(text_products, "key")
     ]
     disagreements = sorted(r.gtin or r.id for r in build.records if r.derived.diet_disagreements)
+    on_shelf = Counter(s for r in build.records for s in r.shelves)
+    complete_on_shelf = Counter(s for r in build.records if r.derived.label_status == "complete" for s in r.shelves)
     return {
         "source": build.source,
         "snapshot": build.snapshot,
@@ -293,6 +306,8 @@ def summarise(build: Build, top: int | None = None) -> dict[str, Any]:
         ),
         "orphanOverrides": build.orphan_overrides,
         "dietDisagreements": {"products": len(disagreements), "gtins": disagreements[:top]},
+        "shelves": {s.id: {"products": on_shelf[s.id], "complete": complete_on_shelf[s.id]} for s in load_shelves()},
+        "dietMarks": dict(sorted(Counter(m for r in build.records for m in r.diet_marks).items())),
         "unrecognisedTexts": unrecognised_texts,
         "unmappedOffIds": ranked(off_ids, "offId"),
         "unmappedAllergenTags": ranked(allergen_tags, "tag"),

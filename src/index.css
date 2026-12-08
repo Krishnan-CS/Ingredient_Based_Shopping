@@ -879,6 +879,309 @@ button:disabled {
   list-style: none;
 }
 
+/* Site navigation ---------------------------------------------------------- */
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav .nav-link {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.site-nav .nav-link:hover {
+  border-bottom-color: var(--rule);
+}
+
+.site-nav .nav-link[aria-current='page'] {
+  border-bottom-color: var(--ink);
+}
+
+.nav-soon {
+  margin-left: 0.3em;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* Browse sections: quick exclusions, nutrition, shelves -------------------- */
+
+.section-heading {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.quick,
+.shelves {
+  margin-top: 18px;
+}
+
+.quick-list,
+.preset-list {
+  display: grid;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-list li,
+.preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.preset {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 14px 0 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--ink-soft);
+}
+
+/* A square mark that fills when on, so the state shows without colour too. */
+.toggle-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.toggle[aria-pressed='true'] {
+  color: var(--exclude);
+  background: var(--exclude-bg);
+  border-color: currentColor;
+  border-style: dashed;
+}
+
+.toggle[aria-pressed='true'] .toggle-mark {
+  background: currentColor;
+  box-shadow: inset 0 0 0 2px var(--exclude-bg);
+}
+
+.preset-list .toggle[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--ink);
+  border-style: solid;
+}
+
+.preset-list .toggle[aria-pressed='true'] .toggle-mark {
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.toggle-reason {
+  padding-left: 12px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.nutrition-filters {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nutrition-filters > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.summary-count {
+  margin-left: 4px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.nutrition-note {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.preset-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+.custom-bounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 14px 0 16px;
+}
+
+.bound {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.bound input {
+  min-height: var(--touch);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+}
+
+.bound input[aria-invalid='true'] {
+  border-color: var(--exclude);
+}
+
+.bound-error {
+  color: var(--exclude);
+  font-size: 0.85rem;
+}
+
+.chip-shelf,
+.chip-nutrient {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.shelf:hover {
+  border-color: var(--ink-soft);
+  border-top-color: var(--rule-strong);
+}
+
+.shelf-name {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.shelf-count {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.left-out-nutrition {
+  margin-top: -4px;
+}
+
+/* Diet marks printed on the pack: the FSSAI square-and-dot symbol. */
+.pack-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pack-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  --mark: #1f7a3a;
+}
+
+.pack-mark-non-vegetarian {
+  --mark: #7b3f1d;
+}
+
+.pack-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--mark);
+  border-radius: 2px;
+}
+
+.pack-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pack-mark {
+    --mark: #6fcf8a;
+  }
+
+  .pack-mark-non-vegetarian {
+    --mark: #d99a6c;
+  }
+}
+
+.ask {
+  max-width: 60ch;
+  padding-top: 12px;
+}
+
 @media (min-width: 768px) {
   .masthead,
   .main,
@@ -904,6 +1207,18 @@ button:disabled {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .quick-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .custom-bounds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .detail-facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -912,5 +1227,17 @@ button:disabled {
 @media (min-width: 1200px) {
   .result-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quick-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shelf-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .custom-bounds {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

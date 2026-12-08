@@ -134,3 +134,9 @@ export function useAlternatives(id: string) {
   })
   return { ...loadable, enabled }
 }
+
+/** The shelves with their counts; they change only when the catalog is reloaded. */
+export function useShelves() {
+  const { service } = useCatalog()
+  return useLoadable(`${service.id}|shelves`, (signal) => service.loadShelves(signal))
+}

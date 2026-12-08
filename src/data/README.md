@@ -76,17 +76,57 @@ The running app's catalog is every Open Food Facts product tagged for India, loa
 Parquet export on Hugging Face ([`openfoodfacts/product-database`](https://huggingface.co/datasets/openfoodfacts/product-database)).
 
 - **Snapshots:** `data/raw/openfoodfacts/<export-date>/` holds `india.parquet` (the India rows, selected
-  columns), `ingredients-taxonomy.json.gz` (OFF's ingredient taxonomy, for resolving parents) and
-  `meta.json` (export URL and revision, counts, licence). A load always reads a snapshot, never the network,
+  columns), `ingredients-taxonomy.json.gz` (OFF's ingredient taxonomy, for resolving parents),
+  `additives-taxonomy.json.gz` (OFF's additives taxonomy, for generating additive terms) and `meta.json`
+  (export URL and revision, counts, licence). A load always reads a snapshot, never the network,
   so the same snapshot gives the same catalog.
 - **Licence and share-alike:** OFF data is under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   The snapshots and the loaded catalog are derived databases under the same licence, crediting
   "Open Food Facts contributors" (every view of the app shows the credit). If the app is offered publicly, the
   derived database must also be offered under the ODbL.
 - **Curation:** `scripts/build-vocabulary.py` (synonyms, taxonomy ids, stop list, allergen tags),
+  `src/data/curation/additives.json` (additive classes, names and diet origin; below),
+  `src/data/curation/shelves.json` (shop-by shelves; below), `src/data/curation/quick-exclusions.json` (the
+  browse page's "Commonly avoided" switches and the "Fewer additives" preset),
   `src/data/curation/overrides/<barcode>.json` (per-product fixes) and `src/data/curation/off-category-map.json`
   (OFF category → our category). Each load writes a coverage report to
   `data/reports/coverage-<source>-<snapshot>.json`, listing unrecognised text by how many products use it.
+
+### Additives
+
+`scripts/build-vocabulary.py` generates one term per additive used by an India product (354 in snapshot
+2026-12-08) from OFF's additives taxonomy in the snapshot. Each is recognised by its E number, INS number and
+common name ("E500ii", "INS 500(ii)", "sodium bicarbonate"), and joins a class group: emulsifiers, raising
+agents, acidity regulators, antioxidants, preservatives, thickeners and stabilisers, flavour enhancers,
+artificial sweeteners, artificial colours, natural colours or glazing agents. `additives.json` overrides OFF
+where it is missing or wrong:
+- **Classes:** a code listed under a group wins over OFF's class (baking soda is a raising agent, not a
+  stabiliser); an additive with no class falls back to its INS number range.
+- **Diet origin:** OFF's vegetarian and vegan flags become `dietOrigin`. "no" rules the diet out on any label
+  (carmine E120, shellac E904, beeswax E901 for vegan). "maybe" (E471, E472e, E627, E631) makes the diet
+  "unknown", unless the entry names a plant source ("E471 (from vegetable oil)") or, for vegetarian and
+  eggetarian, the pack carries the green dot. Guanylic and inosinic acid (E626, E630) are "maybe", not OFF's
+  "no": both are also made from yeast or by fermentation.
+- **Skipped codes:** E441 is gelatin in India (OFF's E441 is a rapeseed additive) and stays the gelatin term.
+- **Lecithin:** unspecified lecithin (E322) stays in the soy group, since lecithin in India is usually soy.
+
+### Diet marks on the pack
+
+The FSSAI green dot (`en:green-dot-india`, or OFF's `en:vegetarian` label) is stored as the "vegetarian" mark,
+the brown dot (`en:brown-dot-india`, `en:non-vegetarian`) as "non-vegetarian", and `en:vegan` as "vegan".
+OFF's `en:green-dot` is the European recycling mark and is ignored. The green dot only settles "maybe"
+additives for vegetarian and eggetarian; it never outweighs a recognised animal ingredient and never makes a
+partial label complete. The brown dot makes every diet "no". Product pages show "Vegetarian mark on pack", so
+the claim reads as the manufacturer's.
+
+### Shelves
+
+`shelves.json` lists the shop-by shelves in display order. A product is on a shelf when one of its OFF
+category tags is in `offTags`, or its name matches `nameMatch`, unless its name matches `excludeNameMatch`
+(whole words, case-insensitive). A product can be on several shelves, or none (about 12,400 are on none). The
+rules were tuned by reading samples of each shelf; `shared/test-vectors/shelves.json` fixes the edge cases
+(muesli bars are not muesli, chocolate-chip cookies are not chips, cooking oils tagged as spices stay off the
+spice shelf). Reload after editing; the load prints per-shelf counts.
 
 ### Refreshing
 
@@ -113,12 +153,61 @@ Recognised share of ingredient entries in products that have an ingredient list 
 | 2 | 29 ingredients added (pulses, oils, dairy, herbs, fruit, tea, coffee); flavouring, sweetener and other synonyms | 104,310 | 65,581 (62.9 %) | |
 | 3 | Headers, advisories, nutrition and packaging text dropped; declarations ("contains permitted natural colour") mapped to their class; 20 ingredients added; regional names (rawa, poha, badam, gingelly oil) | 103,515 | 67,951 (65.6 %) | 2,106 / 5,847 |
 | 4 | Spot-check fixes (below): hydrolysed groundnut protein counted as Peanuts; hydrogenated and combined palm entries and label misspellings ("Palmolen", "Paimolein") counted as Palm oil | 103,515 | 67,965 (65.7 %) | 2,107 / 5,846 |
+| 5 | Additives recognised: 354 generated from OFF's additives taxonomy, in 11 class groups (see Additives) | 103,515 | 82,362 (79.6 %) | 2,896 / 5,057 |
 
-Target: 65 % (lowered from 85 %). About 12,000 unrecognised entries are additive codes (e330, INS 471): the
-vocabulary has additive classes ("Emulsifier", "Preservative") but no individual additives, so codes stay
-unrecognised. The rest of the gap is a long tail: after round 3 no remaining food ingredient text appears in
-more than about 20 products. Products tagged for India also include some cosmetics (aqua, phenoxyethanol);
+Target: 65 % (lowered from 85 %). Until round 4 about 12,000 unrecognised entries were additive codes (e330,
+INS 471); round 5 recognises them. The rest of the gap is a long tail: no remaining food ingredient text
+appears in more than about 20 products, and the most common leftovers are fragments of flavouring
+declarations ("Natural", "Substances") and compound names ("Protein Blend"). Products tagged for India also include some cosmetics (aqua, phenoxyethanol);
 they stay "partial" and are never recommended.
+
+Complete labels per shelf (products on the shelf; complete labels before and after round 5, same shelf rules):
+
+| Shelf | Products | Complete before | Complete after |
+|---|---:|---:|---:|
+| Breakfast cereals | 395 | 64 | 93 |
+| Muesli and granola | 146 | 8 | 17 |
+| Oats | 177 | 47 | 50 |
+| Protein bars | 99 | 6 | 7 |
+| Snack and nut bars | 110 | 24 | 28 |
+| Biscuits and cookies | 1,222 | 45 | 83 |
+| Namkeen | 472 | 39 | 54 |
+| Chips and crisps | 611 | 63 | 107 |
+| Instant noodles and pasta | 334 | 9 | 23 |
+| Chocolates | 390 | 43 | 70 |
+| Spreads and nut butters | 458 | 95 | 136 |
+| Juices and soft drinks | 576 | 29 | 113 |
+| Milk drinks, lassi and buttermilk | 315 | 28 | 48 |
+| Tea and coffee | 641 | 140 | 145 |
+| Flours and atta | 451 | 96 | 100 |
+| Pulses and dals | 351 | 91 | 93 |
+| Breads and rusks | 518 | 26 | 58 |
+| Sauces and ketchup | 574 | 23 | 98 |
+| Pickles | 269 | 3 | 14 |
+| Spices and masalas | 886 | 131 | 149 |
+| Oils and ghee | 547 | 142 | 161 |
+| Nuts, seeds and dried fruit | 894 | 268 | 291 |
+| Ice creams and frozen desserts | 375 | 3 | 24 |
+
+Protein bars barely moved: 59 of the 99 have no ingredient list at all, and the partial ones mostly stop at
+compound entries ("Protein Blend", "Brown Rice Crispy", "Dark Compound No Added Sugar").
+
+Diet "yes" counts after round 5: vegetarian 2,712 (was 2,071), vegan 1,970 (was 1,582). Pack marks: 5,974
+vegetarian, 104 non-vegetarian, 224 vegan.
+
+### Spot-check: additives and diets (round 5)
+
+- **Fewer additives:** all 5,455 products that pass the preset (excluding artificial colours, artificial
+  sweeteners, preservatives and flavour enhancers) were fetched from the API; none lists a recognised member
+  of those groups.
+- **Diet origin:** no product that is vegetarian or eggetarian "yes" contains an additive whose vegetarian
+  origin is "no" (E120, E904); no vegan "yes" contains one whose vegan origin is "no" (also E901, E913).
+- **Hand check:** 20 complete labels that contain an additive, drawn at random with a fixed seed, were read
+  against their label text. Every entry resolved to the right term; diet answers followed the rules (for
+  example, nachos with E627/E631 and no pack mark are vegetarian "unknown"; bread with E471 and the green dot
+  is vegetarian "yes", vegan "unknown"; granola with honey is not vegan).
+- **Judgement call:** four green-dot products contain shellac (E904) or carmine (E120), so they show "Not
+  vegetarian" next to "Vegetarian mark on pack". Shellac is treated as not vegetarian, as in OFF.
 
 ### Spot-check (snapshot 2026-12-08)
 

@@ -19,7 +19,9 @@ it('suggests from the API vocabulary and shows API results', async () => {
             groups: testVocabulary.groups.map((g) => ({ synonyms: [], rationale: null, ...g })),
             counts: { 'refined-wheat-flour': 1 },
           }
-        : { items: [apiProduct], total: 1, limit: 100, offset: 0, nextOffset: null, ignoredTerms: [] }
+        : url.pathname === '/api/v1/shelves'
+          ? { shelves: [{ id: 'snack-bars', name: 'Snack and nut bars', products: 1, complete: 1 }] }
+          : { items: [apiProduct], total: 1, limit: 100, offset: 0, nextOffset: null, ignoredTerms: [] }
     return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
   })
   window.history.replaceState(null, '', '/#/')

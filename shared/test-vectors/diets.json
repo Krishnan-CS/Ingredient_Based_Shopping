@@ -221,5 +221,145 @@
       "vegan": "no",
       "jain": "yes"
     }
+  },
+  {
+    "name": "carmine (E120) rules out every diet",
+    "ingredients": [
+      "Sugar",
+      "E120"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "E471 of uncertain origin: vegan and vegetarian unknown",
+    "ingredients": [
+      "Sugar",
+      "INS 471"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "E471 with a stated plant source counts as plant",
+    "ingredients": [
+      "Sugar",
+      {
+        "text": "INS 471 (from vegetable oil)",
+        "resolvesAs": "INS 471"
+      }
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "yes",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "green dot vouches for E471 for vegetarian and eggetarian, not vegan or Jain",
+    "ingredients": [
+      "Sugar",
+      "INS 471"
+    ],
+    "status": "complete",
+    "marks": [
+      "vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "brown dot rules out every diet",
+    "ingredients": [
+      "Sugar",
+      "Salt"
+    ],
+    "status": "complete",
+    "marks": [
+      "non-vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "green dot never overrides gelatin",
+    "ingredients": [
+      "Sugar",
+      "Gelatin"
+    ],
+    "status": "complete",
+    "marks": [
+      "vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "green dot does not complete a partial label",
+    "ingredients": [
+      "Sugar"
+    ],
+    "status": "partial",
+    "marks": [
+      "vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "unknown",
+      "eggetarian": "unknown",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
+  },
+  {
+    "name": "beeswax (E901) is vegetarian but not vegan or Jain",
+    "ingredients": [
+      "Sugar",
+      "E901"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "no",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "shellac (E904) is not vegetarian",
+    "ingredients": [
+      "Sugar",
+      "E904"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "no",
+      "eggetarian": "no",
+      "vegan": "no",
+      "jain": "no"
+    }
   }
 ]

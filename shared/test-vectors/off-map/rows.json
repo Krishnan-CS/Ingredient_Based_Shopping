@@ -1312,5 +1312,362 @@
     "expected": {
       "brand": null
     }
+  },
+  {
+    "name": "diet marks: green dot and vegetarian label become one mark; the EU recycling green dot is ignored",
+    "row": {
+      "code": "8900000000019",
+      "lang": "en",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Masala Peanuts"
+        },
+        {
+          "lang": "en",
+          "text": "Masala Peanuts"
+        }
+      ],
+      "brands": "Haldiram's,Haldirams",
+      "quantity": "200 g",
+      "product_quantity": "200",
+      "product_quantity_unit": "g",
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        },
+        {
+          "lang": "en",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        }
+      ],
+      "ingredients": "[{\"id\": \"en:peanut\", \"text\": \"Peanuts\", \"percent\": 60}, {\"id\": \"en:chickpea-flour\", \"text\": \"Gram flour\"}, {\"id\": \"en:palm-olein\", \"text\": \"Palmolein oil\"}, {\"id\": \"en:spice\", \"text\": \"Spices\", \"ingredients\": [{\"id\": \"en:chilli\", \"text\": \"Chilli\"}, {\"id\": \"en:e471\", \"text\": \"INS 471\"}]}]",
+      "ingredients_tags": [
+        "en:peanut"
+      ],
+      "ingredients_analysis_tags": [
+        "en:vegan",
+        "en:palm-oil"
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": 560,
+          "100g": 560,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "proteins",
+          "value": 20,
+          "100g": 20,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "carbohydrates",
+          "value": 35,
+          "100g": 35,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sugars",
+          "value": 4,
+          "100g": 4,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "fat",
+          "value": 38,
+          "100g": 38,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "saturated-fat",
+          "value": 15,
+          "100g": 15,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sodium",
+          "value": 0.4,
+          "100g": 0.4,
+          "serving": null,
+          "unit": "g"
+        }
+      ],
+      "nutrition_data_per": "100g",
+      "nova_group": 4,
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts"
+      ],
+      "countries_tags": [
+        "en:india"
+      ],
+      "unique_scans_n": 12,
+      "popularity_key": 99,
+      "last_modified_t": 1700000000,
+      "labels_tags": [
+        "en:green-dot-india",
+        "en:vegetarian",
+        "en:green-dot",
+        "en:no-preservatives"
+      ]
+    },
+    "expected": {
+      "id": "off-8900000000019",
+      "dietMarks": [
+        "vegetarian"
+      ]
+    }
+  },
+  {
+    "name": "diet marks: brown dot and a vegan label are both kept",
+    "row": {
+      "code": "8900000000020",
+      "lang": "en",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Masala Peanuts"
+        },
+        {
+          "lang": "en",
+          "text": "Masala Peanuts"
+        }
+      ],
+      "brands": "Haldiram's,Haldirams",
+      "quantity": "200 g",
+      "product_quantity": "200",
+      "product_quantity_unit": "g",
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        },
+        {
+          "lang": "en",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        }
+      ],
+      "ingredients": "[{\"id\": \"en:peanut\", \"text\": \"Peanuts\", \"percent\": 60}, {\"id\": \"en:chickpea-flour\", \"text\": \"Gram flour\"}, {\"id\": \"en:palm-olein\", \"text\": \"Palmolein oil\"}, {\"id\": \"en:spice\", \"text\": \"Spices\", \"ingredients\": [{\"id\": \"en:chilli\", \"text\": \"Chilli\"}, {\"id\": \"en:e471\", \"text\": \"INS 471\"}]}]",
+      "ingredients_tags": [
+        "en:peanut"
+      ],
+      "ingredients_analysis_tags": [
+        "en:vegan",
+        "en:palm-oil"
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": 560,
+          "100g": 560,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "proteins",
+          "value": 20,
+          "100g": 20,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "carbohydrates",
+          "value": 35,
+          "100g": 35,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sugars",
+          "value": 4,
+          "100g": 4,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "fat",
+          "value": 38,
+          "100g": 38,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "saturated-fat",
+          "value": 15,
+          "100g": 15,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sodium",
+          "value": 0.4,
+          "100g": 0.4,
+          "serving": null,
+          "unit": "g"
+        }
+      ],
+      "nutrition_data_per": "100g",
+      "nova_group": 4,
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts"
+      ],
+      "countries_tags": [
+        "en:india"
+      ],
+      "unique_scans_n": 12,
+      "popularity_key": 99,
+      "last_modified_t": 1700000000,
+      "labels_tags": [
+        "en:brown-dot-india",
+        "en:vegan"
+      ]
+    },
+    "expected": {
+      "id": "off-8900000000020",
+      "dietMarks": [
+        "non-vegetarian",
+        "vegan"
+      ]
+    }
+  },
+  {
+    "name": "diet marks: no label tags give no marks",
+    "row": {
+      "code": "8900000000021",
+      "lang": "en",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Masala Peanuts"
+        },
+        {
+          "lang": "en",
+          "text": "Masala Peanuts"
+        }
+      ],
+      "brands": "Haldiram's,Haldirams",
+      "quantity": "200 g",
+      "product_quantity": "200",
+      "product_quantity_unit": "g",
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        },
+        {
+          "lang": "en",
+          "text": "Peanuts (60%), Gram flour, Palmolein oil"
+        }
+      ],
+      "ingredients": "[{\"id\": \"en:peanut\", \"text\": \"Peanuts\", \"percent\": 60}, {\"id\": \"en:chickpea-flour\", \"text\": \"Gram flour\"}, {\"id\": \"en:palm-olein\", \"text\": \"Palmolein oil\"}, {\"id\": \"en:spice\", \"text\": \"Spices\", \"ingredients\": [{\"id\": \"en:chilli\", \"text\": \"Chilli\"}, {\"id\": \"en:e471\", \"text\": \"INS 471\"}]}]",
+      "ingredients_tags": [
+        "en:peanut"
+      ],
+      "ingredients_analysis_tags": [
+        "en:vegan",
+        "en:palm-oil"
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": 560,
+          "100g": 560,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "proteins",
+          "value": 20,
+          "100g": 20,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "carbohydrates",
+          "value": 35,
+          "100g": 35,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sugars",
+          "value": 4,
+          "100g": 4,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "fat",
+          "value": 38,
+          "100g": 38,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "saturated-fat",
+          "value": 15,
+          "100g": 15,
+          "serving": null,
+          "unit": "g"
+        },
+        {
+          "name": "sodium",
+          "value": 0.4,
+          "100g": 0.4,
+          "serving": null,
+          "unit": "g"
+        }
+      ],
+      "nutrition_data_per": "100g",
+      "nova_group": 4,
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts"
+      ],
+      "countries_tags": [
+        "en:india"
+      ],
+      "unique_scans_n": 12,
+      "popularity_key": 99,
+      "last_modified_t": 1700000000
+    },
+    "expected": {
+      "id": "off-8900000000021",
+      "dietMarks": []
+    }
   }
 ]

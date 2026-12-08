@@ -48,6 +48,26 @@ docker compose run --rm migrate python -m app.ingest.off_export extract
 
 About two thirds of India products have no ingredient list on Open Food Facts, and some list ingredients the vocabulary doesn't recognise. Every product therefore has a label status, "complete", "partial" or "missing", and the app says which. `src/data/README.md` covers snapshots, curation, coverage figures and the spot-check.
 
+## Browsing
+
+The browse page (`#/`) starts from the whole catalog:
+- **Shelves:** "Shop by shelf" lists shelves such as Breakfast cereals, Muesli and granola, Protein bars and
+  Namkeen, with how many products have fully recognised labels. Choosing one searches within it; its chip
+  removes it and keeps the other filters. Shelves come from OFF categories and product names
+  (`src/data/curation/shelves.json`).
+- **Commonly avoided:** one-tap exclusions for palm oil, added sugars, refined flour, hydrogenated fats,
+  artificial colours, artificial sweeteners, flavour enhancers and preservatives, each with its reason. "Fewer
+  additives" excludes the last four together; other additives, such as emulsifiers, stay allowed.
+- **Nutrition:** thresholds per 100 g (100 ml for drinks): protein and fibre minimums; sugar, added sugars,
+  sodium and saturated fat maximums. A product whose label doesn't state a filtered nutrient doesn't pass, and
+  the results say how many were left out for that reason.
+- **Diet marks:** product pages show the FSSAI green or brown dot ("Vegetarian mark on pack"). The green dot
+  settles additives of uncertain origin (E471, E631) for vegetarians; it never outweighs an animal ingredient
+  on the label.
+
+Every filter is in the URL, with the API's parameter names (`#/?shelf=muesli-granola&protein_min=10`). The
+Ask page (`#/ask`) is a placeholder for AI search.
+
 ## Recommendations
 
 With preferences saved (`#/preferences`), results can be shown in "Recommended for you" order, and product pages show "Better choices". Hard rules decide which products can be recommended:
@@ -65,6 +85,16 @@ Measured on the compose stack with the full catalog (200 mixed requests, one at 
 | Recommended order (70) | 17.6 ms | 39.0 ms |
 | Better choices (50) | 18.2 ms | 26.0 ms |
 | All (200) | 16.5 ms | 34.6 ms |
+
+With shelves, nutrient thresholds and additives (200 mixed requests, one at a time):
+
+| Requests | Median | p95 |
+|---|---:|---:|
+| Search, ingredient filters only (40) | 13.4 ms | 17.0 ms |
+| Search with shelf and nutrient thresholds (70) | 7.4 ms | 11.8 ms |
+| Recommended order with shelf and nutrient thresholds (60) | 10.1 ms | 15.7 ms |
+| Shelves (30) | 1.2 ms | 1.8 ms |
+| All (200) | 9.0 ms | 16.1 ms |
 
 ## Local development without containers (conda)
 

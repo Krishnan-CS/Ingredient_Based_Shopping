@@ -8,9 +8,22 @@ the catalog importer uses them when a label's text matches no synonym.
 OFF_ALLERGENS maps OFF allergen tags to our terms; OFF_STOP_LIST names broad OFF taxonomy parents
 that must never be used to resolve an ingredient (see the importer's parent walk).
 Every OFF id may map to one term only; the script refuses to write a vocabulary that breaks this.
+
+Additives are generated, not hand-written: one term per E-number additive that appears in the latest
+India snapshot (data/raw/openfoodfacts/<date>/), named and classed from OFF's additives taxonomy saved
+there, with the corrections in src/data/curation/additives.json. Reading the snapshot needs DuckDB, so
+run this in the ibs conda env.
 """
+import glob
+import gzip
 import json
 import os
+import re
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SNAPSHOTS = os.path.join(ROOT, "data", "raw", "openfoodfacts")
+ADDITIVES_CURATION = os.path.join(ROOT, "src", "data", "curation", "additives.json")
 
 INGREDIENTS = """
 refined-wheat-flour | Refined wheat flour | maida; refined flour; refined wheat flour maida; wheat flour refined; refined wheat flour (maida); maida refined wheat flour; wheat flour maida; enriched wheat flour; wheat flour; maida refined wheat flour | en:maida; en:refined-wheat-flour; en:wheat-flour
@@ -77,7 +90,7 @@ honey | Honey | | en:honey
 brown-sugar | Brown sugar | | en:brown-sugar
 fructose | Fructose | fructose syrup | en:fructose; en:fructose-syrup
 maltitol | Maltitol |
-caramel | Caramel | caramel colour
+caramel | Caramel
 milk | Milk | toned milk; whole milk; fresh milk; double toned milk; skimmed milk; standardised milk; skim milk; pasteurized double toned milk; pasteurised toned milk; pasteurized toned milk | en:milk; en:whole-milk; en:double-toned-milk; en:skimmed-milk
 milk-solids | Milk solids | milk powder; skimmed milk powder; whole milk powder; dairy solids; milk solid; skim milk powder; dairy whitener | en:milk-powder; en:milk-solids; en:skimmed-milk-powder; en:whole-milk-powder
 whey | Whey | whey powder; whey solids; whey protein isolate; whey protein; lactose rich deproteinized whey permeate powder; whey protein blend; whey permeate | en:whey; en:whey-powder; en:whey-protein; en:whey-protein-isolate; en:whey-protein-blend
@@ -109,26 +122,27 @@ vegetables | Vegetables (unspecified) | vegetables; dehydrated vegetables; mixed
 vinegar | Vinegar | natural vinegar; synthetic vinegar | en:vinegar
 soy-sauce | Soy sauce | soybean sauce; soya sauce; soya sauce powder; soy sauce powder | en:soy-sauce
 soy | Soy | soya; soybean; soya flour; soy flour; soya protein; soy protein; soya flakes; defatted soya; soy protein isolate; soya protein isolate; soyabean; soya bean; texturized soy protein; soy nuggets; soyabeans; soya chunks | en:soy-protein; en:soy-protein-isolate; en:soya; en:soya-flour; en:soybean
-soy-lecithin | Soy lecithin | soya lecithin; lecithin | en:soya-lecithin
+soy-lecithin | Soy lecithin | soya lecithin | en:soya-lecithin
 protein-isolate | Protein isolate (unspecified) | protein isolate
 dietary-fibre | Dietary fibre | inulin; oat fibre; fibre; dietary fiber; oligofructose; fructooligosaccharides; fructo oligosaccharides | en:inulin; en:oat-fibre; en:fiber; en:oligofructose; en:fructooligosaccharide
 vitamins | Vitamins | vitamin; vitamins and minerals; vitamin premix; vitamins mineral; vitamins minerals; fortified with vitamin a d; vitamin a d; vitamin b2; vitamin b3; riboflavin; niacinamide; niacin; tocopheryl acetate | en:vitamins; en:niacinamide; en:tocopheryl-acetate
 minerals | Minerals | mineral; mineral premix | en:minerals
 flavouring | Flavouring | flavour; flavours; flavouring substances; natural flavouring substances; nature identical flavouring substances; artificial flavouring substances; artificial flavouring substance; natural and nature identical flavouring substances; added flavour; added flavours; flavouring; flavoring; flavor; natural flavour; natural flavours; natural flavors; natural flavouring substance; nature identical flavouring substance; nature identical flavoring substance; nature identical flavouring substances mango; nature identical and natural flavouring substances; natural flavours and natural flavouring substances; added natural or nature identical flavouring substances; mango flavours; nature identical artificial flavouring substances; artificial flavour; dark chocolate flavour; natural flavouring; nature identical flavouring; nature identical flavour; flavouring substance; nature identical flavoring substances; artificial flavoring substances; artificial flavouring; as flavouring agent; vanillin; ethyl vanillin; nature identical; nature identical and artificial; natural and nature identical; used as natural flavouring agent; used as flavouring agents; used as flavouring agent; artificial flavouring substances vanilla; artificial flavouring substances chocolate | en:flavouring; en:natural-flavouring; en:nature-identical-flavouring; en:artificial-flavouring; en:flavouring-substance; en:vanillin; en:ethylvanillin; en:natural-and-nature-identical
 emulsifier | Emulsifier | emulsifiers; permitted emulsifiers; emulsifying agent; emulsifier of vegetable; permitted emulsifier; emulsifier of vegetable origin | en:emulsifier; en:permitted-emulsifier
-raising-agent | Raising agent | raising agents; leavening agent; leavening agents; baking powder; baking soda | en:raising-agent; en:baking-powder
-acidity-regulator | Acidity regulator | acidity regulators; acidifier; citric acid; citric acid powder | en:acidity-regulator
+raising-agent | Raising agent | raising agents; leavening agent; leavening agents; baking powder | en:raising-agent; en:baking-powder
+acidity-regulator | Acidity regulator | acidity regulators; acidifier | en:acidity-regulator
 stabiliser | Stabiliser | stabilizer; stabilizers; stabilisers | en:stabiliser
 thickener | Thickener | thickeners | en:thickener
 preservative | Preservative | preservatives; class ii preservative; contains permitted class ii preservative; contains permitted class ii preservatives; permitted class ii preservative; permitted class ii preservatives; class ii preservatives | en:preservative; en:permitted-class-ii-preservative
-antioxidant | Antioxidant | antioxidants; ascorbic acid; rosemary extract; permitted antioxidant | en:antioxidant
-colour | Colour | colours; permitted colour; natural colour; synthetic food colour; colour (caramel); food colour; contains permitted natural colour; contains permitted synthetic food colour; contains permitted synthetic food colours; contains permitted natural food colour; food colours; synthetic food colours; natural food colour; permitted food colour; permitted natural colour; food color; permitted synthetic food colour | en:colour
+antioxidant | Antioxidant | antioxidants; rosemary extract; permitted antioxidant | en:antioxidant
+colour | Colour | colours; permitted colour; synthetic food colour; food colour; contains permitted synthetic food colour; contains permitted synthetic food colours; food colours; synthetic food colours; permitted food colour; food color; permitted synthetic food colour | en:colour
+natural-colour | Natural colour | natural colour; contains permitted natural colour; contains permitted natural food colour; natural food colour; permitted natural colour; natural colours; natural food colours | en:natural-colour
 humectant | Humectant | humectants | en:humectant
-flavour-enhancer | Flavour enhancer | flavour enhancers; msg; monosodium glutamate; flavou enhancer | en:flavour-enhancer
+flavour-enhancer | Flavour enhancer | flavour enhancers; flavou enhancer | en:flavour-enhancer
 flour-treatment-agent | Flour treatment agent | flour improver; improver; dough conditioner; improvers; bread improver | en:flour-treatment-agent
-anticaking-agent | Anticaking agent | anti caking agent; anticaking agents; silicon dioxide | en:anti-caking-agent
+anticaking-agent | Anticaking agent | anti caking agent; anticaking agents | en:anti-caking-agent
 glazing-agent | Glazing agent | | en:glazing-agent
-sweetener | Sweetener (non-sugar) | sweeteners; artificial sweetener; sucralose; stevia; sweetener | en:sweetener
+sweetener | Sweetener (non-sugar) | sweeteners; artificial sweetener; sweetener | en:sweetener
 vanilla | Vanilla | | en:vanilla
 coconut | Coconut | desiccated coconut; coconut powder | en:coconut; en:desiccated-coconut
 nuts | Nuts (unspecified) | mixed nuts; nut; nuts | en:nut; en:tree-nut
@@ -342,24 +356,170 @@ def parse_groups(text):
     return out
 
 
+
+
+def normalize(name):
+    """Same as src/domain/normalize.ts: accents, case and punctuation ignored."""
+    s = unicodedata.normalize("NFKD", name)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^\w]+|_", " ", s).strip()
+
+
+def latest_snapshot():
+    dirs = sorted(d for d in glob.glob(os.path.join(SNAPSHOTS, "*")) if os.path.exists(os.path.join(d, "india.parquet")))
+    if not dirs:
+        raise SystemExit(f"No India snapshot with india.parquet under {SNAPSHOTS}")
+    return dirs[-1]
+
+
+def used_additive_tags(snapshot, taxonomy):
+    """OFF additive tags that appear in the snapshot's ingredients_tags."""
+    try:
+        import duckdb
+    except ImportError:
+        raise SystemExit("DuckDB is needed to read the snapshot: run this script in the ibs conda env") from None
+    path = os.path.join(snapshot, "india.parquet").replace("'", "''")
+    rows = duckdb.sql(f"SELECT DISTINCT unnest(ingredients_tags) FROM read_parquet('{path}')").fetchall()
+    return sorted(t for (t,) in rows if t in taxonomy and taxonomy[t].get("e_number"))
+
+
+_CODE = re.compile(r"^e(\d+)([a-z]*)$")
+
+
+def code_forms(code):
+    """E322 -> e322, e 322, ins 322, ins322, 322; sub-letters (e500ii) also in spaced form, as normalize() leaves "500(ii)"."""
+    num, suffix = _CODE.match(code).groups()
+    forms = [f"e{num}{suffix}", f"e {num}{suffix}", f"ins {num}{suffix}", f"ins{num}{suffix}", f"{num}{suffix}"]
+    if suffix:
+        forms += [f"e{num} {suffix}", f"e {num} {suffix}", f"ins {num} {suffix}", f"{num} {suffix}"]
+    return forms
+
+
+def off_common_name(entry):
+    """OFF names additives "E330 - Citric acid"; keep the part after the dash."""
+    name = (entry.get("name") or {}).get("en", "")
+    return name.split(" - ", 1)[1].strip() if " - " in name else ""
+
+
+def additive_terms(taken):
+    """Generate additive ingredient terms and class groups. `taken` maps normalized names already owned by
+    hand-written terms; a generated name that collides is dropped (hand-written wins) and reported."""
+    curation = json.load(open(ADDITIVES_CURATION))
+    snapshot = latest_snapshot()
+    taxonomy = json.load(gzip.open(os.path.join(snapshot, "additives-taxonomy.json.gz")))
+    groups = {g["id"]: {**g, "members": list(g["general"])} for g in curation["classGroups"]}
+    listed = {}
+    for g in curation["classGroups"]:
+        for code in g["codes"]:
+            listed.setdefault(code, []).append(g["id"])
+    terms, dropped = [], []
+    for tag in used_additive_tags(snapshot, taxonomy):
+        code = tag.split(":", 1)[1]
+        if code in curation["skip"] or not _CODE.match(code):
+            continue
+        entry = taxonomy[tag]
+        common = curation["names"].get(code) or off_common_name(entry)
+        label = "E" + code[1:]
+        term = {"id": code, "name": f"{label} {common}" if common else label}
+        names = [term["name"]] + code_forms(code) + ([common] if common else []) + curation["synonyms"].get(code, [])
+        synonyms = []
+        for n in names:
+            key = normalize(n)
+            if not key or key in [normalize(x) for x in synonyms]:
+                continue
+            if key in taken and taken[key] != code:
+                dropped.append(f'{code}: "{n}" (owned by {taken[key]})')
+                continue
+            taken[key] = code
+            synonyms.append(n)
+        if synonyms and normalize(synonyms[0]) == normalize(term["name"]):
+            synonyms = synonyms[1:]
+        term["synonyms"] = synonyms
+        term["offIds"] = [tag]
+        origin = {}
+        for diet in ("vegetarian", "vegan"):
+            value = (entry.get(diet) or {}).get("en")
+            if value in ("no", "maybe"):
+                origin[diet] = value
+        for diet, value in curation["dietOrigin"].get(code, {}).items():
+            if value is None:
+                origin.pop(diet, None)
+            else:
+                origin[diet] = value
+        if origin:
+            term["dietOrigin"] = origin
+        terms.append(term)
+        # Class groups: a curated code list wins outright; otherwise OFF's classes; otherwise the INS range.
+        classes = {c.strip() for c in (entry.get("additives_classes") or {}).get("en", "").split(",") if c.strip()}
+        member_of = listed.get(code) or [g["id"] for g in curation["classGroups"] if classes & set(g["offClasses"])]
+        if not member_of:
+            num = int(_CODE.match(code).group(1))
+            member_of = [g["id"] for g in curation["classGroups"] if any(lo <= num <= hi for lo, hi in g.get("inRange", []))][:1]
+        for gid in member_of:
+            groups[gid]["members"].append(code)
+        for gid in curation["extraGroups"].get(code, []):
+            groups.setdefault(gid, None)
+    class_groups = [
+        {"id": g["id"], "name": g["name"], "synonyms": [], "members": g["members"], "rationale": g["rationale"]}
+        for g in groups.values()
+        if g is not None
+    ]
+    extra = {gid: [c for c, gs in curation["extraGroups"].items() if gid in gs and any(t["id"] == c for t in terms)] for gid in {g for gs in curation["extraGroups"].values() for g in gs}}
+    return terms, class_groups, extra, dropped, os.path.basename(snapshot)
+
+
+def check_unique_names(vocab):
+    """Every name and synonym, after normalization, must belong to one term (as the TS and Python loaders check)."""
+    owner, errors = {}, []
+    for term in vocab["ingredients"] + vocab["groups"]:
+        for name in [term["name"], *term.get("synonyms", [])]:
+            key = normalize(name)
+            if key and key in owner and owner[key] != term["id"]:
+                errors.append(f'"{name}" belongs to both "{owner[key]}" and "{term["id"]}"')
+            owner.setdefault(key, term["id"])
+    return errors
+
+
 def build():
     vocab = {"ingredients": parse_ingredients(INGREDIENTS), "groups": parse_groups(GROUPS)}
+    taken = {}
+    for term in vocab["ingredients"] + vocab["groups"]:
+        for name in [term["name"], *term.get("synonyms", [])]:
+            taken.setdefault(normalize(name), term["id"])
+    additives, class_groups, extra, dropped, snapshot = additive_terms(taken)
+    vocab["ingredients"] += additives
+    vocab["groups"] += class_groups
+    by_id = {g["id"]: g for g in vocab["groups"]}
+    for gid, codes in extra.items():
+        if gid not in by_id:
+            raise SystemExit(f'additives.json extraGroups names unknown group "{gid}"')
+        by_id[gid]["members"] += [c for c in codes if c not in by_id[gid]["members"]]
+    by_id["additives"]["members"] += [t["id"] for t in additives]
+    vocab["additivesFrom"] = snapshot
     terms = {t["id"]: t for t in vocab["ingredients"] + vocab["groups"]}
+    for g in vocab["groups"]:
+        unknown = [m for m in g["members"] if m not in terms]
+        if unknown:
+            raise SystemExit(f'Group "{g["id"]}" lists unknown members: {unknown}')
+    if dropped:
+        print(f"{len(dropped)} generated additive names dropped because a hand-written term owns them:")
+        for d in dropped:
+            print("  " + d)
     for tag, term_id in parse_pairs(OFF_ALLERGENS):
         if term_id not in terms:
             raise SystemExit(f'OFF_ALLERGENS: "{tag}" maps to unknown term "{term_id}"')
         terms[term_id].setdefault("offAllergenIds", []).append(tag)
     vocab["offStopList"] = [s.strip() for s in OFF_STOP_LIST.split() if s.strip()]
-    errors = check_unique_off_ids(vocab)
+    errors = check_unique_off_ids(vocab) + check_unique_names(vocab)
     if errors:
         raise SystemExit("Vocabulary not written:\n  " + "\n  ".join(errors))
     return vocab
 
 
 if __name__ == "__main__":
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     vocab = build()
-    with open(os.path.join(root, "src", "data", "vocabulary.json"), "w") as f:
+    with open(os.path.join(ROOT, "src", "data", "vocabulary.json"), "w") as f:
         json.dump(vocab, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"{len(vocab['ingredients'])} ingredients, {len(vocab['groups'])} groups")
+    additives = sum(1 for t in vocab["ingredients"] if _CODE.match(t["id"]))
+    print(f"{len(vocab['ingredients'])} ingredients ({additives} additives), {len(vocab['groups'])} groups")

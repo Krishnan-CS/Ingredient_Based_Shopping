@@ -120,6 +120,9 @@ product = Table(
     Column("nova_group", SmallInteger),
     Column("popularity", Integer),
     Column("unrecognised", JSONB, nullable=False, server_default="[]"),
+    # Added by migration 0005 (shelves and diet marks).
+    Column("shelves", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("diet_marks", ARRAY(Text), nullable=False, server_default="{}"),
     CheckConstraint("net_qty_unit in ('g', 'ml', 'pieces')", name="product_net_qty_unit"),
     CheckConstraint("nutrition_basis in ('100g', '100ml')", name="product_nutrition_basis"),
     schema="catalog",

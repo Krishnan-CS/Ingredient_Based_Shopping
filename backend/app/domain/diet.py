@@ -1,16 +1,25 @@
-"""Diet compatibility (spec: product-catalog, "Diet compatibility").
+"""Diet compatibility (spec: product-catalog, "Diet compatibility", "Additives of possibly animal origin",
+"Diet marks on the pack").
 
-A product is "no" for a diet when its composition contains a group the diet rules out, whatever its label
-status; "yes" only when its label is complete and nothing rules the diet out; otherwise "unknown".
-Open Food Facts' own analysis can only make us more cautious: if it calls a product non-vegetarian or
-non-vegan where we would say "yes", the answer becomes "unknown" and the disagreement is reported.
+For each diet, in this order:
+1. "no" when the composition contains a group the diet rules out, an additive whose origin always rules it
+   out, or the pack carries the non-vegetarian mark - whatever the label status;
+2. "unknown" when the label is not complete;
+3. "unknown" when an additive may be of animal origin for that diet - unless the pack's vegetarian mark
+   vouches for it (vegetarian and eggetarian only); an entry that names a plant source is not counted;
+4. "unknown" when Open Food Facts' own analysis contradicts the diet (reported as a disagreement);
+5. otherwise "yes".
 """
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Literal
+
+from .normalize import normalize
+from .types import TermId, Vocabulary
 
 Diet = Literal["vegetarian", "eggetarian", "vegan", "jain"]
 DietValue = Literal["yes", "no", "unknown"]
@@ -37,6 +46,36 @@ _OFF_CONTRADICTS: Mapping[str, tuple[Diet, ...]] = {
 }
 
 
+Origin = Literal["no", "maybe"]
+OriginDiet = Literal["vegetarian", "vegan"]
+
+# An additive entry that names one of these is taken to be from a plant ("E471 (from vegetable oil)").
+_PLANT_SOURCE = re.compile(
+    r"\b(vegetable|vegetables|plant|plants|soy|soya|soybean|sunflower|palm|palmolein|rapeseed|canola|corn|maize|"
+    r"rice|cottonseed|groundnut|peanut|coconut|mustard|sesame|olive|seaweed|algae|algal|non animal)\b"
+)
+
+
+def additive_origins(entries: Iterable[tuple[TermId, str]], vocabulary: Vocabulary) -> dict[OriginDiet, Origin]:
+    """The worst origin concern per diet among a product's recognised entries.
+
+    `entries` are (term id, the entry's text with its sub-entries' text). A "maybe" is dropped when the text
+    names a plant source; a "no" never is. A vegetarian concern is also a vegan concern."""
+    worst: dict[OriginDiet, Origin] = {}
+    for term_id, text in entries:
+        term = vocabulary.terms.get(term_id)
+        if term is None or not term.diet_origin:
+            continue
+        plant = bool(_PLANT_SOURCE.search(normalize(text)))
+        for diet, value in term.diet_origin.items():
+            if diet not in ("vegetarian", "vegan") or (value == "maybe" and plant):
+                continue
+            for d in ("vegetarian", "vegan") if diet == "vegetarian" else ("vegan",):
+                if value == "no" or worst.get(d) != "no":
+                    worst[d] = "no" if value == "no" else "maybe"
+    return worst
+
+
 @dataclass
 class DietResult:
     flags: dict[Diet, DietValue]
@@ -45,15 +84,25 @@ class DietResult:
 
 
 def diet_flags(
-    composition: Iterable[str], label_status: LabelStatus, off_analysis_tags: Iterable[str] = ()
+    composition: Iterable[str],
+    label_status: LabelStatus,
+    off_analysis_tags: Iterable[str] = (),
+    origins: Mapping[OriginDiet, Origin] | None = None,
+    marks: Iterable[str] = (),
 ) -> DietResult:
+    """`origins` comes from additive_origins; `marks` are the pack's diet marks ("vegetarian",
+    "non-vegetarian", "vegan")."""
     present = set(composition)
     contradicted = {d for tag in off_analysis_tags for d in _OFF_CONTRADICTS.get(tag, ())}
+    origins = origins or {}
+    marks = set(marks)
     result = DietResult(flags={})
     for diet in DIETS:
-        if present.intersection(DIET_RULES[diet]):
+        origin = origins.get("vegan" if diet == "vegan" else "vegetarian")
+        vouched = diet in ("vegetarian", "eggetarian") and "vegetarian" in marks
+        if present.intersection(DIET_RULES[diet]) or origin == "no" or "non-vegetarian" in marks:
             value: DietValue = "no"
-        elif label_status != "complete":
+        elif label_status != "complete" or (origin == "maybe" and not vouched):
             value = "unknown"
         elif diet in contradicted:
             value = "unknown"

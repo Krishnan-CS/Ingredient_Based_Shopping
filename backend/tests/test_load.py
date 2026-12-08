@@ -142,3 +142,17 @@ def test_every_sample_product_is_complete(sample_db: Engine) -> None:
     assert eligible == 35
     assert load.source == "sample"
     assert load.summary["labelStatus"] == {"complete": 35, "partial": 0, "missing": 0}
+    # The sample has no OFF category tags: shelves come from names alone.
+    shelves = {k: v["products"] for k, v in load.summary["shelves"].items() if v["products"]}
+    assert shelves == {
+        "breakfast-cereals": 4,
+        "muesli-granola": 4,
+        "biscuits-cookies": 2,
+        "namkeen": 7,
+        "instant-noodles": 4,
+        "chocolates": 2,
+        "spreads": 3,
+        "breads-rusks": 1,
+        "sauces-ketchup": 3,
+    }
+    assert all(v["complete"] == v["products"] for v in load.summary["shelves"].values())

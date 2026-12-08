@@ -535,6 +535,14 @@
             "title": "Composition",
             "type": "array"
           },
+          "dietMarks": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Dietmarks",
+            "type": "array"
+          },
           "diets": {
             "$ref": "#/components/schemas/Diets"
           },
@@ -649,6 +657,14 @@
               }
             ]
           },
+          "shelves": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Shelves",
+            "type": "array"
+          },
           "traces": {
             "items": {
               "type": "string"
@@ -682,6 +698,17 @@
       },
       "ProductPage": {
         "properties": {
+          "ignoredShelf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ignoredshelf"
+          },
           "ignoredTerms": {
             "items": {
               "type": "string"
@@ -706,6 +733,17 @@
               }
             ],
             "title": "Leftout"
+          },
+          "leftOutNutrition": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leftoutnutrition"
           },
           "limit": {
             "title": "Limit",
@@ -911,6 +949,50 @@
           "reasons"
         ],
         "title": "Recommendation",
+        "type": "object"
+      },
+      "ShelfInfo": {
+        "properties": {
+          "complete": {
+            "title": "Complete",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "products": {
+            "title": "Products",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "products",
+          "complete"
+        ],
+        "title": "ShelfInfo",
+        "type": "object"
+      },
+      "ShelvesResponse": {
+        "properties": {
+          "shelves": {
+            "items": {
+              "$ref": "#/components/schemas/ShelfInfo"
+            },
+            "title": "Shelves",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shelves"
+        ],
+        "title": "ShelvesResponse",
         "type": "object"
       },
       "ValidationError": {
@@ -1182,6 +1264,138 @@
               "title": "Order",
               "type": "string"
             }
+          },
+          {
+            "description": "A shelf id (GET /shelves); unknown ids are ignored and reported",
+            "in": "query",
+            "name": "shelf",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A shelf id (GET /shelves); unknown ids are ignored and reported",
+              "title": "Shelf"
+            }
+          },
+          {
+            "description": "Protein at least this, g per 100 g/ml",
+            "in": "query",
+            "name": "protein_min",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Protein at least this, g per 100 g/ml",
+              "title": "Protein Min"
+            }
+          },
+          {
+            "description": "Fibre at least this, g per 100 g/ml",
+            "in": "query",
+            "name": "fibre_min",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fibre at least this, g per 100 g/ml",
+              "title": "Fibre Min"
+            }
+          },
+          {
+            "description": "Total sugars at most this, g per 100 g/ml",
+            "in": "query",
+            "name": "sugar_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Total sugars at most this, g per 100 g/ml",
+              "title": "Sugar Max"
+            }
+          },
+          {
+            "description": "Added sugars at most this, g per 100 g/ml",
+            "in": "query",
+            "name": "added_sugar_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Added sugars at most this, g per 100 g/ml",
+              "title": "Added Sugar Max"
+            }
+          },
+          {
+            "description": "Sodium at most this, mg per 100 g/ml",
+            "in": "query",
+            "name": "sodium_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sodium at most this, mg per 100 g/ml",
+              "title": "Sodium Max"
+            }
+          },
+          {
+            "description": "Saturated fat at most this, g per 100 g/ml",
+            "in": "query",
+            "name": "satfat_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Saturated fat at most this, g per 100 g/ml",
+              "title": "Satfat Max"
+            }
           }
         ],
         "responses": {
@@ -1416,6 +1630,27 @@
         "summary": "Replace all your preferences",
         "tags": [
           "profiles"
+        ]
+      }
+    },
+    "/api/v1/shelves": {
+      "get": {
+        "operationId": "get_shelves_api_v1_shelves_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelvesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Shop-by shelves with product counts",
+        "tags": [
+          "catalog"
         ]
       }
     },

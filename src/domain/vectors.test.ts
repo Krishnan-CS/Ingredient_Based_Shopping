@@ -10,11 +10,23 @@ import compositionCases from '../../shared/test-vectors/composition.json'
 import filterCases from '../../shared/test-vectors/filters.json'
 import validationCases from '../../shared/test-vectors/validation.json'
 import labelFilters from '../../shared/test-vectors/label-filters.json'
+import nutrientFilters from '../../shared/test-vectors/nutrient-filters.json'
+import shelfVectors from '../../shared/test-vectors/shelves.json'
+import { assignShelves } from './shelves'
+import realVocabularyCases from '../../shared/test-vectors/real-vocabulary.json'
+import realVocabulary from '../data/vocabulary.json'
 import type { IndexedProduct, LabelStatus } from './types'
 import { normalize, normalizeLabelText } from './normalize'
 import { buildVocabulary, resolveIngredient } from './vocabulary'
 import { validateCatalog } from './catalog'
-import { compositionOf, filterProducts, indexProducts } from './match'
+import {
+  compositionOf,
+  filterProducts,
+  indexProducts,
+  leftOutForNutrition,
+  passesNutrients,
+  type NutrientBounds,
+} from './match'
 
 const { vocabulary } = buildVocabulary(fixtureCatalog.vocabulary)
 const validated = validateCatalog(fixtureCatalog)
@@ -26,6 +38,20 @@ describe('shared vectors: normalize', () => {
   })
   it.each(normalizeCases.normalizeLabelText)('normalizeLabelText(%j) = %j', (input, expected) => {
     expect(normalizeLabelText(input)).toBe(expected)
+  })
+})
+
+describe('shared vectors: real vocabulary', () => {
+  const built = buildVocabulary(realVocabulary)
+  it('builds without errors', () => {
+    expect(built.errors).toEqual([])
+  })
+  it.each(realVocabularyCases.cases)('$name → $expected', ({ name, expected, inGroups }) => {
+    const got = resolveIngredient(built.vocabulary, name) ?? null
+    expect(got).toBe(expected)
+    if (got !== null) {
+      expect(built.vocabulary.groupsOf.get(got) ?? []).toEqual(expect.arrayContaining(inGroups))
+    }
   })
 })
 
@@ -90,5 +116,21 @@ describe('shared vectors: filters on incomplete labels', () => {
   )
   it.each(labelFilters.cases)('$name', ({ include, exclude, completeOnly, expected }) => {
     expect(filterProducts(products, { include, exclude, completeOnly }).map((p) => p.id)).toEqual(expected)
+  })
+})
+
+describe('shared vectors: nutrient thresholds', () => {
+  it.each(nutrientFilters.cases)('$name', ({ bounds, expected, leftOutNutrition }) => {
+    const b = bounds as NutrientBounds
+    expect(nutrientFilters.products.filter((p) => passesNutrients(p.nutrition, b)).map((p) => p.id)).toEqual(expected)
+    expect(nutrientFilters.products.filter((p) => leftOutForNutrition(p.nutrition, b)).map((p) => p.id)).toEqual(
+      leftOutNutrition,
+    )
+  })
+})
+
+describe('shared vectors: shelves', () => {
+  it.each(shelfVectors.cases)('$name', ({ productName, offCategories, expected }) => {
+    expect(assignShelves(productName, offCategories)).toEqual(expected)
   })
 })

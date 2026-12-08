@@ -20,6 +20,7 @@ def _row(code: str, countries: list[str], obsolete: bool | None, name: str = "Te
         '[{{"id":"en:sugar","text":"Sugar"}},{{"id":"en:salt","text":"salt"}}]' AS ingredients,
         ['en:sugar', 'en:salt']::VARCHAR[] AS ingredients_tags,
         ['en:vegan']::VARCHAR[] AS ingredients_analysis_tags,
+        ['en:green-dot-india']::VARCHAR[] AS labels_tags,
         []::VARCHAR[] AS allergens_tags, []::VARCHAR[] AS traces_tags,
         [{{'name': 'sodium', 'value': 0.4, '100g': 0.4, 'serving': NULL, 'unit': 'g'}}]::{_NUTRIMENT} AS nutriments,
         '100g' AS nutrition_data_per, 4 AS nova_group, ['en:snacks']::VARCHAR[] AS categories_tags,
@@ -50,6 +51,7 @@ _TYPES = {
     "ingredients": "VARCHAR",
     "ingredients_tags": "VARCHAR[]",
     "ingredients_analysis_tags": "VARCHAR[]",
+    "labels_tags": "VARCHAR[]",
     "allergens_tags": "VARCHAR[]",
     "traces_tags": "VARCHAR[]",
     "nutriments": _NUTRIMENT,
@@ -79,6 +81,7 @@ def product_row(code: str, name: str | None, tree: list[dict] | None, **extra: o
         "ingredients": json.dumps(tree) if tree is not None else None,
         "ingredients_tags": [],
         "ingredients_analysis_tags": [],
+        "labels_tags": [],
         "allergens_tags": [],
         "traces_tags": [],
         "nutriments": [

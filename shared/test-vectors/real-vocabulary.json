@@ -1,0 +1,27 @@
+{
+  "$comment": "Resolution against the real vocabulary (src/data/vocabulary.json), not the fixture. expected is the ingredient id a name resolves to (null: none); inGroups lists groups the resolved ingredient must belong to.",
+  "cases": [
+    { "name": "E322", "expected": "e322", "inGroups": ["emulsifier-additives"] },
+    { "name": "INS 322", "expected": "e322", "inGroups": ["emulsifier-additives"] },
+    { "name": "lecithin", "expected": "e322", "inGroups": ["emulsifier-additives", "soy-group"] },
+    { "name": "Soy lecithin", "expected": "soy-lecithin", "inGroups": ["emulsifier-additives", "soy-group"] },
+    { "name": "E500ii", "expected": "e500ii", "inGroups": ["raising-agent-additives"] },
+    { "name": "INS 500(ii)", "expected": "e500ii", "inGroups": ["raising-agent-additives"] },
+    { "name": "Sodium bicarbonate", "expected": "e500ii", "inGroups": ["raising-agent-additives"] },
+    { "name": "baking soda", "expected": "e500ii", "inGroups": ["raising-agent-additives"] },
+    { "name": "Emulsifier", "expected": "emulsifier", "inGroups": ["emulsifier-additives"] },
+    { "name": "Citric acid", "expected": "e330", "inGroups": ["acidity-regulator-additives"] },
+    { "name": "MSG", "expected": "e621", "inGroups": ["flavour-enhancer-additives"] },
+    { "name": "INS 102", "expected": "e102", "inGroups": ["artificial-colours"] },
+    { "name": "Permitted synthetic food colour", "expected": "colour", "inGroups": ["artificial-colours"] },
+    { "name": "Contains permitted natural colour", "expected": "natural-colour", "inGroups": ["natural-colours"] },
+    { "name": "Caramel colour", "expected": "e150", "inGroups": ["natural-colours"] },
+    { "name": "Sucralose", "expected": "e955", "inGroups": ["artificial-sweeteners"] },
+    { "name": "Stevia", "expected": "e960", "inGroups": [] },
+    { "name": "Sodium benzoate", "expected": "e211", "inGroups": ["preservative-additives"] },
+    { "name": "INS 441", "expected": "gelatin", "inGroups": ["gelatin-and-collagen"] },
+    { "name": "E120", "expected": "e120", "inGroups": ["natural-colours"] },
+    { "name": "Maida", "expected": "refined-wheat-flour", "inGroups": ["refined-flours"] },
+    { "name": "Sorghum syrup solids", "expected": null, "inGroups": [] }
+  ]
+}
