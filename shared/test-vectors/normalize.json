@@ -1,0 +1,54 @@
+{
+  "normalize": [
+    [
+      "  PALM OIL ",
+      "palm oil"
+    ],
+    [
+      "Palm-Oil",
+      "palm oil"
+    ],
+    [
+      "palm oil",
+      "palm oil"
+    ],
+    [
+      "Salt, iodised.",
+      "salt iodised"
+    ],
+    [
+      "Crème Fraîche",
+      "creme fraiche"
+    ],
+    [
+      "Refined Wheat Flour (Maida)",
+      "refined wheat flour maida"
+    ],
+    [
+      "गुड़ (Jaggery)",
+      "गड jaggery"
+    ],
+    [
+      "",
+      ""
+    ]
+  ],
+  "normalizeLabelText": [
+    [
+      "Refined Wheat Flour 68%",
+      "refined wheat flour"
+    ],
+    [
+      "Oats (40.5 %)",
+      "oats"
+    ],
+    [
+      "Sugar 1,5%",
+      "sugar"
+    ],
+    [
+      "Salt",
+      "salt"
+    ]
+  ]
+}

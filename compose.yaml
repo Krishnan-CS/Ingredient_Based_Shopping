@@ -1,0 +1,82 @@
+# Local stack. Start everything with:  docker compose up
+# Settings come from .env (copy .env.example). Then open http://localhost:5173 (WEB_PORT)
+#
+#   db       PostgreSQL 18, data kept in the pgdata volume
+#   migrate  one-shot: apply migrations, then load the sample catalog (idempotent; profiles untouched)
+#   api      FastAPI on :8000, reloads on changes to backend/app
+#   web      Vite dev server on :5173, proxies /api to the api service
+name: ibs
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: docker/backend.Dockerfile
+    target: dev
+  image: ibs-backend:dev
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  volumes:
+    - .:/app
+  environment:
+    LOADER_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ibs}:${POSTGRES_PASSWORD:-ibs}@db:5432/${POSTGRES_DB:-ibs}
+    DATABASE_URL: postgresql+psycopg://ibs_api:${API_DB_PASSWORD:-ibs_api}@db:5432/${POSTGRES_DB:-ibs}
+    API_DB_PASSWORD: ${API_DB_PASSWORD:-ibs_api}
+    API_LOG_LEVEL: ${API_LOG_LEVEL:-info}
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ibs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ibs}
+      POSTGRES_DB: ${POSTGRES_DB:-ibs}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 images keep data under /var/lib/postgresql/<major>/docker.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && python -m app.ingest.load --source sample"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *backend
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      target: dev
+    image: ibs-web:dev
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    volumes:
+      # Packages come from the image (/app/node_modules, built for Linux), never from the host checkout.
+      # Rebuild after changing package-lock.json: docker compose build web
+      - .:/app/repo
+    environment:
+      VITE_API_PROXY: http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

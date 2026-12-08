@@ -36,6 +36,33 @@ The importer only calls the product endpoint, one request at a time at most once
 per second, and backs off when OFF rate-limits it. Neither the app nor the tests
 call OFF.
 
+Every response is first saved unmodified to `data/raw/openfoodfacts/<fetch-date>/<barcode>.json`,
+with a `_source.json` naming the endpoint and licence. The snapshots for the 35 sample products
+are committed. To save fresh snapshots without changing `products.json`, run:
+
+```sh
+npm run import:off -- --snapshot-only
+```
+
+### Loading into the database
+
+The running app reads the catalog from PostgreSQL, not from these files. The loader validates
+the files first; if anything is invalid it loads nothing. Otherwise it replaces the catalog in
+one transaction:
+
+```sh
+cd backend && python -m app.ingest.load --source sample   # docker compose runs this on start
+```
+
+Re-running it is safe: each product is stored once, products removed from `products.json` are
+deleted, and preference profiles are never touched.
+
+After changing the sample catalog or the vocabulary, regenerate the API/browser parity cases:
+
+```sh
+npx tsx scripts/gen-sample-filter-vectors.ts   # writes shared/test-vectors/sample-filters.json
+```
+
 ## `vocabulary.json`: ingredients, synonyms and groups
 
 Generated from `scripts/build-vocabulary.py`. Edit the tables there, then run

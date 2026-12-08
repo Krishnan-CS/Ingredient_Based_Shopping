@@ -1,0 +1,26 @@
+# The one definition of the Python (and Node) toolchain.
+# Local:  conda env create -f environment.yml && conda activate ibs
+# Docker: docker/backend.Dockerfile installs from conda-lock.yml, generated from this file.
+# After editing: conda-lock -f environment.yml -p linux-64 -p osx-arm64
+name: ibs
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  # backend runtime
+  - fastapi=0.*
+  - uvicorn=0.*
+  - pydantic=2.*
+  - sqlalchemy=2.*
+  - psycopg=3.*
+  - alembic=1.*
+  # data tooling (used by catalog ingestion)
+  - python-duckdb=1.*
+  # dev tools
+  - pytest=8.*
+  - httpx=0.*
+  - ruff
+  - pyright
+  - conda-lock
+  - nodejs=24.*
+  - pip

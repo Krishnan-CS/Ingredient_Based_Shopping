@@ -5,5 +5,17 @@ coverage/
 *.log
 .env
 .env.*
+!.env.example
 .claude/settings.local.json
 .DS_Store
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw source snapshots: small per-product JSON snapshots are committed; bulk exports are not.
+data/raw/**/*.parquet
+data/raw/**/*.gz
+data/raw/**/*.jsonl

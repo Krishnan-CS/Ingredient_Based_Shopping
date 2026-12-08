@@ -1,8 +1,9 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
 import type { ProductSource } from '../sources/ProductSource'
+import { localService } from '../sources/localService'
 import { makeProduct, baseNutrition, testCatalog, testVocabulary } from '../test/fixtures'
 
 const source: ProductSource = { id: 'test', load: async () => testCatalog }
@@ -10,9 +11,14 @@ const source: ProductSource = { id: 'test', load: async () => testCatalog }
 async function renderAt(hash: string, src: ProductSource = source) {
   window.history.replaceState(null, '', `/${hash}`)
   const user = userEvent.setup()
-  render(<App source={src} />)
-  await screen.findByRole('combobox').catch(() => screen.findByRole('heading', { level: 1 }))
+  render(<App service={localService(src)} />)
+  await settled()
   return user
+}
+
+/** Wait until nothing on the page is still loading. */
+async function settled() {
+  await waitFor(() => expect(screen.queryByText(/^Loading /)).not.toBeInTheDocument())
 }
 
 const count = () => screen.getByText(/^\d+ products?$/)
@@ -157,6 +163,7 @@ describe('results list', () => {
     expect(screen.getByText('Must contain: Almonds')).toBeInTheDocument()
     expect(screen.getByText('Must not contain: Added sugars')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Clear all filters' }))
+    await settled()
     expect(count()).toHaveTextContent('6 products')
   })
 })
@@ -166,7 +173,7 @@ describe('product detail', () => {
     const user = await renderAt('#/?in=oats&ex=palm-oil')
     await user.click(screen.getByRole('link', { name: /Product oat-almond-bar/ }))
     expect(window.location.hash).toBe('#/p/oat-almond-bar?in=oats&ex=palm-oil')
-    expect(screen.getByRole('heading', { level: 1, name: 'Product oat-almond-bar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Product oat-almond-bar' })).toBeInTheDocument()
 
     const ingredients = screen.getByRole('region', { name: 'Ingredients' })
     const items = within(ingredients).getAllByRole('listitem')

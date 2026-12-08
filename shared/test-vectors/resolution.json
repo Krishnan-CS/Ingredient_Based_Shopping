@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Maida",
+    "expected": "refined-wheat-flour"
+  },
+  {
+    "name": "  PALM OIL ",
+    "expected": "palm-oil"
+  },
+  {
+    "name": "Palm-Oil",
+    "expected": "palm-oil"
+  },
+  {
+    "name": "palmolein",
+    "expected": "palm-oil"
+  },
+  {
+    "name": "Gur",
+    "expected": "jaggery"
+  },
+  {
+    "name": "Finger Millet",
+    "expected": "ragi"
+  },
+  {
+    "name": "Added sugars",
+    "expected": null
+  },
+  {
+    "name": "Millets",
+    "expected": null
+  },
+  {
+    "name": "Unobtainium",
+    "expected": null
+  }
+]

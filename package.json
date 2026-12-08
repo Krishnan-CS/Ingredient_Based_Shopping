@@ -12,7 +12,10 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "import:off": "tsx scripts/import-off.ts",
-    "catalog:check": "tsx scripts/check-catalog.ts"
+    "catalog:check": "tsx scripts/check-catalog.ts",
+    "postinstall": "npm --prefix tools/openapi ci --no-audit --no-fund --silent",
+    "api:types": "cd backend && python -m app.openapi ../src/api/openapi.json && node ../tools/openapi/generate.mjs ../src/api/openapi.json ../src/api/schema.ts",
+    "check:backend": "cd backend && ruff check . && ruff format --check . && pyright && python -m pytest"
   },
   "dependencies": {
     "react": "^19.3.1",

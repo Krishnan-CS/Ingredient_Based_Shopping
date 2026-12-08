@@ -1,0 +1,10 @@
+{
+  "name": "ibs-openapi-tools",
+  "private": true,
+  "description": "Isolated toolchain for generating src/api/schema.ts from the backend's OpenAPI document. openapi-typescript needs TypeScript 5's compiler API, which the app's TypeScript 7 does not provide, so it lives in its own install.",
+  "type": "module",
+  "dependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.0"
+  }
+}

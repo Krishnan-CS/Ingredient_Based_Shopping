@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
-import type { ProductSource } from '../sources/ProductSource'
+import type { CatalogService } from '../sources/CatalogService'
 import { CatalogProvider } from './catalog'
 import { ProductDetail } from './ProductDetail'
 import { ResultsView } from './ResultsView'
 import { matchProductPath, useHashLocation } from './router'
 
-export function App({ source }: { source: ProductSource }) {
+export function App({ service }: { service: CatalogService }) {
   return (
     <div className="app">
       <header className="masthead">
@@ -15,7 +15,7 @@ export function App({ source }: { source: ProductSource }) {
         <p className="tagline">Find packaged foods by what is in them, and what is not.</p>
       </header>
       <main className="main">
-        <CatalogProvider source={source}>
+        <CatalogProvider service={service}>
           <Routes />
         </CatalogProvider>
       </main>
