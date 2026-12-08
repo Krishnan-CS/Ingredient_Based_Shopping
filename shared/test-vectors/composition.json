@@ -1,0 +1,44 @@
+{
+  "maida-biscuit": [
+    "added-sugars",
+    "palm-oil",
+    "refined-wheat-flour",
+    "salt",
+    "sugar"
+  ],
+  "oat-almond-bar": [
+    "added-sugars",
+    "almonds",
+    "jaggery",
+    "oats"
+  ],
+  "oat-plain": [
+    "oats",
+    "salt"
+  ],
+  "ragi-cookie": [
+    "added-sugars",
+    "jaggery",
+    "millets",
+    "ragi",
+    "sunflower-oil",
+    "whole-wheat-flour"
+  ],
+  "ragi-savoury": [
+    "millets",
+    "ragi",
+    "salt",
+    "sunflower-oil",
+    "whole-wheat-flour"
+  ],
+  "choc-cookie": [
+    "added-sugars",
+    "chocolate",
+    "cocoa-butter",
+    "milk-and-dairy",
+    "milk-solids",
+    "sugar",
+    "sunflower-oil",
+    "whole-wheat-flour"
+  ]
+}

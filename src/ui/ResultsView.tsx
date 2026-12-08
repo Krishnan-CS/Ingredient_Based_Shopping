@@ -1,24 +1,40 @@
-import { useMemo } from 'react'
 import { clearAll } from '../domain/filters'
-import { filterProducts } from '../domain/match'
 import type { FilterState, IndexedProduct } from '../domain/types'
 import { useCatalog } from './catalogContext'
 import { FilterBar } from './FilterBar'
 import { formatQuantity, priceLabel, productHref } from './format'
+import { LoadError } from './LoadError'
 import { useFilters } from './useFilters'
+import { useProducts } from './useProducts'
 
 export function ResultsView() {
-  const { products, vocabulary } = useCatalog()
+  const { vocabulary } = useCatalog()
   const { filters, query, setFilters } = useFilters()
-  const results = useMemo(() => filterProducts(products, filters), [products, filters])
+  const { state, retry } = useProducts(filters)
   const nameOf = (id: string) => vocabulary.terms.get(id)?.name ?? id
 
+  // The filter bar stays usable while results load or after a failure; the URL keeps the filters.
+  if (state.status !== 'ready') {
+    return (
+      <>
+        <FilterBar filters={filters} setFilters={setFilters} />
+        <section className="results" aria-labelledby="results-count" aria-busy={state.status === 'loading'}>
+          <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
+            {state.status === 'loading' ? 'Loading products…' : 'Products could not be loaded'}
+          </p>
+          {state.status === 'error' && <LoadError onRetry={retry} />}
+        </section>
+      </>
+    )
+  }
+
+  const { items: results, total } = state.data
   return (
     <>
       <FilterBar filters={filters} setFilters={setFilters} />
       <section className="results" aria-labelledby="results-count">
         <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
-          {results.length} {results.length === 1 ? 'product' : 'products'}
+          {total} {total === 1 ? 'product' : 'products'}
         </p>
         {results.length === 0 ? (
           <EmptyState filters={filters} nameOf={nameOf} onClear={() => setFilters(clearAll())} />

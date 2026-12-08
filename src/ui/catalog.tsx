@@ -1,33 +1,35 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { CatalogContext } from './catalogContext'
-import { loadCatalog, type LoadedCatalog } from '../sources/loadCatalog'
-import type { ProductSource } from '../sources/ProductSource'
+import { CatalogContext, type CatalogContextValue } from './catalogContext'
+import type { CatalogService } from '../sources/CatalogService'
+import { LoadError } from './LoadError'
 
-type CatalogState = { status: 'loading' } | { status: 'ready'; catalog: LoadedCatalog } | { status: 'failed'; message: string }
+type VocabularyState = { status: 'ready'; value: CatalogContextValue } | { status: 'failed' }
 
-
-/** Loads, validates and indexes the source once. Dropped records are logged, not shown. */
-export function CatalogProvider({ source, children }: { source: ProductSource; children: ReactNode }) {
-  const [state, setState] = useState<CatalogState>({ status: 'loading' })
+/**
+ * Loads the vocabulary (and term counts) once. Products are fetched per view. If loading fails,
+ * the URL, and so the user's filters, is left as it was, and the user can try again.
+ */
+export function CatalogProvider({ service, children }: { service: CatalogService; children: ReactNode }) {
+  const [attempt, setAttempt] = useState(0)
+  // Each settled result is tagged with the attempt and service it answers; anything else is still loading.
+  const [settled, setSettled] = useState<{ attempt: number; service: CatalogService; state: VocabularyState } | null>(null)
 
   useEffect(() => {
-    let cancelled = false
-    loadCatalog(source).then(
-      (catalog) => {
-        if (cancelled) return
-        if (catalog.errors.length) {
-          console.warn(`Catalog "${source.id}": dropped ${catalog.errors.length} invalid record(s)`, catalog.errors)
-        }
-        setState({ status: 'ready', catalog })
+    const controller = new AbortController()
+    service.loadVocabulary(controller.signal).then(
+      ({ vocabulary, counts }) =>
+        !controller.signal.aborted && setSettled({ attempt, service, state: { status: 'ready', value: { service, vocabulary, counts } } }),
+      (e: unknown) => {
+        if (controller.signal.aborted) return
+        console.warn('Could not load the vocabulary', e)
+        setSettled({ attempt, service, state: { status: 'failed' } })
       },
-      (e: unknown) => !cancelled && setState({ status: 'failed', message: e instanceof Error ? e.message : String(e) }),
     )
-    return () => {
-      cancelled = true
-    }
-  }, [source])
+    return () => controller.abort()
+  }, [service, attempt])
 
-  if (state.status === 'loading') return <p className="status-message">Loading products…</p>
-  if (state.status === 'failed') return <p className="status-message">Could not load products: {state.message}</p>
-  return <CatalogContext.Provider value={state.catalog}>{children}</CatalogContext.Provider>
+  const state = settled?.attempt === attempt && settled.service === service ? settled.state : null
+  if (state === null) return <p className="status-message" role="status">Loading products…</p>
+  if (state.status === 'failed') return <LoadError onRetry={() => setAttempt((n) => n + 1)} />
+  return <CatalogContext.Provider value={state.value}>{children}</CatalogContext.Provider>
 }

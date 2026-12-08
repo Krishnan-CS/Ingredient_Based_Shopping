@@ -1,0 +1,124 @@
+[
+  {
+    "name": "no filters",
+    "include": [],
+    "exclude": [],
+    "expected": [
+      "maida-biscuit",
+      "oat-almond-bar",
+      "oat-plain",
+      "ragi-cookie",
+      "ragi-savoury",
+      "choc-cookie"
+    ]
+  },
+  {
+    "name": "include requires all terms",
+    "include": [
+      "oats",
+      "almonds"
+    ],
+    "exclude": [],
+    "expected": [
+      "oat-almond-bar"
+    ]
+  },
+  {
+    "name": "exclude any term",
+    "include": [],
+    "exclude": [
+      "palm-oil",
+      "refined-wheat-flour"
+    ],
+    "expected": [
+      "oat-almond-bar",
+      "oat-plain",
+      "ragi-cookie",
+      "ragi-savoury",
+      "choc-cookie"
+    ]
+  },
+  {
+    "name": "include group, exclude group",
+    "include": [
+      "millets"
+    ],
+    "exclude": [
+      "added-sugars"
+    ],
+    "expected": [
+      "ragi-savoury"
+    ]
+  },
+  {
+    "name": "excluded sub-ingredient",
+    "include": [],
+    "exclude": [
+      "milk-solids"
+    ],
+    "expected": [
+      "maida-biscuit",
+      "oat-almond-bar",
+      "oat-plain",
+      "ragi-cookie",
+      "ragi-savoury"
+    ]
+  },
+  {
+    "name": "synonym on label still excluded",
+    "include": [],
+    "exclude": [
+      "refined-wheat-flour"
+    ],
+    "expected": [
+      "oat-almond-bar",
+      "oat-plain",
+      "ragi-cookie",
+      "ragi-savoury",
+      "choc-cookie"
+    ]
+  },
+  {
+    "name": "no matches",
+    "include": [
+      "almonds"
+    ],
+    "exclude": [
+      "added-sugars"
+    ],
+    "expected": []
+  },
+  {
+    "name": "group via sub-ingredient",
+    "include": [
+      "milk-and-dairy"
+    ],
+    "exclude": [],
+    "expected": [
+      "choc-cookie"
+    ]
+  },
+  {
+    "name": "unknown term in include matches nothing",
+    "include": [
+      "xyz"
+    ],
+    "exclude": [],
+    "expected": []
+  },
+  {
+    "name": "unknown term in exclude removes nothing",
+    "include": [],
+    "exclude": [
+      "xyz"
+    ],
+    "expected": [
+      "maida-biscuit",
+      "oat-almond-bar",
+      "oat-plain",
+      "ragi-cookie",
+      "ragi-savoury",
+      "choc-cookie"
+    ]
+  }
+]

@@ -1,0 +1,320 @@
+{
+  "vocabulary": {
+    "ingredients": [
+      {
+        "id": "refined-wheat-flour",
+        "name": "Refined wheat flour",
+        "synonyms": [
+          "maida",
+          "refined flour"
+        ]
+      },
+      {
+        "id": "whole-wheat-flour",
+        "name": "Whole wheat flour",
+        "synonyms": [
+          "atta"
+        ]
+      },
+      {
+        "id": "palm-oil",
+        "name": "Palm oil",
+        "synonyms": [
+          "refined palm oil",
+          "palmolein"
+        ]
+      },
+      {
+        "id": "sunflower-oil",
+        "name": "Sunflower oil"
+      },
+      {
+        "id": "sugar",
+        "name": "Sugar"
+      },
+      {
+        "id": "jaggery",
+        "name": "Jaggery",
+        "synonyms": [
+          "gur"
+        ]
+      },
+      {
+        "id": "oats",
+        "name": "Oats",
+        "synonyms": [
+          "rolled oats"
+        ]
+      },
+      {
+        "id": "almonds",
+        "name": "Almonds"
+      },
+      {
+        "id": "ragi",
+        "name": "Ragi",
+        "synonyms": [
+          "finger millet"
+        ]
+      },
+      {
+        "id": "chocolate",
+        "name": "Chocolate"
+      },
+      {
+        "id": "cocoa-butter",
+        "name": "Cocoa butter"
+      },
+      {
+        "id": "milk-solids",
+        "name": "Milk solids"
+      },
+      {
+        "id": "salt",
+        "name": "Salt",
+        "synonyms": [
+          "iodised salt",
+          "iodized salt"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "added-sugars",
+        "name": "Added sugars",
+        "members": [
+          "sugar",
+          "jaggery"
+        ],
+        "rationale": "Sweeteners added during manufacture"
+      },
+      {
+        "id": "millets",
+        "name": "Millets",
+        "members": [
+          "ragi"
+        ]
+      },
+      {
+        "id": "milk-and-dairy",
+        "name": "Milk and dairy",
+        "members": [
+          "milk-solids"
+        ]
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "maida-biscuit",
+      "name": "Product maida-biscuit",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Maida"
+        },
+        {
+          "text": "Sugar"
+        },
+        {
+          "text": "Refined Palm Oil"
+        },
+        {
+          "text": "Iodised Salt"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    },
+    {
+      "id": "oat-almond-bar",
+      "name": "Product oat-almond-bar",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Rolled Oats 40%"
+        },
+        {
+          "text": "Almonds"
+        },
+        {
+          "text": "Jaggery"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    },
+    {
+      "id": "oat-plain",
+      "name": "Product oat-plain",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Oats"
+        },
+        {
+          "text": "Salt"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    },
+    {
+      "id": "ragi-cookie",
+      "name": "Product ragi-cookie",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Finger millet"
+        },
+        {
+          "text": "Atta"
+        },
+        {
+          "text": "Gur"
+        },
+        {
+          "text": "Sunflower oil"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    },
+    {
+      "id": "ragi-savoury",
+      "name": "Product ragi-savoury",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Ragi"
+        },
+        {
+          "text": "Atta"
+        },
+        {
+          "text": "Sunflower oil"
+        },
+        {
+          "text": "Salt"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    },
+    {
+      "id": "choc-cookie",
+      "name": "Product choc-cookie",
+      "brand": "Brand",
+      "category": "Biscuits",
+      "netQuantity": {
+        "value": 100,
+        "unit": "g"
+      },
+      "ingredients": [
+        {
+          "text": "Whole wheat flour (atta)",
+          "id": "whole-wheat-flour"
+        },
+        {
+          "text": "Chocolate (sugar, cocoa butter, milk solids)",
+          "id": "chocolate",
+          "contains": [
+            {
+              "text": "sugar"
+            },
+            {
+              "text": "cocoa butter"
+            },
+            {
+              "text": "milk solids"
+            }
+          ]
+        },
+        {
+          "text": "Sunflower oil"
+        }
+      ],
+      "nutrition": {
+        "basis": "100g",
+        "energyKcal": 450,
+        "proteinG": 7,
+        "carbsG": 70,
+        "totalSugarsG": 20,
+        "fatG": 15,
+        "satFatG": 7,
+        "sodiumMg": 300
+      },
+      "offers": []
+    }
+  ]
+}

@@ -2,18 +2,40 @@ import { entryMatchesTerm } from '../domain/match'
 import type { IngredientEntry, Nutrition, Vocabulary } from '../domain/types'
 import { useCatalog } from './catalogContext'
 import { formatInr, formatQuantity, resultsHref } from './format'
+import { LoadError } from './LoadError'
 import { useFilters } from './useFilters'
+import { useProduct } from './useProducts'
 
 export function ProductDetail({ id }: { id: string }) {
-  const { products, vocabulary } = useCatalog()
+  const { vocabulary } = useCatalog()
   const { filters, query } = useFilters()
-  const product = products.find((p) => p.id === id)
+  const { state, retry } = useProduct(id)
   const back = (
     <a className="back-link" href={resultsHref(query)}>
       ← Back to results
     </a>
   )
 
+  if (state.status === 'loading') {
+    return (
+      <section className="detail" aria-busy="true">
+        {back}
+        <p className="status-message" role="status">
+          Loading product…
+        </p>
+      </section>
+    )
+  }
+  if (state.status === 'error') {
+    return (
+      <section className="detail">
+        {back}
+        <LoadError onRetry={retry} />
+      </section>
+    )
+  }
+
+  const product = state.data
   if (!product) {
     return (
       <section className="detail">

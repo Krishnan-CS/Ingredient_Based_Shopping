@@ -1,0 +1,6 @@
+{
+  "source": "openfoodfacts",
+  "endpoint": "https://world.openfoodfacts.org/api/v2/product/{barcode}.json?fields=code,product_name,product_name_en,brands,quantity,product_quantity,product_quantity_unit,ingredients_text_en,ingredients_text,nutriments",
+  "fetchedAt": "2026-12-08",
+  "licence": "Open Database License (ODbL) 1.0, © Open Food Facts contributors"
+}

@@ -1,0 +1,452 @@
+{
+  "products": [
+    {
+      "name": "empty ingredient list",
+      "products": [
+        {
+          "id": "empty",
+          "name": "Product empty",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [],
+      "errors": [
+        {
+          "productId": "empty",
+          "contains": "empty"
+        }
+      ]
+    },
+    {
+      "name": "duplicate id",
+      "products": [
+        {
+          "id": "dup",
+          "name": "Product dup",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Oats"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        },
+        {
+          "id": "dup",
+          "name": "Product dup",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Oats"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [
+        "dup"
+      ],
+      "errors": [
+        {
+          "productId": "dup",
+          "contains": "\"dup\""
+        }
+      ]
+    },
+    {
+      "name": "unresolved text",
+      "products": [
+        {
+          "id": "p2",
+          "name": "Product p2",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Oats"
+            },
+            {
+              "text": "Unobtainium"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [],
+      "errors": [
+        {
+          "productId": "p2",
+          "contains": "Unobtainium"
+        }
+      ]
+    },
+    {
+      "name": "unresolved nested text",
+      "products": [
+        {
+          "id": "p3",
+          "name": "Product p3",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Chocolate",
+              "contains": [
+                {
+                  "text": "mystery"
+                }
+              ]
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [],
+      "errors": [
+        {
+          "productId": "p3",
+          "contains": "mystery"
+        }
+      ]
+    },
+    {
+      "name": "compound resolved by its head",
+      "products": [
+        {
+          "id": "c1",
+          "name": "Product c1",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Chocolate (25%) [sugar, cocoa butter]",
+              "contains": [
+                {
+                  "text": "sugar"
+                },
+                {
+                  "text": "cocoa butter"
+                }
+              ]
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [
+        "c1"
+      ],
+      "errors": []
+    },
+    {
+      "name": "explicit id that is a group",
+      "products": [
+        {
+          "id": "p4",
+          "name": "Product p4",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Sweeteners",
+              "id": "added-sugars"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [],
+      "errors": [
+        {
+          "productId": "p4",
+          "contains": "Sweeteners"
+        }
+      ]
+    },
+    {
+      "name": "missing required nutrient",
+      "products": [
+        {
+          "id": "salty",
+          "name": "Product salty",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Oats"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7
+          },
+          "offers": []
+        }
+      ],
+      "valid": [],
+      "errors": [
+        {
+          "productId": "salty",
+          "contains": "sodiumMg"
+        }
+      ]
+    },
+    {
+      "name": "only the invalid product is dropped",
+      "products": [
+        {
+          "id": "good",
+          "name": "Product good",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [
+            {
+              "text": "Oats"
+            }
+          ],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        },
+        {
+          "id": "bad",
+          "name": "Product bad",
+          "brand": "Brand",
+          "category": "Biscuits",
+          "netQuantity": {
+            "value": 100,
+            "unit": "g"
+          },
+          "ingredients": [],
+          "nutrition": {
+            "basis": "100g",
+            "energyKcal": 450,
+            "proteinG": 7,
+            "carbsG": 70,
+            "totalSugarsG": 20,
+            "fatG": 15,
+            "satFatG": 7,
+            "sodiumMg": 300
+          },
+          "offers": []
+        }
+      ],
+      "valid": [
+        "good"
+      ],
+      "errors": [
+        {
+          "productId": "bad",
+          "contains": "bad"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "name": "synonym shared by two ingredients",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "sugar",
+            "name": "Sugar",
+            "synonyms": [
+              "sweetener"
+            ]
+          },
+          {
+            "id": "jaggery",
+            "name": "Jaggery",
+            "synonyms": [
+              "Sweetener"
+            ]
+          }
+        ],
+        "groups": []
+      },
+      "errors": [
+        "\"Sweetener\""
+      ]
+    },
+    {
+      "name": "slug used twice",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "millets",
+            "name": "Millet"
+          }
+        ],
+        "groups": [
+          {
+            "id": "millets",
+            "name": "Millets",
+            "members": [
+              "millets"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "\"millets\" is used more than once"
+      ]
+    },
+    {
+      "name": "group member not an ingredient",
+      "vocabulary": {
+        "ingredients": [],
+        "groups": [
+          {
+            "id": "g",
+            "name": "G",
+            "members": [
+              "nope"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "\"nope\""
+      ]
+    },
+    {
+      "name": "not a slug",
+      "vocabulary": {
+        "ingredients": [
+          {
+            "id": "Palm Oil",
+            "name": "Palm oil"
+          }
+        ],
+        "groups": []
+      },
+      "errors": [
+        "\"Palm Oil\""
+      ]
+    }
+  ]
+}
