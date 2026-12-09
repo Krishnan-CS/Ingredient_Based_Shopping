@@ -34,6 +34,208 @@
         "title": "Alternatives",
         "type": "object"
       },
+      "AskFilters": {
+        "description": "An interpretation with names already resolved to term ids. Every part maps to a browse filter or a\npreference field.",
+        "properties": {
+          "avoid": {
+            "description": "Term ids no product may contain",
+            "items": {
+              "type": "string"
+            },
+            "title": "Avoid",
+            "type": "array"
+          },
+          "diet": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vegetarian",
+                  "eggetarian",
+                  "vegan",
+                  "jain"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diet"
+          },
+          "fewerAdditives": {
+            "default": false,
+            "title": "Feweradditives",
+            "type": "boolean"
+          },
+          "include": {
+            "description": "Term ids every product must contain",
+            "items": {
+              "type": "string"
+            },
+            "title": "Include",
+            "type": "array"
+          },
+          "limit": {
+            "description": "Term ids that lower the score",
+            "items": {
+              "type": "string"
+            },
+            "title": "Limit",
+            "type": "array"
+          },
+          "nutrients": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Nutrient thresholds by query-parameter name, e.g. protein_min",
+            "title": "Nutrients",
+            "type": "object"
+          },
+          "prefer": {
+            "description": "Term ids that raise the score",
+            "items": {
+              "type": "string"
+            },
+            "title": "Prefer",
+            "type": "array"
+          },
+          "shelf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shelf"
+          }
+        },
+        "title": "AskFilters",
+        "type": "object"
+      },
+      "AskRequest": {
+        "properties": {
+          "query": {
+            "description": "The request in plain language",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "AskRequest",
+        "type": "object"
+      },
+      "AskResponse": {
+        "properties": {
+          "interpretation": {
+            "$ref": "#/components/schemas/AskFilters"
+          },
+          "notUnderstood": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notunderstood",
+            "type": "array"
+          },
+          "recommended": {
+            "title": "Recommended",
+            "type": "boolean"
+          },
+          "results": {
+            "$ref": "#/components/schemas/ProductPage"
+          },
+          "savedPreferencesApplied": {
+            "title": "Savedpreferencesapplied",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "results",
+          "recommended",
+          "savedPreferencesApplied",
+          "interpretation",
+          "notUnderstood"
+        ],
+        "title": "AskResponse",
+        "type": "object"
+      },
+      "AskResults": {
+        "properties": {
+          "recommended": {
+            "title": "Recommended",
+            "type": "boolean"
+          },
+          "results": {
+            "$ref": "#/components/schemas/ProductPage"
+          },
+          "savedPreferencesApplied": {
+            "title": "Savedpreferencesapplied",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "results",
+          "recommended",
+          "savedPreferencesApplied"
+        ],
+        "title": "AskResults",
+        "type": "object"
+      },
+      "AskResultsRequest": {
+        "properties": {
+          "interpretation": {
+            "$ref": "#/components/schemas/AskFilters"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "interpretation"
+        ],
+        "title": "AskResultsRequest",
+        "type": "object"
+      },
+      "AskStatus": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "required": [
+          "enabled",
+          "model"
+        ],
+        "title": "AskStatus",
+        "type": "object"
+      },
       "BrokenRule": {
         "properties": {
           "kind": {
@@ -1154,6 +1356,122 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/ask": {
+      "post": {
+        "operationId": "ask_api_v1_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "AI search is off, or the model did not answer"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Interpret a request into filters and return the first page of matching products",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/api/v1/ask/results": {
+      "post": {
+        "operationId": "ask_results_api_v1_ask_results_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskResultsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResults"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Products for an edited interpretation (no model)",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/api/v1/ask/status": {
+      "get": {
+        "operationId": "ask_status_api_v1_ask_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Whether AI search is on (never calls the model)",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health_api_v1_health_get",

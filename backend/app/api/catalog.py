@@ -107,16 +107,25 @@ def search_products(
         shelf=shelf if shelf and not ignored_shelf else None,
         nutrients=bounds,
     )
-    where = filter_clause(f)
-    page = s.ProductPage(items=[], total=0, limit=limit, offset=offset, next_offset=None, ignored_terms=ignored)
-    page.ignored_shelf = ignored_shelf
-
+    profile = None
     if order == "recommended":
         profile = _require_preferences(conn, profile_id)
         response.headers["Cache-Control"] = PRIVATE
+    page = search(conn, f, limit, offset, profile)
+    page.ignored_terms = ignored
+    page.ignored_shelf = ignored_shelf
+    return page
+
+
+def search(conn: Connection, f: Filters, limit: int, offset: int, profile: RecProfile | None) -> s.ProductPage:
+    """One page of products matching the filters: by name, or in recommended order for the profile. Serves
+    GET /products and the Ask page alike."""
+    page = s.ProductPage(items=[], total=0, limit=limit, offset=offset, next_offset=None, ignored_terms=[])
+    if profile is not None:
         return _recommended(conn, profile, f, page)
 
-    if bounds:
+    where = filter_clause(f)
+    if f.nutrients:
         page.left_out_nutrition = conn.execute(
             select(func.count()).select_from(t.product).where(*missing_nutrition_clause(f))
         ).scalar_one()

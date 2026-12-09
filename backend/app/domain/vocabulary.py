@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any
 
 from .normalize import normalize
@@ -116,3 +116,15 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
 def resolve_ingredient(vocabulary: Vocabulary, name: str) -> TermId | None:
     """Resolve a name or synonym to an ingredient id (groups are not returned)."""
     return vocabulary.ingredient_lookup.get(normalize(name))
+
+
+def name_table(terms: Iterable[Term]) -> dict[str, TermId]:
+    """Normalised name or synonym → term id, ingredients and groups alike; the first term to claim a name keeps it.
+    Stored as catalog.term_synonym; the Ask page resolves names with it."""
+    table: dict[str, TermId] = {}
+    for term in terms:
+        for name in (term.name, *term.synonyms):
+            key = normalize(name)
+            if key:
+                table.setdefault(key, term.id)
+    return table

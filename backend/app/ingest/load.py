@@ -27,8 +27,8 @@ from sqlalchemy import Connection, Engine, delete, func, insert, select, text, u
 
 from app.db import tables as t
 from app.db.engine import loader_engine
-from app.domain.normalize import normalize
 from app.domain.types import CatalogError, Vocabulary
+from app.domain.vocabulary import name_table
 from app.ingest.derive import GOALS
 from app.ingest.pipeline import (
     Build,
@@ -263,12 +263,7 @@ def _replace_vocabulary(conn: Connection, vocabulary: Vocabulary) -> None:
             for i, term in enumerate(terms)
         ],
     )
-    synonyms: dict[str, str] = {}
-    for term in terms:
-        for name in (term.name, *term.synonyms):
-            key = normalize(name)
-            if key:
-                synonyms.setdefault(key, term.id)
+    synonyms = name_table(terms)
     conn.execute(insert(t.term_synonym), [{"normalized": k, "term_id": v} for k, v in synonyms.items()])
     members = [
         {"group_id": term.id, "ingredient_id": m, "position": i}

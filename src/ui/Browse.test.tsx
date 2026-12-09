@@ -85,7 +85,7 @@ describe('navigation', () => {
     await user.click(within(nav).getByRole('link', { name: /Ask/ }))
     expect(window.location.hash).toBe('#/ask')
     expect(screen.getByRole('heading', { name: 'Ask' })).toBeInTheDocument()
-    expect(screen.getByText(/Coming soon/)).toBeInTheDocument()
+    expect(await screen.findByText(/AI search is off/)).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: /Ask/ })).toHaveAttribute('aria-current', 'page')
     expect(within(nav).getByRole('link', { name: 'Browse' })).not.toHaveAttribute('aria-current')
 
@@ -100,7 +100,7 @@ describe('navigation', () => {
 
   it('links back to Browse from the Ask page', async () => {
     const { user } = await renderAt('#/ask')
-    await user.click(screen.getByRole('link', { name: 'Browse products' }))
+    await user.click(await screen.findByRole('link', { name: 'Browse products' }))
     expect(window.location.hash).toBe('#/')
   })
 })

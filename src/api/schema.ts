@@ -3,6 +3,57 @@
  */
 
 export interface paths {
+    "/api/v1/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Interpret a request into filters and return the first page of matching products */
+        post: operations["ask_api_v1_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ask/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Products for an edited interpretation (no model) */
+        post: operations["ask_results_api_v1_ask_results_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ask/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether AI search is on (never calls the model) */
+        get: operations["ask_status_api_v1_ask_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -153,6 +204,97 @@ export interface components {
             viewedEligible: boolean;
             /** Viewedscore */
             viewedScore: number | null;
+        };
+        /**
+         * AskFilters
+         * @description An interpretation with names already resolved to term ids. Every part maps to a browse filter or a
+         *     preference field.
+         */
+        AskFilters: {
+            /**
+             * Avoid
+             * @description Term ids no product may contain
+             */
+            avoid?: string[];
+            /** Diet */
+            diet?: ("vegetarian" | "eggetarian" | "vegan" | "jain") | null;
+            /**
+             * Feweradditives
+             * @default false
+             */
+            fewerAdditives: boolean;
+            /**
+             * Include
+             * @description Term ids every product must contain
+             */
+            include?: string[];
+            /**
+             * Limit
+             * @description Term ids that lower the score
+             */
+            limit?: string[];
+            /**
+             * Nutrients
+             * @description Nutrient thresholds by query-parameter name, e.g. protein_min
+             */
+            nutrients?: {
+                [key: string]: number;
+            };
+            /**
+             * Prefer
+             * @description Term ids that raise the score
+             */
+            prefer?: string[];
+            /** Shelf */
+            shelf?: string | null;
+        };
+        /** AskRequest */
+        AskRequest: {
+            /**
+             * Query
+             * @description The request in plain language
+             */
+            query: string;
+        };
+        /** AskResponse */
+        AskResponse: {
+            interpretation: components["schemas"]["AskFilters"];
+            /** Notunderstood */
+            notUnderstood: string[];
+            /** Recommended */
+            recommended: boolean;
+            results: components["schemas"]["ProductPage"];
+            /** Savedpreferencesapplied */
+            savedPreferencesApplied: boolean;
+        };
+        /** AskResults */
+        AskResults: {
+            /** Recommended */
+            recommended: boolean;
+            results: components["schemas"]["ProductPage"];
+            /** Savedpreferencesapplied */
+            savedPreferencesApplied: boolean;
+        };
+        /** AskResultsRequest */
+        AskResultsRequest: {
+            interpretation: components["schemas"]["AskFilters"];
+            /**
+             * Limit
+             * @default 20
+             */
+            limit: number;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset: number;
+        };
+        /** AskStatus */
+        AskStatus: {
+            /** Enabled */
+            enabled: boolean;
+            /** Model */
+            model: string | null;
         };
         /** BrokenRule */
         BrokenRule: {
@@ -506,6 +648,99 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    ask_api_v1_ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description AI search is off, or the model did not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ask_results_api_v1_ask_results_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskResultsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskResults"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_status_api_v1_ask_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskStatus"];
+                };
+            };
+        };
+    };
     health_api_v1_health_get: {
         parameters: {
             query?: never;

@@ -1,4 +1,4 @@
-import type { FilterState, IndexedProduct, TermId, Vocabulary } from '../domain/types'
+import type { FilterState, IndexedProduct, NutrientBounds, ShelfId, TermId, Vocabulary } from '../domain/types'
 
 export interface CatalogVocabulary {
   vocabulary: Vocabulary
@@ -75,6 +75,37 @@ export interface Alternatives {
   viewedEligible: boolean
 }
 
+/** An Ask interpretation with names resolved to term ids (ask, "Request interpreted into filters"). */
+export interface AskFilters {
+  shelf: ShelfId | null
+  include: TermId[]
+  avoid: TermId[]
+  prefer: TermId[]
+  limit: TermId[]
+  nutrients: NutrientBounds
+  diet: 'vegetarian' | 'eggetarian' | 'vegan' | 'jain' | null
+  fewerAdditives: boolean
+}
+
+export interface AskResults {
+  page: ProductPage
+  /** In recommended order, with reasons; otherwise by name. */
+  recommended: boolean
+  /** The saved diet or avoided ingredients were applied as hard rules. */
+  savedPreferencesApplied: boolean
+}
+
+export interface AskAnswer extends AskResults {
+  interpretation: AskFilters
+  /** Parts of the request no filter could express, and ingredient names not in the vocabulary. */
+  notUnderstood: string[]
+}
+
+export interface AskStatus {
+  enabled: boolean
+  model: string | null
+}
+
 export interface PageRequest {
   limit: number
   offset: number
@@ -99,4 +130,11 @@ export interface CatalogService {
    */
   recommend?(filters: FilterState, page: PageRequest, token: string, signal?: AbortSignal): Promise<ProductPage>
   alternatives?(id: string, token: string, signal?: AbortSignal): Promise<Alternatives>
+  /**
+   * AI search, when the service offers it (the API does). `ask` interprets a request with the model; a 503 with
+   * code "ask-unavailable" means AI search is off. `askResults` re-runs an edited interpretation without the model.
+   */
+  askStatus?(signal?: AbortSignal): Promise<AskStatus>
+  ask?(query: string, token: string | null, signal?: AbortSignal): Promise<AskAnswer>
+  askResults?(interpretation: AskFilters, page: PageRequest, token: string | null, signal?: AbortSignal): Promise<AskResults>
 }

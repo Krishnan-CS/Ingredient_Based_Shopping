@@ -78,7 +78,6 @@ function SiteNav() {
               aria-current={page === current ? 'page' : undefined}
             >
               {label}
-              {page === 'ask' && <span className="nav-soon"> (soon)</span>}
             </a>
           </li>
         ))}
