@@ -10,7 +10,10 @@ ARG MAMBA_DOCKERFILE_ACTIVATE=1
 USER root
 RUN mkdir -p /offdata && chmod 1777 /offdata
 USER $MAMBA_USER
-ENV PYTHONDONTWRITEBYTECODE=1 \
+# The entrypoint activates the environment for the container's command, but `docker exec` and healthchecks bypass
+# the entrypoint: put the environment on PATH so `python` works there too.
+ENV PATH=/opt/conda/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/backend \
     OFF_EXPORT_DIR=/offdata \
