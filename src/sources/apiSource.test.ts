@@ -89,4 +89,74 @@ describe('apiService', () => {
     expect(error).toBeInstanceOf(ApiRequestError)
     expect(error).toMatchObject({ status: 500, message: 'Something went wrong' })
   })
+
+  describe('ask', () => {
+    const interpretation = {
+      shelf: 'muesli-granola',
+      include: [],
+      avoid: ['refined-wheat-flour'],
+      prefer: [],
+      limit: [],
+      nutrients: { protein_min: 10 },
+      diet: null,
+      fewerAdditives: true,
+    }
+    const page = { items: [apiProduct], total: 1, limit: 20, offset: 0, nextOffset: null, ignoredTerms: [] }
+
+    function stubPost(status: number, body: unknown) {
+      const calls: { url: URL; init: RequestInit }[] = []
+      vi.stubGlobal('fetch', async (input: string, init: RequestInit) => {
+        calls.push({ url: new URL(input, 'http://localhost'), init })
+        return Response.json(body, { status })
+      })
+      return calls
+    }
+
+    it('posts the request with the profile token and maps the answer', async () => {
+      const calls = stubPost(200, {
+        interpretation,
+        notUnderstood: ['cheap'],
+        recommended: false,
+        savedPreferencesApplied: true,
+        results: page,
+      })
+      const answer = await apiService.ask!('maida free muesli', 'p1.secret')
+      expect(calls[0].url.pathname).toBe('/api/v1/ask')
+      expect(calls[0].init.method).toBe('POST')
+      expect(JSON.parse(calls[0].init.body as string)).toEqual({ query: 'maida free muesli' })
+      expect((calls[0].init.headers as Record<string, string>).Authorization).toBe('Bearer p1.secret')
+      expect(answer.interpretation).toEqual(interpretation)
+      expect(answer.notUnderstood).toEqual(['cheap'])
+      expect(answer.savedPreferencesApplied).toBe(true)
+      expect(answer.page.items[0].composition.has('oats')).toBe(true)
+    })
+
+    it('re-runs an edited interpretation through /ask/results', async () => {
+      const calls = stubPost(200, { recommended: true, savedPreferencesApplied: false, results: page })
+      const results = await apiService.askResults!({ ...interpretation, shelf: null }, { limit: 20, offset: 20 }, null)
+      expect(calls[0].url.pathname).toBe('/api/v1/ask/results')
+      expect(JSON.parse(calls[0].init.body as string)).toEqual({
+        interpretation: { ...interpretation, shelf: null },
+        limit: 20,
+        offset: 20,
+      })
+      expect((calls[0].init.headers as Record<string, string>).Authorization).toBeUndefined()
+      expect(results.recommended).toBe(true)
+    })
+
+    it('reports a request that is too long (422)', async () => {
+      stubPost(422, { status: 422, code: 'invalid-parameter', detail: 'Invalid value for: query' })
+      await expect(apiService.ask!('x'.repeat(501), null)).rejects.toMatchObject({ status: 422, code: 'invalid-parameter' })
+    })
+
+    it('reports AI search as unavailable (503)', async () => {
+      stubPost(503, { status: 503, code: 'ask-unavailable', detail: 'AI search is unavailable right now.' })
+      await expect(apiService.ask!('oats', null)).rejects.toMatchObject({ status: 503, code: 'ask-unavailable' })
+    })
+
+    it('reads the status', async () => {
+      stubPost(200, { enabled: false, model: null })
+      expect(await apiService.askStatus!()).toEqual({ enabled: false, model: null })
+    })
+  })
 })

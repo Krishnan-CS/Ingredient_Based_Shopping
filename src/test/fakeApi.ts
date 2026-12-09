@@ -6,6 +6,7 @@
 import { vi } from 'vitest'
 import type { components } from '../api/schema'
 import { leftOutForNutrition, NUTRIENT_BOUNDS, passesNutrients } from '../domain/match'
+import { FEWER_ADDITIVES } from '../domain/quickExclusions'
 import { SHELVES } from '../domain/shelves'
 import type { NutrientBound, NutrientBounds } from '../domain/types'
 import { apiProduct } from './apiFixtures'
@@ -16,6 +17,7 @@ type ApiProduct = components['schemas']['Product']
 type ApiPreferences = components['schemas']['Preferences']
 type ApiReason = components['schemas']['Reason']
 type ApiFit = components['schemas']['Fit']
+type ApiAskFilters = components['schemas']['AskFilters']
 
 export function item(id: string, extra: Partial<ApiProduct> = {}): ApiProduct {
   return { ...apiProduct, id, name: `Product ${id}`, ...extra }
@@ -31,6 +33,12 @@ export interface FakeApiConfig {
   ranked?: { id: string; reasons: string[] }[]
   fit?: Record<string, ApiFit>
   alternatives?: Record<string, { id: string; reasons: string[] }[]>
+  /** AI search: off unless given. `answer` is the model's interpretation for every request; 'unavailable' gives 503. */
+  ask?: {
+    enabled: boolean
+    answer?: { interpretation: ApiAskFilters; notUnderstood?: string[] } | 'unavailable'
+    savedPreferencesApplied?: boolean
+  }
 }
 
 const reason = (text: string): ApiReason => ({ kind: 'goal-met', text })
@@ -41,9 +49,52 @@ const problem = (status: number, code: string, detail: string) => json({ status,
 export function fakeApi(config: FakeApiConfig) {
   const profiles = new Map(Object.entries(config.profiles ?? {}))
   const requests: URL[] = []
+  /** Parsed JSON bodies of POST requests, by path. */
+  const posted: { path: string; body: unknown }[] = []
   const byId = new Map(config.products.map((p) => [p.id, p]))
   const hasPrefs = (p: ApiPreferences) =>
     (p.diet && p.diet !== 'none') || [p.avoid, p.limit, p.prefer, p.nutritionGoals].some((l) => l && l.length > 0)
+
+  function search(q: { inc: string[]; exc: string[]; shelf: string | null; complete: boolean; bounds: NutrientBounds }) {
+    const filtering = q.inc.length > 0 || q.exc.length > 0
+    const others = config.products.filter(
+      (p) =>
+        (!filtering || p.labelStatus !== 'missing') &&
+        q.inc.every((t) => p.composition.includes(t)) &&
+        !q.exc.some((t) => p.composition.includes(t)) &&
+        (!q.complete || p.labelStatus === 'complete') &&
+        (q.shelf === null || p.shelves.includes(q.shelf)),
+    )
+    const matches = others.filter((p) => passesNutrients(p.nutrition, q.bounds)).sort((a, b) => a.name.localeCompare(b.name))
+    const leftOutNutrition = Object.keys(q.bounds).length ? others.filter((p) => leftOutForNutrition(p.nutrition, q.bounds)).length : null
+    return { matches, leftOutNutrition }
+  }
+
+  /** Ask results in name order (the backend tests check the real ordering). */
+  function askResults(a: ApiAskFilters, limit: number, offset: number) {
+    const exc = [...(a.avoid ?? []), ...(a.fewerAdditives ? FEWER_ADDITIVES.termIds : [])]
+    const { matches, leftOutNutrition } = search({
+      inc: a.include ?? [],
+      exc,
+      shelf: a.shelf ?? null,
+      complete: false,
+      bounds: (a.nutrients ?? {}) as NutrientBounds,
+    })
+    const next = offset + limit
+    return {
+      recommended: false,
+      savedPreferencesApplied: config.ask?.savedPreferencesApplied ?? false,
+      results: {
+        items: matches.slice(offset, next),
+        total: matches.length,
+        limit,
+        offset,
+        nextOffset: next < matches.length ? next : null,
+        ignoredTerms: [],
+        leftOutNutrition,
+      },
+    }
+  }
 
   const handler = async (input: string, init: RequestInit = {}) => {
     const url = new URL(input, 'http://localhost')
@@ -55,6 +106,20 @@ export function fakeApi(config: FakeApiConfig) {
     if (token !== undefined && !profiles.has(token)) return problem(401, 'unauthorized', 'A valid profile token is required.')
     const prefs = token ? profiles.get(token)! : null
 
+    if (method === 'POST' && init.body) posted.push({ path, body: JSON.parse(init.body as string) })
+    if (path === '/ask/status') return json({ enabled: config.ask?.enabled ?? false, model: config.ask?.enabled ? 'fake' : null })
+    if (path === '/ask') {
+      const answer = config.ask?.answer
+      if (!config.ask?.enabled || !answer || answer === 'unavailable') {
+        return problem(503, 'ask-unavailable', 'AI search is unavailable right now.')
+      }
+      return json({ ...askResults(answer.interpretation, 20, 0), interpretation: answer.interpretation, notUnderstood: answer.notUnderstood ?? [] })
+    }
+    if (path === '/ask/results') {
+      if (config.ask?.answer === 'unavailable') return problem(503, 'ask-unavailable', 'AI search is unavailable right now.')
+      const body = JSON.parse(init.body as string) as { interpretation: ApiAskFilters; limit: number; offset: number }
+      return json(askResults(body.interpretation, body.limit, body.offset))
+    }
     if (path === '/vocabulary') {
       return json({
         ingredients: (config.vocabulary ?? testVocabulary).ingredients.map((i) => ({ synonyms: [], ...i })),
@@ -84,27 +149,18 @@ export function fakeApi(config: FakeApiConfig) {
       })
     }
     if (path === '/products') {
-      const inc = url.searchParams.get('in')?.split(',') ?? []
-      const exc = url.searchParams.get('ex')?.split(',') ?? []
-      const shelf = url.searchParams.get('shelf')
       const bounds: NutrientBounds = {}
       for (const name of Object.keys(NUTRIENT_BOUNDS) as NutrientBound[]) {
         const value = url.searchParams.get(name)
         if (value !== null) bounds[name] = Number(value)
       }
-      const filtering = inc.length > 0 || exc.length > 0
-      const others = config.products.filter(
-        (p) =>
-          (!filtering || p.labelStatus !== 'missing') &&
-          inc.every((t) => p.composition.includes(t)) &&
-          !exc.some((t) => p.composition.includes(t)) &&
-          (url.searchParams.get('complete') !== '1' || p.labelStatus === 'complete') &&
-          (shelf === null || p.shelves.includes(shelf)),
-      )
-      const matches = others.filter((p) => passesNutrients(p.nutrition, bounds)).sort((a, b) => a.name.localeCompare(b.name))
-      const leftOutNutrition = Object.keys(bounds).length
-        ? others.filter((p) => leftOutForNutrition(p.nutrition, bounds)).length
-        : null
+      const { matches, leftOutNutrition } = search({
+        inc: url.searchParams.get('in')?.split(',') ?? [],
+        exc: url.searchParams.get('ex')?.split(',') ?? [],
+        shelf: url.searchParams.get('shelf'),
+        complete: url.searchParams.get('complete') === '1',
+        bounds,
+      })
       const limit = Number(url.searchParams.get('limit'))
       const offset = Number(url.searchParams.get('offset'))
       let items: ApiProduct[] = matches
@@ -147,5 +203,5 @@ export function fakeApi(config: FakeApiConfig) {
     return problem(404, 'not-found', path)
   }
   vi.stubGlobal('fetch', vi.fn(handler))
-  return { requests, profiles }
+  return { requests, profiles, posted }
 }

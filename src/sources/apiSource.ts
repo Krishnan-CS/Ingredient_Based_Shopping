@@ -2,7 +2,18 @@ import { NUTRIENT_BOUNDS } from '../domain/match'
 import { buildVocabulary } from '../domain/vocabulary'
 import type { DietMark, FilterState, IndexedProduct, NutrientBound, Product } from '../domain/types'
 import type { components } from '../api/schema'
-import type { Alternatives, CatalogService, ProductPage, ProductView, ResultItem, ShelfSummary } from './CatalogService'
+import type {
+  Alternatives,
+  AskAnswer,
+  AskFilters,
+  AskResults,
+  AskStatus,
+  CatalogService,
+  ProductPage,
+  ProductView,
+  ResultItem,
+  ShelfSummary,
+} from './CatalogService'
 import { ProfileLostError } from '../profile/ProfileService'
 
 type ApiProduct = components['schemas']['Product']
@@ -11,6 +22,9 @@ type ApiVocabulary = components['schemas']['VocabularyResponse']
 type ApiAlternatives = components['schemas']['Alternatives']
 type ApiReason = components['schemas']['Reason']
 type ApiShelves = components['schemas']['ShelvesResponse']
+type ApiAskFilters = components['schemas']['AskFilters']
+type ApiAskResponse = components['schemas']['AskResponse']
+type ApiAskResults = components['schemas']['AskResults']
 
 /** Base URL of the catalog API. The page's own origin by default: the dev server and nginx proxy /api. */
 export const API_BASE: string = import.meta.env.VITE_API_BASE ?? '/api/v1'
@@ -145,6 +159,23 @@ function toPage(body: ApiProductPage): ProductPage {
   }
 }
 
+function toAskFilters(a: ApiAskFilters): AskFilters {
+  return {
+    shelf: a.shelf ?? null,
+    include: a.include ?? [],
+    avoid: a.avoid ?? [],
+    prefer: a.prefer ?? [],
+    limit: a.limit ?? [],
+    nutrients: (a.nutrients ?? {}) as AskFilters['nutrients'],
+    diet: a.diet ?? null,
+    fewerAdditives: a.fewerAdditives,
+  }
+}
+
+function toAskResults(body: ApiAskResults): AskResults {
+  return { page: toPage(body.results), recommended: body.recommended, savedPreferencesApplied: body.savedPreferencesApplied }
+}
+
 export const apiService: CatalogService = {
   id: 'api',
   async loadVocabulary(signal) {
@@ -183,5 +214,18 @@ export const apiService: CatalogService = {
       requestJson<ApiAlternatives>(`/products/${encodeURIComponent(id)}/alternatives`, { signal, token }),
     )
     return { items: body.items.map(toResultItem), viewedEligible: body.viewedEligible }
+  },
+  async askStatus(signal): Promise<AskStatus> {
+    return getJson<AskStatus>('/ask/status', signal)
+  },
+  async ask(query, token, signal): Promise<AskAnswer> {
+    const body = await withToken(() => requestJson<ApiAskResponse>('/ask', { method: 'POST', body: { query }, token, signal }))
+    return { ...toAskResults(body), interpretation: toAskFilters(body.interpretation), notUnderstood: body.notUnderstood }
+  },
+  async askResults(interpretation, { limit, offset }, token, signal): Promise<AskResults> {
+    const body = await withToken(() =>
+      requestJson<ApiAskResults>('/ask/results', { method: 'POST', body: { interpretation, limit, offset }, token, signal }),
+    )
+    return toAskResults(body)
   },
 }

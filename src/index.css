@@ -904,12 +904,6 @@ button:disabled {
   border-bottom-color: var(--ink);
 }
 
-.nav-soon {
-  margin-left: 0.3em;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
 /* Browse sections: quick exclusions, nutrition, shelves -------------------- */
 
 .section-heading {
@@ -1165,6 +1159,138 @@ button:disabled {
   inset: 3px;
   border-radius: 50%;
   background: var(--mark);
+}
+
+/* Ask -------------------------------------------------------------------- */
+
+.ask {
+  padding-top: 8px;
+}
+
+.ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.ask-label {
+  font-weight: 600;
+}
+
+.ask-input {
+  width: 100%;
+  min-height: calc(var(--touch) * 2);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1rem; /* 16px avoids iOS zoom on focus */
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+
+.ask-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ask-counter {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ask-examples-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.ask-example {
+  min-height: var(--touch);
+  max-width: 100%;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px dashed var(--rule-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ask-privacy,
+.ask-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.ask-privacy {
+  margin: 0;
+}
+
+.ask-status {
+  font-style: italic;
+}
+
+.ask-error {
+  color: var(--exclude);
+  font-weight: 600;
+}
+
+.ask-understood {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.ask-heading {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+}
+
+.ask-not-understood {
+  padding: 8px 10px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.ask-browse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.ask-browse .ask-note {
+  flex: 1 1 220px;
+}
+
+.ask-off {
+  max-width: 720px;
+  padding: 24px 16px;
+  background: var(--surface);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
 }
 
 @media (prefers-color-scheme: dark) {

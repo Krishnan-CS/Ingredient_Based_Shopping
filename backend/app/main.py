@@ -10,15 +10,18 @@ import logging
 from fastapi import FastAPI
 from sqlalchemy import Engine
 
-from app.api import catalog, errors, health, profiles
+from app.api import ask, catalog, errors, health, profiles
+from app.ask.ollama import Interpreter, OllamaInterpreter
 from app.db.engine import api_engine
 from app.settings import get_settings
 
 API_PREFIX = "/api/v1"
 
 
-def create_app(engine: Engine | None = None) -> FastAPI:
-    logging.basicConfig(level=get_settings().log_level.upper(), format="%(levelname)s %(name)s: %(message)s")
+def create_app(engine: Engine | None = None, interpreter: Interpreter | None = None) -> FastAPI:
+    """`interpreter` defaults to the Ollama client when ASK_ENABLED is set, else AI search is off."""
+    settings = get_settings()
+    logging.basicConfig(level=settings.log_level.upper(), format="%(levelname)s %(name)s: %(message)s")
     app = FastAPI(
         title="Ingredient-Based Shopping API",
         version="1.0.0",
@@ -28,10 +31,14 @@ def create_app(engine: Engine | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.engine = engine if engine is not None else api_engine()
+    if interpreter is None and settings.ask_enabled:
+        interpreter = OllamaInterpreter(settings.ollama_url, settings.ask_model)
+    app.state.interpreter = interpreter
     errors.install(app)
     app.include_router(health.router, prefix=API_PREFIX, tags=["health"])
     app.include_router(catalog.router, prefix=API_PREFIX, tags=["catalog"])
     app.include_router(profiles.router, prefix=API_PREFIX, tags=["profiles"])
+    app.include_router(ask.router, prefix=API_PREFIX, tags=["ask"])
     return app
 
 

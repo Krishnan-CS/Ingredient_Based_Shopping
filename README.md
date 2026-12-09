@@ -65,8 +65,7 @@ The browse page (`#/`) starts from the whole catalog:
   settles additives of uncertain origin (E471, E631) for vegetarians; it never outweighs an animal ingredient
   on the label.
 
-Every filter is in the URL, with the API's parameter names (`#/?shelf=muesli-granola&protein_min=10`). The
-Ask page (`#/ask`) is a placeholder for AI search.
+Every filter is in the URL, with the API's parameter names (`#/?shelf=muesli-granola&protein_min=10`).
 
 ## Recommendations
 
@@ -95,6 +94,61 @@ With shelves, nutrient thresholds and additives (200 mixed requests, one at a ti
 | Recommended order with shelf and nutrient thresholds (60) | 10.1 ms | 15.7 ms |
 | Shelves (30) | 1.2 ms | 1.8 ms |
 | All (200) | 9.0 ms | 16.1 ms |
+
+## Ask (AI search)
+
+The Ask page (`#/ask`) turns a request such as "muesli with low added sugars, high protein and clean ingredients"
+into the browse page's filters. A local language model only interprets the request: it picks a shelf, ingredients
+to include, avoid, prefer or limit, nutrient thresholds, a diet and "Fewer additives", all from closed lists.
+Ingredient names are resolved through the vocabulary, and a name it doesn't know is shown as "not understood",
+never guessed. Products, their order and their reasons come from the catalog filters and the recommendation
+engine, exactly as on the browse page. The interpretation is shown as chips; removing one re-runs the search
+without the model, and "Open in Browse" carries the filters over. Your saved diet and avoided ingredients still
+apply. Prefer, Limit and a diet from the request have no browse filter, so they stay on the Ask page.
+
+AI search is off unless you start the model service, and nothing else depends on it:
+
+```sh
+# in .env
+ASK_ENABLED=true
+# then
+docker compose --profile ai up -d
+docker compose exec ollama ollama pull qwen3:8b     # once, about 5 GB in the ollama volume
+```
+
+- **GPU:** the `ollama` service reserves the NVIDIA GPU, which needs the
+  [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+  An 8B model at 4-bit uses about 5.5 GB of GPU memory. Without the toolkit, remove the `deploy` block from the
+  `ollama` service to run on the CPU, which is much slower (10–30 s a request).
+- **Ollama on the host instead:** install Ollama, run `ollama pull qwen3:8b`, set
+  `OLLAMA_URL=http://host.docker.internal:11434` in `.env` and start the stack without `--profile ai`.
+- **Privacy:** the request goes to the model service and nowhere else. It is not saved and not logged (the API
+  logs method, path and status only), and the interpretation is never saved to your profile.
+
+### Choosing the model
+
+`python -m app.ask.eval --model <name> [--model <other>]` (in `backend/`, with `--url http://localhost:11434` from
+the host) scores a model against `backend/app/ask/eval_set.json`: 42 requests with their expected filters,
+including Indian product names, Hinglish, vague wording and unknown ingredients. The prompt was tuned on the 32
+"train" requests only; the 10 "held-out" requests measure it. Results on an RTX 5070 Ti laptop GPU (precision /
+recall per field; exact match means every field right):
+
+| Field | qwen3:8b | held-out | llama3.1:8b | held-out |
+|---|---|---|---|---|
+| Shelf | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 0.93 | 1.00 / 0.90 |
+| Include | 1.00 / 0.88 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Avoid | 1.00 / 1.00 | 1.00 / 1.00 | 0.96 / 1.00 | 0.83 / 1.00 |
+| Prefer | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Limit | 0.67 / 1.00 | 1.00 / 1.00 | 0.25 / 0.50 | 0.00 / 0.00 |
+| Nutrients | 1.00 / 1.00 | 1.00 / 1.00 | 0.68 / 0.93 | 1.00 / 1.00 |
+| Diet | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Fewer additives | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Not understood (recall) | 0.83 | 1.00 | 0.67 | 1.00 |
+| **Exact match** | **0.95** | **1.00** | 0.81 | 0.70 |
+| Latency, median / p95 | 2.2 s / 2.7 s | | 2.1 s / 2.7 s | |
+
+Before tuning, qwen3:8b scored 0.71 exact match overall and 0.50 held-out. `qwen3:8b` is the default
+(`ASK_MODEL`). To try another model, pull it and run the evaluation with its name.
 
 ## Local development without containers (conda)
 
@@ -162,6 +216,10 @@ All settings come from environment variables; `.env.example` lists them with saf
 | `RAW_DATA_DIR`, `REPORT_DIR` | ingestion | Snapshot and coverage-report folders (default `data/raw/openfoodfacts`, `data/reports`) |
 | `WEB_PORT`, `API_PORT` | compose | Host ports |
 | `HOST_UID`, `HOST_GID` | compose | Run backend containers as you, so files they write stay yours |
+| `ASK_ENABLED` | API | AI search on the Ask page: `false` (default) or `true` |
+| `OLLAMA_URL` | API | Model service (`http://ollama:11434` in compose; `http://host.docker.internal:11434` for a host install) |
+| `ASK_MODEL` | API | Model used by the Ask page (default `qwen3:8b`, chosen by the evaluation) |
+| `OLLAMA_PORT` | compose | Host port of the optional `ollama` service |
 
 ## How data is stored
 

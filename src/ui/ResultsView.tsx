@@ -159,7 +159,7 @@ function LabelBadge({ status }: { status: ResultItem['labelStatus'] }) {
   return null
 }
 
-function ProductCard({ product, query, excluded }: { product: ResultItem; query: string; excluded: string[] }) {
+export function ProductCard({ product, query, excluded }: { product: ResultItem; query: string; excluded: string[] }) {
   const reasons = product.recommendation?.reasons.slice(0, CARD_REASONS) ?? []
   const showBadges = excluded.length > 0 || product.labelStatus !== 'complete'
   return (

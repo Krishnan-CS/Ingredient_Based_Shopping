@@ -1,0 +1,782 @@
+{
+  "$comment": [
+    "Evaluation set for the Ask page (ask, 'Interpretation quality is measured'). Expected values are after name",
+    "resolution (term ids), so they test the whole path. 'train' requests may be used to tune the prompt;",
+    "'held-out' ones must not be. Run: python -m app.ask.eval --model <name>"
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "split": "train",
+      "request": "high protein muesli",
+      "expected": {
+        "shelf": "muesli-granola",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "protein_min": 10
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 2,
+      "split": "train",
+      "request": "oats without added sugar",
+      "expected": {
+        "shelf": "oats",
+        "include": [],
+        "avoid": [
+          "added-sugars"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 3,
+      "split": "train",
+      "request": "biscuits made with ragi",
+      "expected": {
+        "shelf": "biscuits-cookies",
+        "include": [
+          "ragi"
+        ],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 4,
+      "split": "train",
+      "request": "chips that are not fried in palm oil",
+      "expected": {
+        "shelf": "chips-crisps",
+        "include": [],
+        "avoid": [
+          "palm-oil-group"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 5,
+      "split": "train",
+      "request": "vegan chocolate",
+      "expected": {
+        "shelf": "chocolates",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "vegan",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 6,
+      "split": "train",
+      "request": "jain namkeen",
+      "expected": {
+        "shelf": "namkeen",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "jain",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 7,
+      "split": "train",
+      "request": "low sodium instant noodles",
+      "expected": {
+        "shelf": "instant-noodles",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "sodium_max": 120
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 8,
+      "split": "train",
+      "request": "peanut butter with peanuts and no hydrogenated fats",
+      "expected": {
+        "shelf": "spreads",
+        "include": [
+          "peanuts"
+        ],
+        "avoid": [
+          "hydrogenated-fats"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 9,
+      "split": "train",
+      "request": "atta with high fibre",
+      "expected": {
+        "shelf": "flours-atta",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "fibre_min": 6
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 10,
+      "split": "train",
+      "request": "juice without artificial sweeteners or preservatives",
+      "expected": {
+        "shelf": "juices-drinks",
+        "include": [],
+        "avoid": [
+          "artificial-sweeteners",
+          "preservative-additives"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 11,
+      "split": "train",
+      "request": "cookies with less jaggery",
+      "expected": {
+        "shelf": "biscuits-cookies",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [
+          "jaggery"
+        ],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 12,
+      "split": "train",
+      "request": "protein bar with at least 20 g protein",
+      "expected": {
+        "shelf": "protein-bars",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "protein_min": 20
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 13,
+      "split": "train",
+      "request": "breakfast cereal with under 3 g sugar",
+      "expected": {
+        "shelf": "breakfast-cereals",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "sugar_max": 3
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 14,
+      "split": "train",
+      "request": "lassi without added sugar",
+      "expected": {
+        "shelf": "dairy-drinks",
+        "include": [],
+        "avoid": [
+          "added-sugars"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 15,
+      "split": "train",
+      "request": "masala with no flavour enhancers",
+      "expected": {
+        "shelf": "spices-masalas",
+        "include": [],
+        "avoid": [
+          "flavour-enhancer-additives"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 16,
+      "split": "train",
+      "request": "ketchup without onion and garlic",
+      "expected": {
+        "shelf": "sauces-ketchup",
+        "include": [],
+        "avoid": [
+          "onion",
+          "garlic"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 17,
+      "split": "train",
+      "request": "pickle made in mustard oil",
+      "expected": {
+        "shelf": "pickles",
+        "include": [
+          "mustard-oil"
+        ],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 18,
+      "split": "train",
+      "request": "granola with almonds and chia seeds, low saturated fat",
+      "expected": {
+        "shelf": "muesli-granola",
+        "include": [
+          "almonds",
+          "chia-seeds"
+        ],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "satfat_max": 1.5
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 19,
+      "split": "train",
+      "request": "namkeen with more millets",
+      "expected": {
+        "shelf": "namkeen",
+        "include": [],
+        "avoid": [],
+        "prefer": [
+          "millets"
+        ],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 20,
+      "split": "train",
+      "request": "coffee without chicory",
+      "expected": {
+        "shelf": "tea-coffee",
+        "include": [],
+        "avoid": [
+          "chicory"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 21,
+      "split": "train",
+      "request": "dal with no preservatives",
+      "expected": {
+        "shelf": "pulses",
+        "include": [],
+        "avoid": [
+          "preservative-additives"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 22,
+      "split": "train",
+      "request": "bread made with whole wheat flour, no maida",
+      "expected": {
+        "shelf": "breads-rusks",
+        "include": [
+          "whole-wheat-flour"
+        ],
+        "avoid": [
+          "refined-wheat-flour"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 23,
+      "split": "train",
+      "request": "vegetarian ice cream without artificial colours",
+      "expected": {
+        "shelf": "ice-creams-desserts",
+        "include": [],
+        "avoid": [
+          "artificial-colours"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "vegetarian",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 24,
+      "split": "train",
+      "request": "chocolate made with jaggery, no artificial sweeteners",
+      "expected": {
+        "shelf": "chocolates",
+        "include": [
+          "jaggery"
+        ],
+        "avoid": [
+          "artificial-sweeteners"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 25,
+      "split": "train",
+      "request": "bachon ke liye biscuit bina maida, cheeni kam",
+      "expected": {
+        "shelf": "biscuits-cookies",
+        "include": [],
+        "avoid": [
+          "refined-wheat-flour"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "sugar_max": 5
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": [
+          "bachon ke liye"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "split": "train",
+      "request": "oats jisme protein zyada ho",
+      "expected": {
+        "shelf": "oats",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "protein_min": 10
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 27,
+      "split": "train",
+      "request": "namkeen jo palm oil mein na tala ho",
+      "expected": {
+        "shelf": "namkeen",
+        "include": [],
+        "avoid": [
+          "palm-oil-group"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 28,
+      "split": "train",
+      "request": "clean label breakfast cereal",
+      "expected": {
+        "shelf": "breakfast-cereals",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": true,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 29,
+      "split": "train",
+      "request": "tasty cheap snacks",
+      "expected": {
+        "shelf": null,
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": [
+          "tasty",
+          "cheap"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "split": "train",
+      "request": "muesli without quinoaberry",
+      "expected": {
+        "shelf": "muesli-granola",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": [
+          "quinoaberry"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "split": "train",
+      "request": "soft drink with no artificial sweeteners and low sugar",
+      "expected": {
+        "shelf": "juices-drinks",
+        "include": [],
+        "avoid": [
+          "artificial-sweeteners"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "sugar_max": 5
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 32,
+      "split": "train",
+      "request": "eggetarian protein bars",
+      "expected": {
+        "shelf": "protein-bars",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "eggetarian",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 33,
+      "split": "held-out",
+      "request": "high fibre, low sugar breakfast cereal",
+      "expected": {
+        "shelf": "breakfast-cereals",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "fibre_min": 6,
+          "sugar_max": 5
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 34,
+      "split": "held-out",
+      "request": "spread without palm oil and with no added sugars",
+      "expected": {
+        "shelf": "spreads",
+        "include": [],
+        "avoid": [
+          "palm-oil-group",
+          "added-sugars"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 35,
+      "split": "held-out",
+      "request": "vegan biscuits without refined flour",
+      "expected": {
+        "shelf": "biscuits-cookies",
+        "include": [],
+        "avoid": [
+          "refined-flours"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "vegan",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 36,
+      "split": "held-out",
+      "request": "chips bina preservatives ke, namak kam",
+      "expected": {
+        "shelf": "chips-crisps",
+        "include": [],
+        "avoid": [
+          "preservative-additives"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "sodium_max": 120
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 37,
+      "split": "held-out",
+      "request": "atta made with jowar",
+      "expected": {
+        "shelf": "flours-atta",
+        "include": [
+          "jowar"
+        ],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 38,
+      "split": "held-out",
+      "request": "muesli with more almonds and fewer raisins",
+      "expected": {
+        "shelf": "muesli-granola",
+        "include": [],
+        "avoid": [],
+        "prefer": [
+          "almonds"
+        ],
+        "limit": [
+          "raisins"
+        ],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 39,
+      "split": "held-out",
+      "request": "noodles with clean ingredients and low sat fat",
+      "expected": {
+        "shelf": "instant-noodles",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "satfat_max": 1.5
+        },
+        "diet": null,
+        "fewerAdditives": true,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 40,
+      "split": "held-out",
+      "request": "jain pickle",
+      "expected": {
+        "shelf": "pickles",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": "jain",
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    },
+    {
+      "id": 41,
+      "split": "held-out",
+      "request": "cheap chocolate without xyloflaxine",
+      "expected": {
+        "shelf": "chocolates",
+        "include": [],
+        "avoid": [],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {},
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": [
+          "cheap",
+          "xyloflaxine"
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "split": "held-out",
+      "request": "milk drink with at least 8 g protein and no artificial colours",
+      "expected": {
+        "shelf": "dairy-drinks",
+        "include": [],
+        "avoid": [
+          "artificial-colours"
+        ],
+        "prefer": [],
+        "limit": [],
+        "nutrients": {
+          "protein_min": 8
+        },
+        "diet": null,
+        "fewerAdditives": false,
+        "notUnderstood": []
+      }
+    }
+  ]
+}
