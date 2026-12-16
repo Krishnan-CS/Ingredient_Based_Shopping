@@ -1,10 +1,11 @@
+import { useState } from 'react'
 import { FEWER_ADDITIVES, isExcluded, presetOn, QUICK_EXCLUSIONS, toggleExclusion, togglePreset } from '../domain/quickExclusions'
 import type { FilterState } from '../domain/types'
 import { useCatalog } from './catalogContext'
 
 /**
  * Common exclusions as on/off switches (ingredient-search, "Quick exclusions" and "Fewer additives preset").
- * Each is on whenever its term is in the exclude list, however it got there.
+ * Each is on whenever its term is in the exclude list, however it got there. Its reason is behind a "?".
  */
 export function QuickExclusions({ filters, setFilters }: { filters: FilterState; setFilters: (next: FilterState) => void }) {
   const { vocabulary } = useCatalog()
@@ -30,9 +31,7 @@ export function QuickExclusions({ filters, setFilters }: { filters: FilterState;
               <span className="toggle-mark" aria-hidden="true" />
               {q.label}
             </button>
-            <span id={`quick-${q.id}`} className="toggle-reason">
-              {q.reason}
-            </span>
+            <Hint id={`quick-${q.id}`} label={`Why avoid ${q.label.toLowerCase()}?`} text={q.reason} />
           </li>
         ))}
       </ul>
@@ -54,5 +53,36 @@ export function QuickExclusions({ filters, setFilters }: { filters: FilterState;
         </div>
       )}
     </section>
+  )
+}
+
+/**
+ * A small "?" that shows its text on hover or keyboard focus, and on tap for touch screens. Escape hides it
+ * without moving focus. The text stays in the DOM, so the control it explains can name it with aria-describedby.
+ */
+function Hint({ id, label, text }: { id: string; label: string; text: string }) {
+  // 'auto' follows hover and focus; 'open' was tapped open; 'closed' was dismissed with Escape.
+  const [mode, setMode] = useState<'auto' | 'open' | 'closed'>('auto')
+  return (
+    <span className="hint" data-mode={mode} onMouseLeave={() => mode !== 'auto' && setMode('auto')}>
+      <button
+        type="button"
+        className="hint-button"
+        aria-label={label}
+        aria-describedby={id}
+        onClick={() => setMode(mode === 'open' ? 'closed' : 'open')}
+        onBlur={() => setMode('auto')}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setMode('closed')
+        }}
+      >
+        <span className="hint-dot" aria-hidden="true">
+          ?
+        </span>
+      </button>
+      <span id={id} role="tooltip" className="hint-text">
+        {text}
+      </span>
+    </span>
   )
 }

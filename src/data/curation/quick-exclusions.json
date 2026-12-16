@@ -5,14 +5,14 @@
     "The fewer-additives preset is described by what it excludes; never call it 'clean'."
   ],
   "exclusions": [
-    { "id": "palm-oil", "termId": "palm-oil-group", "label": "Palm oil", "reason": "Often avoided for its saturated fat and its link to deforestation." },
-    { "id": "added-sugars", "termId": "added-sugars", "label": "Added sugars", "reason": "Sugars added in processing, not those naturally in fruit or milk." },
-    { "id": "refined-flour", "termId": "refined-flours", "label": "Refined flour", "reason": "Maida and other refined flours have little of the grain's fibre." },
-    { "id": "hydrogenated-fats", "termId": "hydrogenated-fats", "label": "Hydrogenated fats", "reason": "Vanaspati and partially hydrogenated oils can carry trans fats." },
-    { "id": "artificial-colours", "termId": "artificial-colours", "label": "Artificial colours", "reason": "Synthetic dyes such as tartrazine and sunset yellow." },
-    { "id": "artificial-sweeteners", "termId": "artificial-sweeteners", "label": "Artificial sweeteners", "reason": "Sucralose, aspartame, acesulfame K and similar." },
-    { "id": "flavour-enhancers", "termId": "flavour-enhancer-additives", "label": "Flavour enhancers", "reason": "MSG (INS 621) and related glutamates and ribonucleotides." },
-    { "id": "preservatives", "termId": "preservative-additives", "label": "Preservatives", "reason": "Benzoates, sorbates, sulphites and similar." }
+    { "id": "palm-oil", "termId": "palm-oil-group", "label": "Palm oil", "reason": "High in saturated fat, and palm plantations are a leading cause of tropical deforestation." },
+    { "id": "added-sugars", "termId": "added-sugars", "label": "Added sugars", "reason": "Sugar added in processing brings calories without nutrients; the WHO advises keeping free sugars below 10% of daily energy." },
+    { "id": "refined-flour", "termId": "refined-flours", "label": "Refined flour", "reason": "Maida and other refined flours lose most of the grain's fibre, so they digest quickly and raise blood sugar faster." },
+    { "id": "hydrogenated-fats", "termId": "hydrogenated-fats", "label": "Hydrogenated fats", "reason": "Vanaspati and partially hydrogenated oils can carry trans fats, which raise LDL cholesterol and the risk of heart disease." },
+    { "id": "artificial-colours", "termId": "artificial-colours", "label": "Artificial colours", "reason": "Some synthetic dyes, such as tartrazine and sunset yellow, have been linked to hyperactivity in some children." },
+    { "id": "artificial-sweeteners", "termId": "artificial-sweeteners", "label": "Artificial sweeteners", "reason": "Sucralose, aspartame and similar have debated long-term effects; the WHO advises against relying on them for weight control." },
+    { "id": "flavour-enhancers", "termId": "flavour-enhancer-additives", "label": "Flavour enhancers", "reason": "MSG (INS 621) and related glutamates mostly appear in salty, highly processed foods, and some people report sensitivity to them." },
+    { "id": "preservatives", "termId": "preservative-additives", "label": "Preservatives", "reason": "Some, such as sulphites and benzoates, can trigger reactions in sensitive people, including some with asthma." }
   ],
   "presets": {
     "fewer-additives": {

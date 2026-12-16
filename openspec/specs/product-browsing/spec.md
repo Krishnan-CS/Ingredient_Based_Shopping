@@ -7,7 +7,7 @@ Defines the mobile-first interface for building ingredient filters, scanning mat
 ## Requirements
 
 ### Requirement: Mobile-first layout
-The interface SHALL be usable on viewports from 320 px wide upward with no horizontal page scrolling. Interactive controls SHALL have touch targets of at least 44 × 44 CSS px. On wider viewports the layout SHALL use the extra space without hiding any functionality.
+The interface SHALL be usable on viewports from 320 px wide upward with no horizontal page scrolling. Interactive controls SHALL have touch targets of at least 44 × 44 CSS px. On wider viewports the layout SHALL use the extra space without hiding any functionality. From 960 px wide, the browse page SHALL show its filters (quick exclusions, nutrition and shelves) in a left column and the results in a right column.
 
 #### Scenario: Small phone
 - **WHEN** the app is viewed at 320 px viewport width
@@ -15,7 +15,7 @@ The interface SHALL be usable on viewports from 320 px wide upward with no horiz
 
 #### Scenario: Desktop
 - **WHEN** the app is viewed at 1280 px viewport width
-- **THEN** all functionality available on mobile is available, and results may show in more than one column
+- **THEN** all functionality available on mobile is available, the browse filters are in a left column beside the results, and results may show in more than one column
 
 ### Requirement: Filter builder
 The interface SHALL provide an ingredient input with suggestions and a clear way to add a suggested term to either the include list or the exclude list. Selected terms SHALL appear as removable chips grouped under "Include" and "Exclude", and the two groups SHALL be visually distinct.
@@ -175,7 +175,7 @@ The interface SHALL provide navigation to Browse, Ask and Your preferences on ev
 - **THEN** the browse page opens with the filters from the URL, if any
 
 ### Requirement: Shelf grid on the browse page
-When no shelf is chosen, the browse page SHALL show the shelves with their product counts. Choosing a shelf SHALL limit the results to it and show the shelf as a removable chip with the other filters. Removing the chip SHALL return to the whole catalog and keep the other filters.
+The browse page SHALL show the shelves with their product counts: always in the filter column on wide screens, with the chosen shelf marked, and on narrow screens only until a filter is set. Choosing a shelf SHALL limit the results to it and show the shelf as a removable chip with the other filters; choosing the marked shelf again SHALL clear it. Removing the chip SHALL return to the whole catalog and keep the other filters.
 
 #### Scenario: Choose a shelf
 - **WHEN** the user chooses "Muesli and granola"
