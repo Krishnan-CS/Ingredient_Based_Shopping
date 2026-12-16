@@ -150,7 +150,7 @@ The interface SHALL offer named presets that set a threshold in one step. At lea
 - **THEN** the sodium maximum is 120 mg and the results update
 
 ### Requirement: Quick exclusions
-The interface SHALL offer a curated set of common exclusions that the user can switch on and off with one action: palm oil, added sugars, refined flour, hydrogenated fats, artificial colours, artificial sweeteners, flavour enhancers and preservatives. Each SHALL show a one-line reason it is commonly avoided. Switching one on SHALL add its term or group to the exclude list, and switching it off SHALL remove it. It SHALL show as on whenever its term is in the exclude list, however it got there.
+The interface SHALL offer a curated set of common exclusions that the user can switch on and off with one action: palm oil, added sugars, refined flour, hydrogenated fats, artificial colours, artificial sweeteners, flavour enhancers and preservatives. Each SHALL show its ingredient name with a "?" beside it that reveals a one-line reason it is commonly avoided on hover, keyboard focus or tap. Switching one on SHALL add its term or group to the exclude list, and switching it off SHALL remove it. It SHALL show as on whenever its term is in the exclude list, however it got there.
 
 #### Scenario: Switch on
 - **WHEN** the user switches on "Palm oil"

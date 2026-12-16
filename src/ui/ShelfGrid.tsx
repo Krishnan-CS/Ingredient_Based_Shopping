@@ -4,7 +4,10 @@ import { useShelves } from './useProducts'
 
 const count = new Intl.NumberFormat('en-IN')
 
-/** Shop-by shelves, shown on the browse page before any filter is set (product-browsing, "Shelf grid"). */
+/**
+ * Shop-by shelves with their product counts (product-browsing, "Shelf grid"). The chosen shelf shows as pressed;
+ * choosing it again returns to the whole catalog.
+ */
 export function ShelfGrid({ filters, setFilters }: { filters: FilterState; setFilters: (next: FilterState) => void }) {
   const { state } = useShelves()
   if (state.status !== 'ready') return null
@@ -16,16 +19,24 @@ export function ShelfGrid({ filters, setFilters }: { filters: FilterState; setFi
         Shop by shelf
       </h2>
       <ul className="shelf-grid">
-        {shelves.map((s) => (
-          <li key={s.id}>
-            <button type="button" className="shelf" onClick={() => setFilters(setShelf(filters, s.id))}>
-              <span className="shelf-name">{s.name}</span>
-              <span className="shelf-count">
-                {`${count.format(s.products)} ${s.products === 1 ? 'product' : 'products'} · ${count.format(s.complete)} fully recognised`}
-              </span>
-            </button>
-          </li>
-        ))}
+        {shelves.map((s) => {
+          const on = filters.shelf === s.id
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                className="shelf"
+                aria-pressed={on}
+                onClick={() => setFilters(setShelf(filters, on ? undefined : s.id))}
+              >
+                <span className="shelf-name">{s.name}</span>
+                <span className="shelf-count">
+                  {`${count.format(s.products)} ${s.products === 1 ? 'product' : 'products'} · ${count.format(s.complete)} fully recognised`}
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

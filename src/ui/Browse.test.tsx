@@ -106,7 +106,7 @@ describe('navigation', () => {
 })
 
 describe('shelves', () => {
-  it('lists shelves with counts before any filter, and choosing one limits the results', async () => {
+  it('lists shelves with counts, and choosing one limits the results', async () => {
     const { user, api } = await renderAt('#/')
     const grid = screen.getByRole('region', { name: 'Shop by shelf' })
     expect(within(grid).getByRole('button', { name: /Muesli and granola/ })).toHaveTextContent('2 products · 2 fully recognised')
@@ -118,7 +118,11 @@ describe('shelves', () => {
     expect(names()).toEqual(['Nut muesli', 'Palm muesli'])
     expect(api.requests.at(-1)?.searchParams.get('shelf')).toBe('muesli-granola')
     expect(screen.getByRole('button', { name: 'Remove shelf Muesli and granola' })).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Shop by shelf' })).not.toBeInTheDocument()
+    // The shelves stay in the sidebar, with the chosen one pressed; choosing it again clears it.
+    const chosen = within(screen.getByRole('region', { name: 'Shop by shelf' })).getByRole('button', { name: /Muesli and granola/ })
+    expect(chosen).toHaveAttribute('aria-pressed', 'true')
+    await user.click(chosen)
+    expect(params().get('shelf')).toBeNull()
   })
 
   it('removing the shelf chip keeps the other filters', async () => {
@@ -146,6 +150,18 @@ describe('quick exclusions', () => {
 
     await user.click(toggle('Palm oil'))
     expect(params().get('ex')).toBeNull()
+  })
+
+  it('explains each exclusion behind a "?" next to its name', async () => {
+    const { user } = await renderAt('#/')
+    const hint = screen.getByRole('button', { name: 'Why avoid palm oil?' })
+    expect(hint).toHaveAccessibleDescription(/saturated fat/)
+    // Tapping it opens the reason without switching the exclusion on.
+    await user.click(hint)
+    expect(hint.closest('.hint')).toHaveAttribute('data-mode', 'open')
+    expect(toggle('Palm oil')).toHaveAttribute('aria-pressed', 'false')
+    await user.keyboard('{Escape}')
+    expect(hint.closest('.hint')).toHaveAttribute('data-mode', 'closed')
   })
 
   it('shows as on when the term was excluded another way', async () => {

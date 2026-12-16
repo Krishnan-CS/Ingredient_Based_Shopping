@@ -1,5 +1,5 @@
 /*
- * Mobile-first styles. Breakpoints: 768 px (2 columns) and 1200 px (3 columns).
+ * Mobile-first styles. Breakpoints: 768 px (2 columns), 960 px (browse sidebar) and 1200 px (3 columns).
  * The look borrows from printed food labels: warm paper, dark ink, ruled tables.
  */
 :root {
@@ -409,6 +409,7 @@ a {
 
 .card-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   color: var(--ink-soft);
@@ -929,7 +930,13 @@ button:disabled {
   list-style: none;
 }
 
-.quick-list li,
+.quick-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .preset {
   display: flex;
   flex-direction: column;
@@ -992,6 +999,76 @@ button:disabled {
 
 .preset-list .toggle[aria-pressed='true'] .toggle-mark {
   box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+/* "?" beside a quick exclusion; its reason shows on hover, focus or tap. */
+.hint {
+  display: inline-flex;
+}
+
+.hint-button {
+  display: inline-grid;
+  place-items: center;
+  /* A small circle inside a 44 px touch target. */
+  width: var(--touch);
+  height: var(--touch);
+  margin-left: -6px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: help;
+}
+
+.hint-dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+}
+
+.hint-button:hover .hint-dot,
+.hint-button:focus-visible .hint-dot,
+.hint[data-mode='open'] .hint-dot {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.hint-text {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: min(280px, 100%);
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.hint:hover .hint-text,
+.hint:has(.hint-button:focus-visible) .hint-text,
+.hint[data-mode='open'] .hint-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hint[data-mode='closed'] .hint-text {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .toggle-reason {
@@ -1103,6 +1180,17 @@ button:disabled {
 .shelf:hover {
   border-color: var(--ink-soft);
   border-top-color: var(--rule-strong);
+}
+
+.shelf[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.shelf[aria-pressed='true'] .shelf-count {
+  color: inherit;
+  opacity: 0.8;
 }
 
 .shelf-name {
@@ -1347,6 +1435,64 @@ button:disabled {
 
   .detail-facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Phones and tablets: the shelves give way to the results once a filter is set. */
+@media (max-width: 959px) {
+  .browse-filters.is-filtered .shelves {
+    display: none;
+  }
+}
+
+/* Browse: filters in a left column, results on the right. */
+@media (min-width: 960px) {
+  .browse {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .browse-filters {
+    padding-top: 6px;
+  }
+
+  .browse-filters .quick-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .browse-filters .custom-bounds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .browse-filters .preset-list {
+    grid-template-columns: 1fr;
+  }
+
+  .browse-filters .shelf-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .browse-filters .shelf {
+    min-height: var(--touch);
+    gap: 2px;
+    padding: 6px 10px;
+    border-top-width: 1px;
+  }
+
+  .browse-filters .shelf-name {
+    font-size: 0.95rem;
+  }
+
+  .results .results-tools {
+    margin-top: 18px;
+  }
+
+  .results .results-count {
+    margin-top: 12px;
   }
 }
 

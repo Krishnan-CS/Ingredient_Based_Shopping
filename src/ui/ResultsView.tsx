@@ -23,14 +23,14 @@ export function ResultsView() {
   const { state, retry, loadMore, more, recommended } = useProducts(filters)
   const nameOf = (id: string) => vocabulary.terms.get(id)?.name ?? id
 
-  // Search and filter bar, quick exclusions, nutrition, then the shelves (only before any filter is set).
-  const tools = (
-    <>
+  // Two columns on wide screens: the filters on the left, the results on the right. Stacked on phones.
+  const sidebar = (
+    // On phones the shelves give way to the results once any filter is set; the sidebar always shows them.
+    <aside className={`browse-filters${hasFilters(filters) ? ' is-filtered' : ''}`} aria-label="Filters">
       <QuickExclusions filters={filters} setFilters={setFilters} />
       <NutritionFilters filters={filters} setFilters={setFilters} />
-      {!hasFilters(filters) && <ShelfGrid filters={filters} setFilters={setFilters} />}
-      <ResultsTools filters={filters} setFilters={setFilters} />
-    </>
+      <ShelfGrid filters={filters} setFilters={setFilters} />
+    </aside>
   )
 
   // The filter bar stays usable while results load or after a failure; the URL keeps the filters.
@@ -38,13 +38,16 @@ export function ResultsView() {
     return (
       <>
         <FilterBar filters={filters} setFilters={setFilters} />
-        {tools}
-        <section className="results" aria-labelledby="results-count" aria-busy={state.status === 'loading'}>
-          <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
-            {state.status === 'loading' ? 'Loading products…' : 'Products could not be loaded'}
-          </p>
-          {state.status === 'error' && <LoadError onRetry={retry} />}
-        </section>
+        <div className="browse">
+          {sidebar}
+          <section className="results" aria-labelledby="results-count" aria-busy={state.status === 'loading'}>
+            <ResultsTools filters={filters} setFilters={setFilters} />
+            <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
+              {state.status === 'loading' ? 'Loading products…' : 'Products could not be loaded'}
+            </p>
+            {state.status === 'error' && <LoadError onRetry={retry} />}
+          </section>
+        </div>
       </>
     )
   }
@@ -54,38 +57,41 @@ export function ResultsView() {
   return (
     <>
       <FilterBar filters={filters} setFilters={setFilters} />
-      {tools}
-      <section className="results" aria-labelledby="results-count">
-        <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
-          {total} {total === 1 ? 'product' : 'products'}
-        </p>
-        {recommended && leftOut !== undefined && leftOut > 0 && (
-          <p className="left-out">
-            {leftOut} matching {leftOut === 1 ? 'product was' : 'products were'} left out by your preferences.{' '}
-            <a href="#/preferences">Review your preferences</a>
+      <div className="browse">
+        {sidebar}
+        <section className="results" aria-labelledby="results-count">
+          <ResultsTools filters={filters} setFilters={setFilters} />
+          <p id="results-count" className="results-count" aria-live="polite" aria-atomic="true">
+            {total} {total === 1 ? 'product' : 'products'}
           </p>
-        )}
-        {leftOutNutrition !== undefined && leftOutNutrition > 0 && (
-          <p className="left-out left-out-nutrition">
-            {leftOutNutrition} {leftOutNutrition === 1 ? 'product was' : 'products were'} left out because{' '}
-            {leftOutNutrition === 1 ? 'its label doesn’t' : 'their labels don’t'} state {nutrientList(bounds)}.
-          </p>
-        )}
-        {results.length === 0 && recommended && leftOut ? (
-          <p className="empty-title">None of the matching products fit your preferences.</p>
-        ) : results.length === 0 ? (
-          <EmptyState filters={filters} nameOf={nameOf} onClear={() => setFilters(clearAll(filters))} />
-        ) : (
-          <ul className="result-grid">
-            {results.map((p) => (
-              <li key={p.id}>
-                <ProductCard product={p} query={query} excluded={filters.exclude.map(nameOf)} />
-              </li>
-            ))}
-          </ul>
-        )}
-        {nextOffset !== null && <ShowMore shown={results.length} total={total} state={more} onClick={loadMore} />}
-      </section>
+          {recommended && leftOut !== undefined && leftOut > 0 && (
+            <p className="left-out">
+              {leftOut} matching {leftOut === 1 ? 'product was' : 'products were'} left out by your preferences.{' '}
+              <a href="#/preferences">Review your preferences</a>
+            </p>
+          )}
+          {leftOutNutrition !== undefined && leftOutNutrition > 0 && (
+            <p className="left-out left-out-nutrition">
+              {leftOutNutrition} {leftOutNutrition === 1 ? 'product was' : 'products were'} left out because{' '}
+              {leftOutNutrition === 1 ? 'its label doesn’t' : 'their labels don’t'} state {nutrientList(bounds)}.
+            </p>
+          )}
+          {results.length === 0 && recommended && leftOut ? (
+            <p className="empty-title">None of the matching products fit your preferences.</p>
+          ) : results.length === 0 ? (
+            <EmptyState filters={filters} nameOf={nameOf} onClear={() => setFilters(clearAll(filters))} />
+          ) : (
+            <ul className="result-grid">
+              {results.map((p) => (
+                <li key={p.id}>
+                  <ProductCard product={p} query={query} excluded={filters.exclude.map(nameOf)} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {nextOffset !== null && <ShowMore shown={results.length} total={total} state={more} onClick={loadMore} />}
+        </section>
+      </div>
     </>
   )
 }
