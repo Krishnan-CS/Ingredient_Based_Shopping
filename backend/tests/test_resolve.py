@@ -100,3 +100,21 @@ def test_stop_list_comes_from_the_vocabulary() -> None:
     # Stop-listed ids are still mapped directly, but the walk will not climb to them.
     assert resolve_entry(OffEntry("palm", "en:palm-oil"), vocabulary, TAXONOMY).id == "palm-oil"
     assert resolve_entry(OffEntry("olein", "en:palm-olein"), vocabulary, TAXONOMY).id is None
+
+
+def test_processing_words_are_put_back_before_resolving() -> None:
+    # OFF's parser moves "Leaves" out of "Curry Leaves" and "Solids" out of "Milk Solids".
+    def term(text: str, processing: str) -> str | None:
+        return resolve_entry(OffEntry(text, processing=processing), REAL_VOCABULARY, {}).id
+
+    assert term("Curry", "en:leaf") == "curry-leaves"
+    assert term("Curry", "en:leaf,en:dried") == "curry-leaves"
+    assert term("Milk", "en:solids") == "milk-solids"
+    assert term("Nut", "en:ground") == "peanuts"
+    assert term("Edible Vegetable Fat", "en:hydrogenated") == "hydrogenated-vegetable-fat"
+    # No synonym for the rebuilt text: the text alone, as before.
+    assert term("Cumin", "en:whole") == "cumin"
+
+
+def test_curry_alone_is_not_curry_leaves() -> None:
+    assert resolve_entry(OffEntry("Curry"), REAL_VOCABULARY, {}).id is None

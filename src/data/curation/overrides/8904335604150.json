@@ -49,6 +49,7 @@
     },
     {
       "text": "Nuts & Seeds 9.5% (Flax, Pumpkin, Almond)",
+      "id": "seeds",
       "contains": [
         {
           "text": "Flax"

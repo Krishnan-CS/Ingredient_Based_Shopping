@@ -762,7 +762,11 @@
         "hydrogenated edible vegetable oil",
         "interesterified hydrogenated vegetable fat",
         "hydrogenated oils",
-        "hydrogenated oil"
+        "hydrogenated oil",
+        "hydrogenated edible vegetable fat",
+        "hydrogenated edible vegetable fats",
+        "partially hydrogenated edible vegetable oil",
+        "partially hydrogenated vegetable fat"
       ],
       "offIds": [
         "en:hydrogenated-vegetable-fat",
@@ -1979,9 +1983,7 @@
       "name": "Seeds (unspecified)",
       "synonyms": [
         "seeds",
-        "mixed seeds",
-        "nuts seeds",
-        "nuts and seeds"
+        "mixed seeds"
       ]
     },
     {
@@ -2030,9 +2032,27 @@
       ]
     },
     {
+      "id": "curry-leaves",
+      "name": "Curry leaves",
+      "synonyms": [
+        "curry leaf",
+        "kadi patta",
+        "kari patta",
+        "curry patta",
+        "dried curry leaves",
+        "dehydrated curry leaves",
+        "curry leaves powder",
+        "curry leaf powder",
+        "fried curry leaves",
+        "roasted curry leaves"
+      ]
+    },
+    {
       "id": "date-syrup",
       "name": "Date syrup",
-      "synonyms": []
+      "synonyms": [
+        "dates syrup"
+      ]
     },
     {
       "id": "papaya",

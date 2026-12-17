@@ -2,7 +2,9 @@
 
 For each entry, in order:
 1. an explicit term id set by a curated override;
-2. our synonyms, on the normalised label text (a compound such as "Spices (chilli, cumin)" also by its head);
+2. our synonyms, on the normalised label text with the processing words OFF's parser took out of it put back
+   ("Curry" + en:leaf → "curry leaves"), most specific first; then on the text alone (a compound such as
+   "Spices (chilli, cumin)" also by its head);
 3. the entry's OFF taxonomy id, through the vocabulary's `offIds`;
 4. the OFF taxonomy parents of that id, nearest first, at most `MAX_PARENT_LEVELS` up. A stop-listed parent
    (a broad concept such as "vegetable oil" or "emulsifier") ends that branch of the walk, so a specific
@@ -31,6 +33,51 @@ Taxonomy = Mapping[str, Sequence[str]]
 """OFF taxonomy id → its parent ids."""
 
 _HEAD = re.compile(r"[(\[{:]")
+
+# OFF processing tags that follow the ingredient's name on a label ("curry leaves", "milk solids"); every other
+# tag comes before it ("hydrogenated", "dried"), its hyphens read as spaces.
+_SUFFIXES: Mapping[str, tuple[str, ...]] = {
+    "en:leaf": ("leaves", "leaf"),
+    "en:powder": ("powder",),
+    "en:solids": ("solids",),
+    "en:flakes": ("flakes",),
+    "en:flour": ("flour",),
+    "en:extract": ("extract",),
+    "en:seed": ("seeds", "seed"),
+    "en:pulp": ("pulp",),
+    "en:juice": ("juice",),
+    "en:syrup": ("syrup",),
+    "en:paste": ("paste",),
+    "en:grits": ("grits",),
+    "en:pieces": ("pieces",),
+    "en:pureed": ("puree",),
+}
+
+
+def _word(tag: str) -> str:
+    return tag.split(":", 1)[-1].replace("-", " ")
+
+
+def processed_texts(text: str, processing: str | None) -> list[str]:
+    """The label text with OFF's processing words put back, most specific first: every tag, then each one alone.
+    "Curry" + "en:leaf,en:dried" → "dried curry leaves", "dried curry leaf", "curry leaves", "curry leaf",
+    "dried curry"."""
+    tags = [t.strip() for t in (processing or "").split(",") if t.strip()]
+    if not tags:
+        return []
+
+    def build(chosen: list[str]) -> list[str]:
+        before = " ".join(_word(t) for t in chosen if t not in _SUFFIXES)
+        variants = [""]
+        for t in chosen:
+            if t in _SUFFIXES:
+                variants = [f"{v} {s}" for v in variants for s in _SUFFIXES[t]]
+        return [" ".join(p for p in (before, text, v.strip()) if p) for v in variants]
+
+    out: list[str] = []
+    for chosen in [tags, *([t] for t in tags)] if len(tags) > 1 else [tags]:
+        out.extend(c for c in build(chosen) if c not in out)
+    return out
 
 
 @dataclass
@@ -82,6 +129,11 @@ def resolve_entry(entry: OffEntry, vocabulary: Vocabulary, taxonomy: Taxonomy) -
         found = vocabulary.terms.get(entry.explicit_id)
         if found is not None and found.kind == "ingredient":
             term, via = found.id, "override"
+    if term is None:
+        for candidate in processed_texts(entry.text, entry.processing):
+            if (term := vocabulary.ingredient_lookup.get(normalize_label_text(candidate))) is not None:
+                via = "synonym"
+                break
     if term is None and (term := _by_text(entry.text, bool(entry.contains), vocabulary)) is not None:
         via = "synonym"
     if term is None and entry.off_id:

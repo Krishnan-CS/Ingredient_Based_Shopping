@@ -37,6 +37,8 @@ class OffEntry:
     contains: list[OffEntry] = field(default_factory=list)
     explicit_id: str | None = None
     """A term id set by a curated override; it wins over every other way of resolving the entry."""
+    processing: str | None = None
+    """OFF's processing tags, which its parser took out of the text ("Curry Leaves" → "Curry" + "en:leaf")."""
 
 
 @dataclass
@@ -479,7 +481,8 @@ def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffE
             # parts carry none: each is resolved by its own text.
             out.extend(_entries([{"text": p} for p in parts], dropped))
             continue
-        out.append(OffEntry(text=text or str(off_id), off_id=off_id, contains=contains))
+        processing = node.get("processing") or None
+        out.append(OffEntry(text=text or str(off_id), off_id=off_id, contains=contains, processing=processing))
     return _drop_qualifiers(out, dropped)
 
 

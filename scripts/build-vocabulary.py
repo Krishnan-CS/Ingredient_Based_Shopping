@@ -79,7 +79,7 @@ corn-oil | Corn oil | | en:corn-oil
 canola-oil | Canola oil | rapeseed oil; low erucic rapeseed oil | en:canola-oil; en:rapeseed-oil
 vegetable-oil | Vegetable oil (unspecified) | edible vegetable oil; vegetable oil; edible vegetable oils; refined vegetable oil; edible vegetable oils; edible oil; refined edible oil | en:refined-vegetable-oil; en:vegetable-oil
 vegetable-fat | Vegetable fat (unspecified) | edible vegetable fat; vegetable fat; vegetable fats; fractionated vegetable fat; fractionated vegetable fats; fractioned vegetable fat; edible vegetable fats; interesterified vegetable fat; edible vegetable fats; interesterified; bakery shortening | en:vegetable-fat; en:bakery-shortening
-hydrogenated-vegetable-fat | Hydrogenated vegetable fat | hydrogenated vegetable fats; hydrogenated vegetable oil; vanaspati; partially hydrogenated vegetable oil; hydrogenated edible vegetable oil; interesterified hydrogenated vegetable fat; hydrogenated oils; hydrogenated oil | en:hydrogenated-vegetable-fat; en:hydrogenated-vegetable-oil; en:partially-hydrogenated-vegetable-oil; en:hydrogenated-oil
+hydrogenated-vegetable-fat | Hydrogenated vegetable fat | hydrogenated vegetable fats; hydrogenated vegetable oil; vanaspati; partially hydrogenated vegetable oil; hydrogenated edible vegetable oil; interesterified hydrogenated vegetable fat; hydrogenated oils; hydrogenated oil; hydrogenated edible vegetable fat; hydrogenated edible vegetable fats; partially hydrogenated edible vegetable oil; partially hydrogenated vegetable fat | en:hydrogenated-vegetable-fat; en:hydrogenated-vegetable-oil; en:partially-hydrogenated-vegetable-oil; en:hydrogenated-oil
 sal-fat | Sal fat | | en:sal-fat
 cocoa-butter | Cocoa butter | | en:cocoa-butter
 butter | Butter | | en:butter
@@ -160,12 +160,13 @@ enzymes | Enzymes (source not stated) | enzyme; enzymes; digestive enzyme; diges
 named-enzymes | Enzymes (lactase, xylanase, bromelain, papain…) | lactase; lactase enzyme; b galactosidase enzyme; xylanase; cellulase; hemicellulase; bromelain; papain; papain powder; bromelain and papain | en:lactase; en:xylanase; en:cellulase
 margarine | Margarine | margarin | en:margarine | vegan=maybe
 gum-base | Gum base | gum base; chewing gum base | en:gum-base | vegetarian=maybe; vegan=maybe
-seeds | Seeds (unspecified) | seeds; mixed seeds; nuts seeds; nuts and seeds
+seeds | Seeds (unspecified) | seeds; mixed seeds
 cereal-mix | Cereal mix | cereal; cereal products | en:cereal
 flour-mix | Flour mix | flour blend; multigrain flour | en:flour-blend
 quinoa | Quinoa | quinoa flakes; extruded quinoa flakes | en:quinoa
 cranberry | Cranberry | sliced cranberry; sweetened dried cranberry; dried cranberry | en:cranberry
-date-syrup | Date syrup |
+curry-leaves | Curry leaves | curry leaf; kadi patta; kari patta; curry patta; dried curry leaves; dehydrated curry leaves; curry leaves powder; curry leaf powder; fried curry leaves; roasted curry leaves
+date-syrup | Date syrup | dates syrup
 papaya | Papaya | papaya pulp; dehydrated papaya; dried papaya | en:papaya
 banana | Banana | banana pulp | en:banana
 pear | Pear | pear pulp | en:pear
