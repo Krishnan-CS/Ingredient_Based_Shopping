@@ -234,7 +234,6 @@
         "bengal gram flour besan",
         "gram pulse flour",
         "husked dew gram flour",
-        "chana dal",
         "chana dal flour"
       ],
       "offIds": [
@@ -309,7 +308,8 @@
         "hydrolysed groundnut protein",
         "hydrolyzed groundnut protein",
         "hydrolysed peanut protein",
-        "hydrolyzed peanut protein"
+        "hydrolyzed peanut protein",
+        "ground nut"
       ],
       "offIds": [
         "en:peanut",
@@ -649,7 +649,6 @@
       "name": "Groundnut oil",
       "synonyms": [
         "peanut oil",
-        "ground nut",
         "refined groundnut oil",
         "refined edible groundnut oil"
       ],
@@ -1044,6 +1043,18 @@
       ]
     },
     {
+      "id": "white-chocolate",
+      "name": "White chocolate",
+      "synonyms": [
+        "white compound",
+        "white compound chocolate",
+        "white chocolate chips"
+      ],
+      "offIds": [
+        "en:white-chocolate"
+      ]
+    },
+    {
       "id": "milk-chocolate",
       "name": "Milk chocolate",
       "synonyms": [
@@ -1082,25 +1093,27 @@
         "table salt",
         "himalayan pink salt",
         "pink salt",
-        "edible iodized salt"
+        "edible iodized salt",
+        "rock salt",
+        "sodium chloride"
       ],
       "offIds": [
         "en:himalayan-pink-salt",
         "en:iodised-salt",
         "en:pink-salt",
-        "en:salt"
+        "en:salt",
+        "en:rock-salt",
+        "en:sodium-chloride"
       ]
     },
     {
       "id": "black-salt",
       "name": "Black salt",
       "synonyms": [
-        "kala namak",
-        "rock salt"
+        "kala namak"
       ],
       "offIds": [
-        "en:black-salt",
-        "en:rock-salt"
+        "en:black-salt"
       ]
     },
     {
@@ -1478,10 +1491,12 @@
       "name": "Minerals",
       "synonyms": [
         "mineral",
-        "mineral premix"
+        "mineral premix",
+        "potassium iodide"
       ],
       "offIds": [
-        "en:minerals"
+        "en:minerals",
+        "en:potassium-iodide"
       ]
     },
     {
@@ -2429,7 +2444,8 @@
         "whole bengal gram",
         "bengal gram dal",
         "split pulse bengal gram",
-        "gram dhal"
+        "gram dhal",
+        "chana dal"
       ],
       "offIds": [
         "en:chickpea",
@@ -8936,6 +8952,7 @@
         "butter",
         "ghee",
         "milk-chocolate",
+        "white-chocolate",
         "milk-fat",
         "dairy-products",
         "curd",

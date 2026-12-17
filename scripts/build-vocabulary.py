@@ -40,11 +40,11 @@ rice | Rice | rice meal; rice flour; rice grits; broken rice; brown rice; brown 
 puffed-rice | Puffed rice | murmura; kurmura | en:puffed-rice
 rice-crispies | Rice crispies | rice crisps; crisp rice | en:rice-crispies
 potato | Potato | potatoes; potato flakes; dehydrated potato; potato powder; dehydrated potato flakes | en:dehydrated-potato-flakes; en:potato; en:potato-flakes
-chickpea-flour | Chickpea flour | besan; gram flour; bengal gram flour; gram meal; chana flour; chickpeas flour; bengal gram flour besan; gram pulse flour; husked dew gram flour; chana dal; chana dal flour | en:chickpea-flour
+chickpea-flour | Chickpea flour | besan; gram flour; bengal gram flour; gram meal; chana flour; chickpeas flour; bengal gram flour besan; gram pulse flour; husked dew gram flour; chana dal flour | en:chickpea-flour
 moth-bean-flour | Moth bean flour | moth flour; matki flour; moth dal flour; moth dal flour; tepary beans flour; tepary beans moth dal flour; dew gram flour
 lentils | Lentils | dal; lentil; moong dal; masoor dal; urad dal; black gram; black gram dal; urad; green gram; toor dal; arhar dal; split pulse moong; moth dal; dew bean; tepary beans; tapary beans; pulses; moong | en:lentils; en:black-gram; en:mung-bean; en:toor-dal; en:moth-bean; en:pulse
 peas | Peas | green peas | en:green-peas
-peanuts | Peanuts | groundnuts; peanut; groundnut; roasted peanuts; roasted peanut; peanut protein; hydrolysed groundnut protein; hydrolyzed groundnut protein; hydrolysed peanut protein; hydrolyzed peanut protein | en:peanut; en:roasted-peanuts; en:hydrolysed-groundnut-protein; en:hydrolysed-peanut-protein
+peanuts | Peanuts | groundnuts; peanut; groundnut; roasted peanuts; roasted peanut; peanut protein; hydrolysed groundnut protein; hydrolyzed groundnut protein; hydrolysed peanut protein; hydrolyzed peanut protein; ground nut | en:peanut; en:roasted-peanuts; en:hydrolysed-groundnut-protein; en:hydrolysed-peanut-protein
 almonds | Almonds | almond; sliced almonds; almond; badam; almond bits | en:almond
 cashews | Cashews | cashew; cashew nuts; cashew kernels; cashew bits | en:cashew-nuts; en:cashew-bits
 raisins | Raisins | raisin; dried grapes; black raisins; green raisins | en:raisin
@@ -68,7 +68,7 @@ palm-kernel-oil | Palm kernel oil | hydrogenated edible vegetable oil palm kerne
 sunflower-oil | Sunflower oil | refined sunflower oil; high oleic sunflower oil; seasoning oil | en:high-oleic-sunflower-oil; en:refined-sunflower-oil; en:sunflower-oil
 rice-bran-oil | Rice bran oil | rice bran; refined rice bran oil; ricebran oil; rice brand oil; rice bran oil; refined ricebran oil | en:rice-bran-oil
 cottonseed-oil | Cottonseed oil | cotton seed oil; refined cottonseed oil; cotton seed; refined cotton seed oil | en:cottonseed-oil
-groundnut-oil | Groundnut oil | peanut oil; ground nut; refined groundnut oil; refined edible groundnut oil | en:peanut-oil
+groundnut-oil | Groundnut oil | peanut oil; refined groundnut oil; refined edible groundnut oil | en:peanut-oil
 soybean-oil | Soybean oil | soyabean oil; refined soybean oil; refined soyabean oil; soya oil | en:soya-oil
 sesame-oil | Sesame oil | til oil; gingelly oil | en:sesame-oil
 corn-oil | Corn oil | | en:corn-oil
@@ -100,10 +100,11 @@ cream | Cream | | en:cream
 egg | Egg | eggs; egg yolk; egg powder; egg white; egg albumen; dried egg; whole egg powder | en:egg; en:egg-powder; en:egg-white; en:egg-yolk
 cocoa-solids | Cocoa solids | cocoa powder; cocoa; cocoa mass; cocoa liquor | en:cocoa; en:cocoa-powder; en:cocoa-solids
 chocolate | Chocolate | compound chocolate; choco covering; choco cream; dark chocolate | en:chocolate; en:dark-chocolate
+white-chocolate | White chocolate | white compound; white compound chocolate; white chocolate chips | en:white-chocolate
 milk-chocolate | Milk chocolate | milk chocolate; milk chocolate coating | en:milk-chocolate; en:milk-chocolate-coating
 water | Water | potable water; ro purified water; purified water; drinking water; ro water | en:water; en:ro-purified-water
-salt | Salt | iodised salt; iodized salt; common salt; edible common salt; edible salt; table salt; himalayan pink salt; pink salt; edible iodized salt | en:himalayan-pink-salt; en:iodised-salt; en:pink-salt; en:salt
-black-salt | Black salt | kala namak; rock salt | en:black-salt; en:rock-salt
+salt | Salt | iodised salt; iodized salt; common salt; edible common salt; edible salt; table salt; himalayan pink salt; pink salt; edible iodized salt; rock salt; sodium chloride | en:himalayan-pink-salt; en:iodised-salt; en:pink-salt; en:salt; en:rock-salt; en:sodium-chloride
+black-salt | Black salt | kala namak | en:black-salt
 yeast | Yeast | yeast extract; yeast extract powder | en:yeast; en:yeast-extract; en:yeast-extract-powder
 spices | Spices and condiments | spices & condiments; spices and condiments; spices; condiments; mixed spices; spice; spices condiments; mixed spices; garam masala; spice extract blend; curry spice extract blend; spices and condiments; spice extract; spice mix; masala | en:garam-masala; en:mixed-spices; en:spice; en:spice-extract
 chilli | Chilli | red chilli; chilli powder; red chilli powder; chili; chillies; green chilli; chilli puree; red chilly powder; chilli flakes; chillies; red chillies; red chili; chilly; green chillies; red chili pepper; jalapeno; green chili | en:red-chili-pepper; en:green-chili-pepper; en:jalapeno-pepper
@@ -126,7 +127,7 @@ soy-lecithin | Soy lecithin | soya lecithin | en:soya-lecithin
 protein-isolate | Protein isolate (unspecified) | protein isolate
 dietary-fibre | Dietary fibre | inulin; oat fibre; fibre; dietary fiber; oligofructose; fructooligosaccharides; fructo oligosaccharides | en:inulin; en:oat-fibre; en:fiber; en:oligofructose; en:fructooligosaccharide
 vitamins | Vitamins | vitamin; vitamins and minerals; vitamin premix; vitamins mineral; vitamins minerals; fortified with vitamin a d; vitamin a d; vitamin b2; vitamin b3; riboflavin; niacinamide; niacin; tocopheryl acetate | en:vitamins; en:niacinamide; en:tocopheryl-acetate
-minerals | Minerals | mineral; mineral premix | en:minerals
+minerals | Minerals | mineral; mineral premix; potassium iodide | en:minerals; en:potassium-iodide
 flavouring | Flavouring | flavour; flavours; flavouring substances; natural flavouring substances; nature identical flavouring substances; artificial flavouring substances; artificial flavouring substance; natural and nature identical flavouring substances; added flavour; added flavours; flavouring; flavoring; flavor; natural flavour; natural flavours; natural flavors; natural flavouring substance; nature identical flavouring substance; nature identical flavoring substance; nature identical flavouring substances mango; nature identical and natural flavouring substances; natural flavours and natural flavouring substances; added natural or nature identical flavouring substances; mango flavours; nature identical artificial flavouring substances; artificial flavour; dark chocolate flavour; natural flavouring; nature identical flavouring; nature identical flavour; flavouring substance; nature identical flavoring substances; artificial flavoring substances; artificial flavouring; as flavouring agent; vanillin; ethyl vanillin; nature identical; nature identical and artificial; natural and nature identical; used as natural flavouring agent; used as flavouring agents; used as flavouring agent; artificial flavouring substances vanilla; artificial flavouring substances chocolate | en:flavouring; en:natural-flavouring; en:nature-identical-flavouring; en:artificial-flavouring; en:flavouring-substance; en:vanillin; en:ethylvanillin; en:natural-and-nature-identical
 emulsifier | Emulsifier | emulsifiers; permitted emulsifiers; emulsifying agent; emulsifier of vegetable; permitted emulsifier; emulsifier of vegetable origin | en:emulsifier; en:permitted-emulsifier
 raising-agent | Raising agent | raising agents; leavening agent; leavening agents; baking powder | en:raising-agent; en:baking-powder
@@ -202,7 +203,7 @@ prawn | Prawn | prawns; shrimp; shrimps; dried shrimp; shrimp powder | en:king-p
 fish-oil | Fish oil | fish oil; omega 3 fish oil | en:fish-oil
 gelatin | Gelatin | gelatine; gelatin powder; ins 441; e441; ins 428; e428 | en:e428; en:e441; en:fish-gelatine; en:gelatin-powder; en:pork-gelatin
 collagen | Collagen | collagen peptides; hydrolysed collagen | en:collagen
-chickpeas | Chickpeas | bengal gram; chickpea; chana; kabuli chana; kala chana; whole bengal gram; bengal gram dal; split pulse bengal gram; gram dhal | en:chickpea; en:dried-chickpea; en:gram-dhal
+chickpeas | Chickpeas | bengal gram; chickpea; chana; kabuli chana; kala chana; whole bengal gram; bengal gram dal; split pulse bengal gram; gram dhal; chana dal | en:chickpea; en:dried-chickpea; en:gram-dhal
 tamarind | Tamarind | imli; tamarind pulp; tamarind paste; tamarind extract | en:tamarind
 mustard | Mustard | mustard seeds; mustard seed; rai; mustard powder; yellow mustard | en:mustard; en:mustard-seed
 mustard-oil | Mustard oil | kachi ghani mustard oil; sarson oil; mustard seed oil | en:mustard-oil
@@ -257,7 +258,7 @@ poppy-seeds | Poppy seeds | khus khus; poppy seed | en:poppyseed
 GROUPS = """
 added-sugars | Added sugars | sugars | sugar invert-sugar liquid-glucose dextrose maltodextrin jaggery honey brown-sugar fructose malt-extract caramel date-syrup | Sugars and syrups added during manufacture, including jaggery, honey and malt extract. Maltodextrin is included because it behaves like sugar in the body. Date syrup is counted. Fruit pulp, fruit juice and milk are not.
 palm-oil-group | Palm oil and derivatives | palm oil derivatives | palm-oil palm-kernel-oil | Palm oil, palmolein and palm kernel oil. Unspecified "vegetable oil/fat" is not included because the label does not say it is palm.
-milk-and-dairy | Milk and dairy | dairy; milk products | milk milk-solids whey milk-protein cheese cream butter ghee milk-chocolate milk-fat dairy-products curd lactose khoya | Ingredients made from milk. Relevant for lactose or milk-protein avoidance and vegan diets.
+milk-and-dairy | Milk and dairy | dairy; milk products | milk milk-solids whey milk-protein cheese cream butter ghee milk-chocolate white-chocolate milk-fat dairy-products curd lactose khoya | Ingredients made from milk. Relevant for lactose or milk-protein avoidance and vegan diets.
 millets | Millets | millet grains | ragi jowar bajra foxtail-millet kodo-millet little-millet barnyard-millet millet | Small-grained cereals promoted as traditional Indian grains.
 refined-flours | Refined flours | refined grains | refined-wheat-flour corn-starch starch noodles potato-starch tapioca | Refined (non-wholegrain) flours and starches.
 gluten-sources | Gluten sources | gluten containing cereals | refined-wheat-flour whole-wheat-flour wheat whole-wheat-flakes wheat-gluten semolina barley malt-extract noodles | Ingredients from wheat or barley. Oats are left out because uncontaminated oats are gluten-free.
