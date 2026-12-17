@@ -255,7 +255,7 @@ Each additive SHALL record, for each diet it could rule out, whether it rules th
 - **WHEN** a product with a complete label contains E471, nothing in it rules out vegetarian, and its pack carries the FSSAI green dot
 - **THEN** it is marked "yes" for vegetarian and eggetarian, and "unknown" for vegan
 
-A composite food whose recipe varies (chocolate, which may contain milk; noodles, which may contain egg) SHALL record the same kind of origin. It SHALL count only when the label lists no parts for that entry: when it does, the parts decide. A plant word in its name SHALL NOT clear it.
+A food whose recipe or source varies (chocolate, which may contain milk; noodles, which may contain egg; taurine, which may be animal-derived) SHALL record the same kind of origin. It SHALL count only when the label lists no parts for that entry: when it does, the parts decide. A plant word in its name SHALL NOT clear it.
 
 #### Scenario: Chocolate without its parts
 - **WHEN** a product with a complete label lists "Chocolate" with no parts and nothing else that rules out vegan

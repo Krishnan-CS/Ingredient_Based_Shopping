@@ -5,9 +5,10 @@ Each ingredient line is:  id | Display name | synonym; synonym; ... [| en:off-id
 Synonyms are matched after normalization (case, punctuation and percentages ignored).
 The optional fourth field lists Open Food Facts ingredient-taxonomy ids that mean this ingredient;
 the catalog importer uses them when a label's text matches no synonym.
-The optional fifth field is the diet origin of a composite food whose recipe varies: "vegan=maybe" for
-chocolate, which may contain milk. It applies only when the label lists no parts ("Chocolate", not
-"Chocolate (sugar, cocoa solids)"), and makes the diet "unknown" ("maybe") or "no".
+The optional fifth field is the diet origin of a food whose recipe or source varies: "vegan=maybe" for
+chocolate, which may contain milk, or taurine, which may be animal-derived. It applies only when the label
+lists no parts ("Chocolate", not "Chocolate (sugar, cocoa solids)"), and makes the diet "unknown" ("maybe")
+or "no".
 OFF_ALLERGENS maps OFF allergen tags to our terms; OFF_STOP_LIST names broad OFF taxonomy parents
 that must never be used to resolve an ingredient (see the importer's parent walk).
 Every OFF id may map to one term only; the script refuses to write a vocabulary that breaks this.
@@ -77,7 +78,7 @@ sesame-oil | Sesame oil | til oil; gingelly oil | en:sesame-oil
 corn-oil | Corn oil | | en:corn-oil
 canola-oil | Canola oil | rapeseed oil; low erucic rapeseed oil | en:canola-oil; en:rapeseed-oil
 vegetable-oil | Vegetable oil (unspecified) | edible vegetable oil; vegetable oil; edible vegetable oils; refined vegetable oil; edible vegetable oils; edible oil; refined edible oil | en:refined-vegetable-oil; en:vegetable-oil
-vegetable-fat | Vegetable fat (unspecified) | edible vegetable fat; vegetable fat; vegetable fats; fractionated vegetable fat; edible vegetable fats; interesterified vegetable fat; edible vegetable fats; interesterified; bakery shortening | en:vegetable-fat; en:bakery-shortening
+vegetable-fat | Vegetable fat (unspecified) | edible vegetable fat; vegetable fat; vegetable fats; fractionated vegetable fat; fractionated vegetable fats; fractioned vegetable fat; edible vegetable fats; interesterified vegetable fat; edible vegetable fats; interesterified; bakery shortening | en:vegetable-fat; en:bakery-shortening
 hydrogenated-vegetable-fat | Hydrogenated vegetable fat | hydrogenated vegetable fats; hydrogenated vegetable oil; vanaspati; partially hydrogenated vegetable oil; hydrogenated edible vegetable oil; interesterified hydrogenated vegetable fat; hydrogenated oils; hydrogenated oil | en:hydrogenated-vegetable-fat; en:hydrogenated-vegetable-oil; en:partially-hydrogenated-vegetable-oil; en:hydrogenated-oil
 sal-fat | Sal fat | | en:sal-fat
 cocoa-butter | Cocoa butter | | en:cocoa-butter
@@ -153,6 +154,12 @@ nuts | Nuts (unspecified) | mixed nuts; nut; nuts | en:nut; en:tree-nut
 
 noodles | Noodles | instant noodles; noodls; noodle | en:noodle | vegetarian=maybe
 seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix; sprinkler mix; sprinkler mix topping; instant noodle powder; topping | | vegan=maybe
+fractionated-fat | Fractionated fat (source not stated) | fractionated fat; fractionated fats; fractioned fat | | vegetarian=maybe; vegan=maybe
+taurine | Taurine | l taurine; taurina | en:taurine | vegetarian=maybe; vegan=maybe
+enzymes | Enzymes (source not stated) | enzyme; enzymes; digestive enzyme; digestive enzymes; natural digestive enzymes; improver enzyme; improve enzyme; enzyme blend; proprietary enzyme blend; enzyme preparations; other enzymes; protease enzyme; neutral protease; amylase enzyme | en:enzyme | vegetarian=maybe; vegan=maybe
+named-enzymes | Enzymes (lactase, xylanase, bromelain, papain…) | lactase; lactase enzyme; b galactosidase enzyme; xylanase; cellulase; hemicellulase; bromelain; papain; papain powder; bromelain and papain | en:lactase; en:xylanase; en:cellulase
+margarine | Margarine | margarin | en:margarine | vegan=maybe
+gum-base | Gum base | gum base; chewing gum base | en:gum-base | vegetarian=maybe; vegan=maybe
 seeds | Seeds (unspecified) | seeds; mixed seeds; nuts seeds; nuts and seeds
 cereal-mix | Cereal mix | cereal; cereal products | en:cereal
 flour-mix | Flour mix | flour blend; multigrain flour | en:flour-blend
@@ -323,7 +330,7 @@ def parse_ingredients(text):
                 if diet not in ("vegetarian", "vegan") or value not in ("no", "maybe"):
                     raise SystemExit(f'{parts[0]}: diet origin "{diet}={value}" is not vegetarian|vegan=no|maybe')
             item["dietOrigin"] = origin
-            item["composite"] = True
+            item["handWritten"] = True
         out.append(item)
     return out
 

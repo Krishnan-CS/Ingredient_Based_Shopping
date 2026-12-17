@@ -725,6 +725,8 @@
         "vegetable fat",
         "vegetable fats",
         "fractionated vegetable fat",
+        "fractionated vegetable fats",
+        "fractioned vegetable fat",
         "edible vegetable fats",
         "interesterified vegetable fat",
         "edible vegetable fats",
@@ -902,7 +904,7 @@
       "dietOrigin": {
         "vegan": "maybe"
       },
-      "composite": true
+      "handWritten": true
     },
     {
       "id": "milk",
@@ -1048,7 +1050,7 @@
       "dietOrigin": {
         "vegan": "maybe"
       },
-      "composite": true
+      "handWritten": true
     },
     {
       "id": "white-chocolate",
@@ -1452,7 +1454,7 @@
       "dietOrigin": {
         "vegan": "maybe"
       },
-      "composite": true
+      "handWritten": true
     },
     {
       "id": "dietary-fibre",
@@ -1813,7 +1815,7 @@
       "dietOrigin": {
         "vegetarian": "maybe"
       },
-      "composite": true
+      "handWritten": true
     },
     {
       "id": "seasoning",
@@ -1831,7 +1833,116 @@
       "dietOrigin": {
         "vegan": "maybe"
       },
-      "composite": true
+      "handWritten": true
+    },
+    {
+      "id": "fractionated-fat",
+      "name": "Fractionated fat (source not stated)",
+      "synonyms": [
+        "fractionated fat",
+        "fractionated fats",
+        "fractioned fat"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "taurine",
+      "name": "Taurine",
+      "synonyms": [
+        "l taurine",
+        "taurina"
+      ],
+      "offIds": [
+        "en:taurine"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "enzymes",
+      "name": "Enzymes (source not stated)",
+      "synonyms": [
+        "enzyme",
+        "enzymes",
+        "digestive enzyme",
+        "digestive enzymes",
+        "natural digestive enzymes",
+        "improver enzyme",
+        "improve enzyme",
+        "enzyme blend",
+        "proprietary enzyme blend",
+        "enzyme preparations",
+        "other enzymes",
+        "protease enzyme",
+        "neutral protease",
+        "amylase enzyme"
+      ],
+      "offIds": [
+        "en:enzyme"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "named-enzymes",
+      "name": "Enzymes (lactase, xylanase, bromelain, papain…)",
+      "synonyms": [
+        "lactase",
+        "lactase enzyme",
+        "b galactosidase enzyme",
+        "xylanase",
+        "cellulase",
+        "hemicellulase",
+        "bromelain",
+        "papain",
+        "papain powder",
+        "bromelain and papain"
+      ],
+      "offIds": [
+        "en:lactase",
+        "en:xylanase",
+        "en:cellulase"
+      ]
+    },
+    {
+      "id": "margarine",
+      "name": "Margarine",
+      "synonyms": [
+        "margarin"
+      ],
+      "offIds": [
+        "en:margarine"
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "gum-base",
+      "name": "Gum base",
+      "synonyms": [
+        "gum base",
+        "chewing gum base"
+      ],
+      "offIds": [
+        "en:gum-base"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
     },
     {
       "id": "seeds",

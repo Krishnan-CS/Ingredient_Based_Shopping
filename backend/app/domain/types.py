@@ -24,10 +24,10 @@ class Term:
     """Open Food Facts allergen tags that mean this term (e.g. "en:milk")."""
     diet_origin: Mapping[str, str] = field(default_factory=dict)
     """Diets ("vegetarian", "vegan") this ingredient may rule out, as "no" (always) or "maybe". Set for additives
-    and for composite foods whose recipe varies."""
-    composite: bool = False
-    """A composite food (chocolate, noodles): its diet origin counts only when the label lists no parts, and a
-    plant word in its name does not clear it ("vegetable seasoning" may still contain milk)."""
+    and for hand-written foods whose recipe or source varies."""
+    hand_written: bool = False
+    """A hand-written term (chocolate, noodles, taurine): its diet origin counts only when the label lists no
+    parts, and a plant word in its name does not clear it ("vegetable seasoning" may still contain milk)."""
 
 
 @dataclass
