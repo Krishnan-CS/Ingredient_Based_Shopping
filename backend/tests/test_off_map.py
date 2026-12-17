@@ -117,3 +117,46 @@ def test_what_off_parsed_or_an_advisory_is_not_split() -> None:
     advisory = {"text": "Rolled Oat Flakes allergen advice: may contain wheat, barley"}
     got = _entries_of([parsed, advisory])
     assert [e["text"] for e in got] == ["Seeds, mixed", "Rolled Oat Flakes allergen advice: may contain wheat, barley"]
+
+
+def test_allergen_names_after_a_may_contain_advisory_are_dropped() -> None:
+    # Dairy Milk 7622201822163: OFF nests "May Contain Tree Nuts" and leaves the rest of the list as siblings.
+    tree = [
+        {"text": "Sugar", "id": "en:sugar"},
+        {"text": "Allergen Information", "ingredients": [{"text": "May Contain Tree Nuts"}]},
+        {"text": "Wheat", "id": "en:wheat"},
+        {"text": "Barley and Soy"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Sugar"]
+
+
+def test_allergen_names_after_a_facility_advisory_are_dropped() -> None:
+    tree = [
+        {"text": "Noodle", "id": "en:noodle"},
+        {"text": "Manufactured in a facility that also processes celeries"},
+        {"text": "EGGS", "id": "en:egg"},
+        {"text": "FISH", "id": "en:fish"},
+        {"text": "BARLEY et NUTS"},
+        {"text": "pistachio"},
+        {"text": "and wheat"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == [
+        "Noodle",
+        "Manufactured in a facility that also processes celeries",
+    ]
+
+
+def test_dropping_stops_at_the_first_sibling_that_is_not_an_allergen() -> None:
+    # Tender Coconut 8906082371545: "Contains Oligofructose" is a real ingredient.
+    tree = [
+        {"text": "May contain cashewnuts"},
+        {"text": "Milk"},
+        {"text": "Contains Oligofructose", "id": "en:oligofructose"},
+        {"text": "Wheat"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["May contain cashewnuts", "Contains Oligofructose", "Wheat"]
+
+
+def test_allergen_names_without_an_advisory_are_ingredients() -> None:
+    tree = [{"text": "Milk"}, {"text": "Contains", "ingredients": [{"text": "Wheat"}]}, {"text": "Soy"}]
+    assert [e["text"] for e in _entries_of(tree)] == ["Milk", "Wheat", "Soy"]

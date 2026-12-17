@@ -376,11 +376,51 @@ def _unsplit_list(text: str, contains: list[OffEntry]) -> list[str] | None:
     return parts if len(parts) > 1 else None
 
 
+# Trace and facility advisories. OFF splits "May Contain Tree Nuts, Wheat, Barley and Soy" into an entry for the
+# advisory and top-level siblings for the rest of its list.
+_TRACE_ADVISORY = re.compile(
+    r"\b(?:may contain|traces? of|may be present"
+    r"|(?:manufactured|processed|made|produced|packed) (?:in|on) a (?:facility|plant|line|unit))\b"
+)
+_ALLERGEN_NAMES = frozenset(
+    {
+        "milk", "milk solids", "milk products", "wheat", "soy", "soya", "soybean", "soybeans", "soyabean",
+        "soy products", "soya products", "nuts", "tree nuts", "tree nut", "nut", "peanuts", "peanut",
+        "groundnuts", "groundnut", "sesame", "sesame seeds", "mustard", "gluten", "cereals containing gluten",
+        "barley", "oats", "rye", "egg", "eggs", "fish", "crustaceans", "crustacean", "shellfish", "molluscs",
+        "mollusc", "almonds", "almond", "cashews", "cashew", "cashewnuts", "cashew nuts", "pistachios",
+        "pistachio", "walnuts", "walnut", "hazelnuts", "hazelnut", "pecans", "pecan", "oat", "sesame seed",
+        "mustard seeds", "mustard seed", "celery", "lupin", "lupine", "sulphites", "sulphite", "sulfites", "sulfite",
+    }
+)  # fmt: skip
+_JOIN = re.compile(r"(?:^|\s+)(?:and|et|or)\s+|\s*&\s*|\s*,\s*")
+
+
+def _mentions_trace_advisory(node: Mapping[str, Any]) -> bool:
+    """The node's text, or any text OFF parsed beneath it, is a trace or facility advisory."""
+    if _TRACE_ADVISORY.search(normalize_label_text(str(node.get("text") or ""))):
+        return True
+    return any(_mentions_trace_advisory(c) for c in node.get("ingredients") or ())
+
+
+def _is_allergen_list(text: str) -> bool:
+    """Only allergen names: "Wheat", "Barley and Soy", "BARLEY et NUTS", "and wheat"."""
+    parts = [p for p in _JOIN.split(text.lower().strip()) if p]
+    return bool(parts) and all(normalize_label_text(p) in _ALLERGEN_NAMES for p in parts)
+
+
 def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffEntry]:
     out: list[OffEntry] = []
+    after_advisory = False
     for node in tree:
         # Label text is kept as printed (no re-casing: "INS 471" must not become "Ins 471").
         text = clean_text(str(node.get("text") or ""))
+        # The allergen names that follow a trace advisory are the rest of its list, not ingredients: traces
+        # come from OFF's trace tags and must never join the composition.
+        if after_advisory and text and _is_allergen_list(text):
+            dropped.append(text)
+            continue
+        after_advisory = _mentions_trace_advisory(node)
         if text and is_not_ingredient(text):
             dropped.append(text)
             continue
