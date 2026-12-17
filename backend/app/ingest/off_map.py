@@ -196,14 +196,14 @@ def record_from_api(product: Mapping[str, Any]) -> OffRecord:
 
 _ENTITIES = {"&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'"}
 _ENTITY = re.compile(r"&(?:amp|lt|gt|quot|apos|#39);")
-_OCR_I = re.compile(r"\b(?:l|1|10)(odi[sz]ed)\b", re.IGNORECASE)
+_OCR_I = re.compile(r"\b(?:[lt1]|10)?[o0](di[sz]ed)\b", re.IGNORECASE)
 _MARKERS = re.compile(r"[*~+†#]+")
 _LEADING_LABEL = re.compile(r"^\s*ingredients?\s*[:-]\s*", re.IGNORECASE)
 
 
 def clean_text(s: str) -> str:
     s = _ENTITY.sub(lambda m: _ENTITIES[m.group(0)], s)
-    s = _OCR_I.sub(lambda m: "I" + m.group(1).lower(), s)
+    s = _OCR_I.sub(lambda m: "Io" + m.group(1).lower(), s)
     s = _MARKERS.sub("", s)
     s = _LEADING_LABEL.sub("", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -310,25 +310,30 @@ def nutrition_complete(nutrition: Mapping[str, Any]) -> bool:
 
 # Pieces OFF's parser splits off that are not ingredients: roman-numeral suffixes of additive codes ("500(ii)"),
 # one- and two-digit numbers, one- and two-letter scraps (Ayurvedic part abbreviations such as "Rt" for root), and
-# section headers. Three- and four-digit additive codes are kept: they are ingredients, if unrecognised ones.
-# What OFF parsed beneath a fragment is kept.
-_FRAGMENT = re.compile(r"[^\w]*|[ivx]+|\d{1,2}|[a-z]{1,2}")
+# section headers, a bare "and" left from "(508, 412 and 415)", and "Eii" left from "E340 (ii)". Three- and four-digit
+# additive codes are kept: they are ingredients, if unrecognised ones. What OFF parsed beneath a fragment is kept.
+_FRAGMENT = re.compile(r"[^\w]*|[ivx]+|e[ivx]{1,4}|\d{1,2}|[a-z]{1,2}|and")
 _HEADERS = frozenset(
-    {"ingredients", "ingredient", "contains", "outer layer", "inner layer", "centre filling", "filling"}
-)
+    {
+        "ingredients", "ingredient", "contains", "outer layer", "inner layer", "centre filling", "filling",
+        "spice content", "salt content", "proprietary food",
+    }
+)  # fmt: skip
 # Text that is not an ingredient list at all, dropped with everything beneath it: advisories ("may contain" lists
 # traces, which come from OFF's trace tags and must never join the composition), nutrition-table rows, and
 # packaging text.
 _NOT_INGREDIENTS = frozenset(
     {
-        "numbers in brackets as per international numbering system",
         "may contain", "may", "allergen information", "allergen advice",
         "energy", "total fat", "saturated fat", "trans fat", "carbohydrate", "carbohydrates", "total sugars",
         "added sugar", "added sugars", "cholesterol", "kcal", "rda", "serving size", "per serve", "per", "each",
         "mrp", "incl", "of all taxes", "approx", "ltd", "lic", "mfd", "mfg", "mktd", "batch no", "use by",
         "net weight", "plot no", "store in a cool", "india", "mumbai", "maharashtra", "usp", "q s", "min",
+        "marketed by", "match the symbol",
     }
 )  # fmt: skip
+# "Numbers in brackets are as per International Numbering System", in its many wordings and spellings.
+_INS_NOTE = re.compile(r"\bnumbering system\b")
 
 
 def is_fragment(text: str) -> bool:
@@ -339,7 +344,8 @@ def is_fragment(text: str) -> bool:
 
 def is_not_ingredient(text: str) -> bool:
     """Advisory, nutrition or packaging text: dropped together with what OFF parsed beneath it."""
-    return normalize_label_text(text) in _NOT_INGREDIENTS
+    t = normalize_label_text(text)
+    return t in _NOT_INGREDIENTS or _INS_NOTE.search(t) is not None
 
 
 _OPEN, _CLOSE = "([{", ")]}"
@@ -409,12 +415,46 @@ def _is_allergen_list(text: str) -> bool:
     return bool(parts) and all(normalize_label_text(p) in _ALLERGEN_NAMES for p in parts)
 
 
+# A connector OFF left at the start of an entry: "and 412", "& 471" from "Thickeners (508, 412 and 415)".
+_LEADING_CONNECTOR = re.compile(r"^\s*(?:and\s+|&\s*)", re.IGNORECASE)
+# OFF writes a comma between digits as U+201A so decimals do not split: "442<U+201A>476" stays one entry.
+_LOW_COMMA = "\u201a"
+_CODE_PART = re.compile(r"(?:(?:e|ins)\s*)?\d{3,4}\s*[a-z]?(?:\s*\(?[ivx]+\)?)?", re.IGNORECASE)
+# Words that qualify a flavouring or colour but name no substance: OFF splits "Natural and Nature Identical
+# Flavouring Substances" at "and", and "Flavouring Substances" into two entries.
+_QUALIFIERS = frozenset({"natural", "artificial", "nature", "substances", "substance", "identical"})
+_FLAVOUR_WORD = re.compile(r"flavou?r|colou?r|identical")
+
+
+def _code_list(text: str) -> str:
+    """ "442<U+201A>476" → "442,476" when every part is an additive code, so it is split like any comma list."""
+    if _LOW_COMMA in text and all(_CODE_PART.fullmatch(p.strip()) for p in text.split(_LOW_COMMA)):
+        return text.replace(_LOW_COMMA, ",")
+    return text
+
+
+def _drop_qualifiers(out: list[OffEntry], dropped: list[str]) -> list[OffEntry]:
+    """Drop a qualifier leaf ("Natural", "Substances") next to a flavouring or colour entry."""
+    kept: list[OffEntry] = []
+    for i, e in enumerate(out):
+        neighbours = out[max(0, i - 1) : i] + out[i + 1 : i + 2]
+        if (
+            not e.contains
+            and normalize_label_text(e.text) in _QUALIFIERS
+            and any(_FLAVOUR_WORD.search(normalize_label_text(n.text)) for n in neighbours)
+        ):
+            dropped.append(e.text)
+        else:
+            kept.append(e)
+    return kept
+
+
 def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffEntry]:
     out: list[OffEntry] = []
     after_advisory = False
     for node in tree:
         # Label text is kept as printed (no re-casing: "INS 471" must not become "Ins 471").
-        text = clean_text(str(node.get("text") or ""))
+        text = _code_list(_LEADING_CONNECTOR.sub("", clean_text(str(node.get("text") or ""))))
         # The allergen names that follow a trace advisory are the rest of its list, not ingredients: traces
         # come from OFF's trace tags and must never join the composition.
         if after_advisory and text and _is_allergen_list(text):
@@ -440,7 +480,7 @@ def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffE
             out.extend(_entries([{"text": p} for p in parts], dropped))
             continue
         out.append(OffEntry(text=text or str(off_id), off_id=off_id, contains=contains))
-    return out
+    return _drop_qualifiers(out, dropped)
 
 
 def map_entries(r: OffRecord, dropped: list[str] | None = None) -> tuple[list[OffEntry] | None, str | None]:

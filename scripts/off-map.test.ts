@@ -10,6 +10,8 @@ describe('cleanText', () => {
   it('decodes HTML entities, fixes "lodised", and drops footnote markers', () => {
     expect(cleanText('Edible fats &lt; 5%, lodised Salt, *Seasoning (~Spices)')).toBe('Edible fats < 5%, Iodised Salt, Seasoning (Spices)')
     expect(cleanText('Ingredients: Sugar')).toBe('Sugar')
+    expect(cleanText('10DISED SALT, todised salt, odised salt, 1odised salt')).toBe('Iodised SALT, Iodised salt, Iodised salt, Iodised salt')
+    expect(cleanText('Iodised salt, iodized salt')).toBe('Iodised salt, iodized salt')
   })
 })
 

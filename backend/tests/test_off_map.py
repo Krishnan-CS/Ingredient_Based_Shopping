@@ -160,3 +160,44 @@ def test_dropping_stops_at_the_first_sibling_that_is_not_an_allergen() -> None:
 def test_allergen_names_without_an_advisory_are_ingredients() -> None:
     tree = [{"text": "Milk"}, {"text": "Contains", "ingredients": [{"text": "Wheat"}]}, {"text": "Soy"}]
     assert [e["text"] for e in _entries_of(tree)] == ["Milk", "Wheat", "Soy"]
+
+
+def test_flavour_qualifiers_next_to_a_flavouring_are_dropped() -> None:
+    # "Natural and Nature Identical Flavouring Substances", as OFF splits it.
+    tree = [
+        {"text": "Sugar"},
+        {"text": "Natural"},
+        {"text": "Nature Identical Flavouring"},
+        {"text": "Substances"},
+        {"text": "Natural (Rock salt)", "ingredients": [{"text": "Rock salt"}]},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Sugar", "Nature Identical Flavouring", "Natural (Rock salt)"]
+    # Not next to a flavour or colour word: kept.
+    assert [e["text"] for e in _entries_of([{"text": "Natural"}, {"text": "Sugar"}])] == ["Natural", "Sugar"]
+
+
+def test_leading_connectors_and_bare_and_are_dropped() -> None:
+    tree = [
+        {"text": "Thickeners", "ingredients": [{"text": "508"}, {"text": "and 412"}, {"text": "& 415"}]},
+        {"text": "and", "ingredients": [{"text": "Salt"}]},
+        {"text": "Eii"},
+    ]
+    got = _entries_of(tree)
+    assert [c["text"] for c in got[0]["contains"]] == ["508", "412", "415"]
+    assert [e["text"] for e in got[1:]] == ["Salt"]
+
+
+def test_low_comma_code_lists_are_split() -> None:
+    tree = [{"text": "442\u201a476"}, {"text": "INS 322\u201a e471"}, {"text": "1\u201a2-Hexanediol"}]
+    assert [e["text"] for e in _entries_of(tree)] == ["442", "476", "INS 322", "e471", "1\u201a2-Hexanediol"]
+
+
+def test_headers_and_packaging_notes() -> None:
+    tree = [
+        {"text": "Spice Content", "ingredients": [{"text": "Coriander"}]},
+        {"text": "Proprietary Food", "ingredients": [{"text": "Sugar"}]},
+        {"text": "Marketed by", "ingredients": [{"text": "Some Foods Ltd"}]},
+        {"text": "Numbers referred above are as per the Intermational Numbering System"},
+        {"text": "10DISED SALT"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Coriander", "Sugar", "Iodised SALT"]

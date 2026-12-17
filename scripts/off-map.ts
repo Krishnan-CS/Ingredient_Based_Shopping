@@ -61,8 +61,8 @@ export function cleanText(s: string): string {
   return (
     s
       .replace(/&(?:amp|lt|gt|quot|apos|#39);/g, (m) => ENTITIES[m])
-      // OCR often reads a capital I as "l", "1" or "10": "lodised", "1odised", "10DISED".
-      .replace(/\b(?:l|1|10)(odi[sz]ed)\b/gi, (_m, rest: string) => `I${rest.toLowerCase()}`)
+      // OCR often misreads "Io" in "Iodised": "lodised", "1odised", "todised", "odised", "10DISED" (the O as a zero).
+      .replace(/\b(?:[lt1]|10)?[o0](di[sz]ed)\b/gi, (_m, rest: string) => `Io${rest.toLowerCase()}`)
       // Footnote markers such as "*Seasoning", "++Seasoning", "~Spices", "Tomato paste*".
       .replace(/[*~+†#]+/g, '')
       .replace(/^\s*ingredients?\s*[:-]\s*/i, '')
