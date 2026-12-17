@@ -9,7 +9,8 @@ For each entry, in order:
 4. the OFF taxonomy parents of that id, nearest first, at most `MAX_PARENT_LEVELS` up. A stop-listed parent
    (a broad concept such as "vegetable oil" or "emulsifier") ends that branch of the walk, so a specific
    ingredient is never generalised into one of them;
-5. otherwise the entry stays unrecognised, with its text.
+5. otherwise the entry stays unrecognised, with its text - unless it is a short list OFF left whole ("627 and 631",
+   "Sugar. Cocoa Solids") whose every part resolves by synonym: then it is replaced by its parts.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from typing import Literal
 
 from app.domain.normalize import normalize_label_text
 from app.domain.types import TermId, Vocabulary
-from app.ingest.off_map import OffEntry
+from app.ingest.off_map import ADVISORY, OffEntry
 
 MAX_PARENT_LEVELS = 3
 
@@ -121,8 +122,48 @@ def _by_parents(off_id: str, vocabulary: Vocabulary, taxonomy: Taxonomy) -> Term
     return None
 
 
+# Where a list OFF left whole may be split: ",", ";", ". ", " & ", " and ".
+_LIST_SEPARATOR = re.compile(r"\s*(?:[,;]|\.\s+|\s&\s|\sand\s)\s*", re.IGNORECASE)
+_OPEN, _CLOSE = "([{", ")]}"
+
+
+def _known_parts(text: str, vocabulary: Vocabulary) -> list[tuple[str, TermId]] | None:
+    """The parts of an unrecognised leaf such as "627 and 631" or "Milk and Active Lactic Culture", when it is a list
+    whose every part resolves by synonym; otherwise None. Never splits advisory text ("may contain …")."""
+    if ADVISORY.search(normalize_label_text(text)):
+        return None
+    parts: list[str] = []
+    start = 0
+    for m in _LIST_SEPARATOR.finditer(text):
+        before = text[: m.start()]
+        depth = sum(before.count(c) for c in _OPEN) - sum(before.count(c) for c in _CLOSE)
+        if depth == 0:
+            parts.append(text[start : m.start()])
+            start = m.end()
+    parts.append(text[start:])
+    parts = [p.strip(" .") for p in parts if p.strip(" .")]
+    if len(parts) < 2:
+        return None
+    terms = [vocabulary.ingredient_lookup.get(normalize_label_text(p)) for p in parts]
+    if any(t is None for t in terms):
+        return None
+    return [(p, t) for p, t in zip(parts, terms, strict=True) if t is not None]
+
+
+def _resolve_list(entries: Sequence[OffEntry], vocabulary: Vocabulary, taxonomy: Taxonomy) -> list[ResolvedEntry]:
+    out: list[ResolvedEntry] = []
+    for e in entries:
+        r = resolve_entry(e, vocabulary, taxonomy)
+        parts = _known_parts(r.text, vocabulary) if r.id is None and not r.contains else None
+        if parts is None:
+            out.append(r)
+        else:
+            out.extend(ResolvedEntry(text=p, id=t, via="synonym") for p, t in parts)
+    return out
+
+
 def resolve_entry(entry: OffEntry, vocabulary: Vocabulary, taxonomy: Taxonomy) -> ResolvedEntry:
-    contains = [resolve_entry(c, vocabulary, taxonomy) for c in entry.contains]
+    contains = _resolve_list(entry.contains, vocabulary, taxonomy)
     term: TermId | None = None
     via: Via | None = None
     if entry.explicit_id is not None:
@@ -145,7 +186,7 @@ def resolve_entry(entry: OffEntry, vocabulary: Vocabulary, taxonomy: Taxonomy) -
 
 
 def resolve_entries(entries: Sequence[OffEntry], vocabulary: Vocabulary, taxonomy: Taxonomy) -> list[ResolvedEntry]:
-    return [resolve_entry(e, vocabulary, taxonomy) for e in entries]
+    return _resolve_list(entries, vocabulary, taxonomy)
 
 
 def walk(entries: Sequence[ResolvedEntry]) -> Iterator[ResolvedEntry]:

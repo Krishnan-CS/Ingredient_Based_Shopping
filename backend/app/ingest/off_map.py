@@ -353,7 +353,7 @@ def is_not_ingredient(text: str) -> bool:
 _OPEN, _CLOSE = "([{", ")]}"
 # Advisory wording: a list that contains it is never split, so "may contain wheat, barley" cannot turn the
 # barley into an ingredient.
-_ADVISORY = re.compile(r"\b(?:may contain|contains?|allergens?|traces?)\b")
+ADVISORY = re.compile(r"\b(?:may contain|contains?|allergens?|traces?)\b")
 
 
 def split_top_level_commas(text: str) -> list[str]:
@@ -378,7 +378,7 @@ def split_top_level_commas(text: str) -> list[str]:
 def _unsplit_list(text: str, contains: list[OffEntry]) -> list[str] | None:
     """The parts of a list OFF's parser left as one ingredient ("Rolled Oats, Rice Flakes, Quinoa Flakes" or
     "412,466"), or None when the entry is not one. Only a leaf is split: OFF parsed what has sub-ingredients."""
-    if contains or "," not in text or _ADVISORY.search(normalize_label_text(text)):
+    if contains or "," not in text or ADVISORY.search(normalize_label_text(text)):
         return None
     parts = split_top_level_commas(text)
     return parts if len(parts) > 1 else None
