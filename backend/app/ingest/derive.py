@@ -10,7 +10,7 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from app.domain.diet import Diet, DietValue, LabelStatus, additive_origins, diet_flags
+from app.domain.diet import Diet, DietValue, LabelStatus, diet_flags, origin_concerns
 from app.domain.normalize import normalize, normalize_label_text
 from app.domain.types import TermId, Vocabulary
 from app.ingest.resolve import ResolvedEntry, walk
@@ -142,10 +142,17 @@ def _positions(
         yield from _positions(e.contains, (*prefix, i))
 
 
+def known(e: ResolvedEntry) -> bool:
+    """Every part of it is known: recognised (with known parts, if any), or a compound whose parts are all known.
+    "Dark Chocolate Paste (sugar, cocoa solids)" tells us what it is made of though its name is not in the
+    vocabulary."""
+    return (e.id is not None or bool(e.contains)) and all(known(c) for c in e.contains)
+
+
 def label_status(entries: Sequence[ResolvedEntry] | None) -> LabelStatus:
     if not entries:
         return "missing"
-    return "complete" if all(e.id is not None for e in walk(entries)) else "partial"
+    return "complete" if all(known(e) for e in entries) else "partial"
 
 
 def map_tags(tags: Iterable[str], vocabulary: Vocabulary) -> tuple[set[TermId], list[str]]:
@@ -177,14 +184,19 @@ def derive(
     unrecognised = [
         {"position": list(pos), "text": e.text, "offId": e.off_id}
         for pos, e in _positions(entries or ())
-        if e.id is None
+        if e.id is None and not known(e)
     ]
-    text_hits = matcher.hits(str(u["text"]) for u in unrecognised)
+    # The names of known compounds are searched too: "Dark Chocolate Paste" still names chocolate.
+    text_hits = matcher.hits(e.text for e in walk(entries or ()) if e.id is None)
     allergens, unmapped_a = map_tags(allergen_tags, vocabulary)
     # "May contain" is kept apart: never part of the composition.
     traces, unmapped_t = map_tags(trace_tags, vocabulary)
-    origins = additive_origins(
-        ((e.id, " ".join([e.text, *(c.text for c in walk(e.contains))])) for e in resolved if e.id is not None),
+    origins = origin_concerns(
+        (
+            (e.id, " ".join([e.text, *(c.text for c in walk(e.contains))]), bool(e.contains))
+            for e in resolved
+            if e.id is not None
+        ),
         vocabulary,
     )
     diet = diet_flags(composition, status, analysis_tags, origins, diet_marks)

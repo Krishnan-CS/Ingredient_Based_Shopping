@@ -129,3 +129,38 @@ def test_goal_thresholds(goal: Any, values: dict[str, Any], drink: bool, state: 
 def test_drink_basis_selects_drink_thresholds() -> None:
     d = run([OffEntry("Sugar")], nutrition={**NUTRITION, "basis": "100ml", "totalSugarsG": 4})
     assert d.goals["low-sugar"] == 0  # good for a solid (≤ 5 g), not for a drink (≤ 2.5 g)
+
+
+def test_compound_with_known_parts_is_complete() -> None:
+    # "Dark Chocolate Spread" is not in the vocabulary, but every part of it is.
+    paste = OffEntry("Dark Chocolate Spread", contains=[OffEntry("Sugar"), OffEntry("Cocoa Solids")])
+    d = run([paste, OffEntry("Salt")])
+    assert d.label_status == "complete"
+    assert d.unrecognised == []
+    assert {"sugar", "cocoa-solids"} <= set(d.composition)
+    # Its name is still searched: an excluded "chocolate" is not hidden by the parts.
+    assert "chocolate" in d.text_hits
+
+
+def test_compound_with_an_unknown_part_stays_partial() -> None:
+    paste = OffEntry("Dark Chocolate Spread", contains=[OffEntry("Sugar"), OffEntry("Kokum")])
+    d = run([paste])
+    assert d.label_status == "partial"
+    assert [u["position"] for u in d.unrecognised] == [[0], [0, 1]]
+    # An unknown name with nothing beneath it is not made known.
+    assert run([OffEntry("Kokum", contains=[])]).label_status == "partial"
+
+
+def test_composite_food_without_parts_makes_the_diet_unknown() -> None:
+    # Quality Street: a label that says only "chocolate" may hide milk.
+    d = run([OffEntry("Chocolate"), OffEntry("Sugar")])
+    assert d.label_status == "complete"
+    assert d.diets["vegan"] == "unknown"
+    assert d.diets["vegetarian"] == "yes"
+
+
+def test_composite_food_with_listed_parts_is_decided_by_them() -> None:
+    plain = OffEntry("Dark Chocolate", contains=[OffEntry("Sugar"), OffEntry("Cocoa Solids")])
+    assert run([plain]).diets["vegan"] == "yes"
+    milky = OffEntry("Dark Chocolate", contains=[OffEntry("Sugar"), OffEntry("Milk Solids")])
+    assert run([milky]).diets["vegan"] == "no"

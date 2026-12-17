@@ -361,5 +361,53 @@
       "vegan": "no",
       "jain": "no"
     }
+  },
+  {
+    "name": "chocolate listed without its parts may contain milk: vegan unknown",
+    "ingredients": [
+      "Sugar",
+      "Chocolate"
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "unknown",
+      "jain": "yes"
+    }
+  },
+  {
+    "name": "a plant word does not clear a composite food: vegetable seasoning may contain milk",
+    "ingredients": [
+      "Potato",
+      {
+        "text": "Vegetable Seasoning",
+        "resolvesAs": "Seasoning"
+      }
+    ],
+    "status": "complete",
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "unknown",
+      "jain": "no"
+    }
+  },
+  {
+    "name": "noodles listed without their parts may contain egg; the vegetarian mark vouches for them, not for Jain",
+    "ingredients": [
+      "Noodles",
+      "Salt"
+    ],
+    "status": "complete",
+    "marks": [
+      "vegetarian"
+    ],
+    "expected": {
+      "vegetarian": "yes",
+      "eggetarian": "yes",
+      "vegan": "unknown",
+      "jain": "unknown"
+    }
   }
 ]

@@ -86,3 +86,118 @@ def test_export_row(case: dict[str, Any]) -> None:
         return
     assert isinstance(result, MappedProduct)
     assert_subset(as_json(result), case["expected"])
+
+
+def _entries_of(tree: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    product = {"code": "123", "product_name": "Muesli", "ingredients": tree}
+    result = map_record(record_from_api(product), "2026-12-01")
+    assert isinstance(result, MappedProduct) and result.entries is not None
+    return [entry_json(e) for e in result.entries]
+
+
+def test_unsplit_list_is_split_at_top_level_commas() -> None:
+    tree = [
+        {"text": "Rolled Oats, Millet Flakes (Jowar, Ragi), Quinoa Flakes", "id": "en:rolled-oats-millet-flakes"},
+        {"text": "Sugar", "id": "en:sugar"},
+    ]
+    assert _entries_of(tree) == [
+        {"text": "Rolled Oats"},
+        {"text": "Millet Flakes (Jowar, Ragi)"},
+        {"text": "Quinoa Flakes"},
+        {"text": "Sugar", "offId": "en:sugar"},
+    ]
+
+
+def test_additive_code_list_is_split_and_decimal_scraps_dropped() -> None:
+    assert _entries_of([{"text": "412,466"}, {"text": "0,1"}]) == [{"text": "412"}, {"text": "466"}]
+
+
+def test_what_off_parsed_or_an_advisory_is_not_split() -> None:
+    parsed = {"text": "Seeds, mixed", "ingredients": [{"text": "Flax"}]}
+    advisory = {"text": "Rolled Oat Flakes allergen advice: may contain wheat, barley"}
+    got = _entries_of([parsed, advisory])
+    assert [e["text"] for e in got] == ["Seeds, mixed", "Rolled Oat Flakes allergen advice: may contain wheat, barley"]
+
+
+def test_allergen_names_after_a_may_contain_advisory_are_dropped() -> None:
+    # Dairy Milk 7622201822163: OFF nests "May Contain Tree Nuts" and leaves the rest of the list as siblings.
+    tree = [
+        {"text": "Sugar", "id": "en:sugar"},
+        {"text": "Allergen Information", "ingredients": [{"text": "May Contain Tree Nuts"}]},
+        {"text": "Wheat", "id": "en:wheat"},
+        {"text": "Barley and Soy"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Sugar"]
+
+
+def test_allergen_names_after_a_facility_advisory_are_dropped() -> None:
+    tree = [
+        {"text": "Noodle", "id": "en:noodle"},
+        {"text": "Manufactured in a facility that also processes celeries"},
+        {"text": "EGGS", "id": "en:egg"},
+        {"text": "FISH", "id": "en:fish"},
+        {"text": "BARLEY et NUTS"},
+        {"text": "pistachio"},
+        {"text": "and wheat"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == [
+        "Noodle",
+        "Manufactured in a facility that also processes celeries",
+    ]
+
+
+def test_dropping_stops_at_the_first_sibling_that_is_not_an_allergen() -> None:
+    # Tender Coconut 8906082371545: "Contains Oligofructose" is a real ingredient.
+    tree = [
+        {"text": "May contain cashewnuts"},
+        {"text": "Milk"},
+        {"text": "Contains Oligofructose", "id": "en:oligofructose"},
+        {"text": "Wheat"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["May contain cashewnuts", "Contains Oligofructose", "Wheat"]
+
+
+def test_allergen_names_without_an_advisory_are_ingredients() -> None:
+    tree = [{"text": "Milk"}, {"text": "Contains", "ingredients": [{"text": "Wheat"}]}, {"text": "Soy"}]
+    assert [e["text"] for e in _entries_of(tree)] == ["Milk", "Wheat", "Soy"]
+
+
+def test_flavour_qualifiers_next_to_a_flavouring_are_dropped() -> None:
+    # "Natural and Nature Identical Flavouring Substances", as OFF splits it.
+    tree = [
+        {"text": "Sugar"},
+        {"text": "Natural"},
+        {"text": "Nature Identical Flavouring"},
+        {"text": "Substances"},
+        {"text": "Natural (Rock salt)", "ingredients": [{"text": "Rock salt"}]},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Sugar", "Nature Identical Flavouring", "Natural (Rock salt)"]
+    # Not next to a flavour or colour word: kept.
+    assert [e["text"] for e in _entries_of([{"text": "Natural"}, {"text": "Sugar"}])] == ["Natural", "Sugar"]
+
+
+def test_leading_connectors_and_bare_and_are_dropped() -> None:
+    tree = [
+        {"text": "Thickeners", "ingredients": [{"text": "508"}, {"text": "and 412"}, {"text": "& 415"}]},
+        {"text": "and", "ingredients": [{"text": "Salt"}]},
+        {"text": "Eii"},
+    ]
+    got = _entries_of(tree)
+    assert [c["text"] for c in got[0]["contains"]] == ["508", "412", "415"]
+    assert [e["text"] for e in got[1:]] == ["Salt"]
+
+
+def test_low_comma_code_lists_are_split() -> None:
+    tree = [{"text": "442\u201a476"}, {"text": "INS 322\u201a e471"}, {"text": "1\u201a2-Hexanediol"}]
+    assert [e["text"] for e in _entries_of(tree)] == ["442", "476", "INS 322", "e471", "1\u201a2-Hexanediol"]
+
+
+def test_headers_and_packaging_notes() -> None:
+    tree = [
+        {"text": "Spice Content", "ingredients": [{"text": "Coriander"}]},
+        {"text": "Proprietary Food", "ingredients": [{"text": "Sugar"}]},
+        {"text": "Marketed by", "ingredients": [{"text": "Some Foods Ltd"}]},
+        {"text": "Numbers referred above are as per the Intermational Numbering System"},
+        {"text": "10DISED SALT"},
+    ]
+    assert [e["text"] for e in _entries_of(tree)] == ["Coriander", "Sugar", "Iodised SALT"]

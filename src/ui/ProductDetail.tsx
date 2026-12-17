@@ -255,6 +255,11 @@ function BetterChoices({ id, category, query }: { id: string; category: string; 
   )
 }
 
+/** Every part known: recognised, or a compound whose parts are all known (mirrors `known` in backend/app/ingest/derive.py). */
+function isKnown(e: IngredientEntry): boolean {
+  return (e.id !== null || e.contains.length > 0) && e.contains.every(isKnown)
+}
+
 function IngredientList({ entries, include, vocabulary }: { entries: IngredientEntry[]; include: string[]; vocabulary: Vocabulary }) {
   return (
     <ol className="ingredients">
@@ -262,7 +267,7 @@ function IngredientList({ entries, include, vocabulary }: { entries: IngredientE
         const matched = include.some((t) => entryMatchesTerm(e.id, t, vocabulary))
         return (
           <li key={i}>
-            {e.id === null ? (
+            {e.id === null && !isKnown(e) ? (
               <span className="ingredient-unrecognised">
                 {e.text} <span className="badge badge-warn">not recognised</span>
               </span>

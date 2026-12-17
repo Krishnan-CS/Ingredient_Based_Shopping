@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from app.domain.vocabulary import build_vocabulary
 from app.ingest.off_map import OffEntry
-from app.ingest.resolve import resolve_entry
+from app.ingest.resolve import resolve_entries, resolve_entry
 
 from .test_vectors import REAL_VOCABULARY
 
@@ -100,3 +100,52 @@ def test_stop_list_comes_from_the_vocabulary() -> None:
     # Stop-listed ids are still mapped directly, but the walk will not climb to them.
     assert resolve_entry(OffEntry("palm", "en:palm-oil"), vocabulary, TAXONOMY).id == "palm-oil"
     assert resolve_entry(OffEntry("olein", "en:palm-olein"), vocabulary, TAXONOMY).id is None
+
+
+def test_processing_words_are_put_back_before_resolving() -> None:
+    # OFF's parser moves "Leaves" out of "Curry Leaves" and "Solids" out of "Milk Solids".
+    def term(text: str, processing: str) -> str | None:
+        return resolve_entry(OffEntry(text, processing=processing), REAL_VOCABULARY, {}).id
+
+    assert term("Curry", "en:leaf") == "curry-leaves"
+    assert term("Curry", "en:leaf,en:dried") == "curry-leaves"
+    assert term("Milk", "en:solids") == "milk-solids"
+    assert term("Nut", "en:ground") == "peanuts"
+    assert term("Edible Vegetable Fat", "en:hydrogenated") == "hydrogenated-vegetable-fat"
+    # No synonym for the rebuilt text: the text alone, as before.
+    assert term("Cumin", "en:whole") == "cumin"
+
+
+def test_curry_alone_is_not_curry_leaves() -> None:
+    assert resolve_entry(OffEntry("Curry"), REAL_VOCABULARY, {}).id is None
+
+
+def _resolved(*texts: str) -> list[tuple[str, str | None]]:
+    return [(e.text, e.id) for e in resolve_entries([OffEntry(t) for t in texts], REAL_VOCABULARY, {})]
+
+
+def test_a_list_left_whole_is_split_when_every_part_is_known() -> None:
+    assert _resolved("627 and 631") == [("627", "e627"), ("631", "e631")]
+    assert _resolved("Sugar. Cocoa Solids") == [("Sugar", "sugar"), ("Cocoa Solids", "cocoa-solids")]
+    assert _resolved("508 & 412") == [("508", "e508"), ("412", "e412")]
+
+
+def test_a_list_with_an_unknown_part_or_an_advisory_is_kept_whole() -> None:
+    assert _resolved("Mono and Diglycerides") == [("Mono and Diglycerides", "e471")]  # a name, not a list
+    assert _resolved("Sugar and Kokum") == [("Sugar and Kokum", None)]
+    assert _resolved("Milk and Kokum") == [("Milk and Kokum", None)]
+    assert _resolved("may contain wheat and soy") == [("may contain wheat and soy", None)]
+
+
+def test_a_stated_source_or_a_class_and_code_resolves() -> None:
+    def term(text: str) -> str | None:
+        return resolve_entry(OffEntry(text), REAL_VOCABULARY, {}).id
+
+    assert term("from Soyabean") == "soy"
+    assert term("from palm oil") == "palm-oil"
+    assert term("Acidity Regulator-330") == "e330"
+    assert term("Flavour enhancer 627") == "e627"
+    assert term("Colour (E150d)") == "e150d"
+    # Not a class name: a lost comma, left unrecognised.
+    assert term("Sugar 500") is None
+    assert term("from kokum") is None

@@ -1,4 +1,4 @@
-from app.ingest.categories import OTHER, CategoryRule, load_category_map, map_category
+from app.ingest.categories import NON_FOOD, OTHER, CategoryRule, load_category_map, looks_like_cosmetic, map_category
 
 
 def test_specific_category_wins() -> None:
@@ -33,3 +33,18 @@ def test_map_covers_the_sample_categories() -> None:
         "Breads",
     ):
         assert sample in categories
+
+
+def test_a_non_food_tag_wins_over_any_food_tag() -> None:
+    rules = load_category_map()
+    assert map_category(["en:plant-based-foods", "en:biscuits", "en:shampoos"], rules) == NON_FOOD
+    assert map_category(["en:non-food-products", "en:snacks"], rules) == NON_FOOD
+
+
+def test_cosmetic_ingredient_lists() -> None:
+    assert looks_like_cosmetic(["Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Parfum"])
+    assert looks_like_cosmetic(["Calcium carbonate, Sorbitol, Sodium monofluorophosphate"])
+    assert looks_like_cosmetic(["Aqua, Glycerin, Dimethicone"])  # two weaker markers
+    # "Aqua" alone is a sauce's water; parabens are permitted food preservatives.
+    assert not looks_like_cosmetic(["Aqua, Red chilli, Salt, Acetic acid"])
+    assert not looks_like_cosmetic(["Sugar, Liquid glucose, Methylparaben, Propylparaben"])

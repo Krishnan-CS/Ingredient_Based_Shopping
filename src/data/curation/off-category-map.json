@@ -1,5 +1,5 @@
 {
-  "$comment": "Open Food Facts category tag -> app category. When a product has several mapped tags, the highest priority wins (10 = broad family, 20 = type, 30 = specific type); ties go to the tag listed last by OFF (the more specific one). Unmapped products get \"Other\". Edit, then reload the catalog.",
+  "$comment": "Open Food Facts category tag -> app category. When a product has several mapped tags, the highest priority wins (10 = broad family, 20 = type, 30 = specific type); ties go to the tag listed last by OFF (the more specific one). Unmapped products get \"Other\". Edit, then reload the catalog. \"Non-food\" (priority 100, so it wins over any food tag) marks cosmetics, household goods, tobacco and pet food: they are kept out of browsing and of the coverage figures.",
   "categories": {
     "en:almonds": {
       "category": "Nuts and dried fruit",
@@ -672,6 +672,170 @@
     "en:yogurts": {
       "category": "Dairy",
       "priority": 20
+    },
+    "en:non-food-products": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:open-beauty-facts": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:non-beauty-products": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:hygiene": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:hair": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:hair-care": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:hair-oil": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:hair-conditioners": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:shampoos": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:toothpastes": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:oral-care": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:mouthwash": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:soaps": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:bar-soap": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:bar-soaps": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:face": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:face-lotions": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:face-scrubs": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:body": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:body-creams": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:body-scrubs": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:body-powders": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:bath-body": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:health-beauty": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:cosmetics": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:lipstick": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:lip-balms": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:perfumes": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:perfume": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:deodorants": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:household-supplies": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:household-cleaning-supplies": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:household-insect-repellents": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:household-appliances": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:laundry-detergent": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:laundry-supplies": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:laundry-appliances": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:tobacco-products": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:cigarettes": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:pet-food": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:open-pet-food-facts": {
+      "category": "Non-food",
+      "priority": 100
     }
   }
 }

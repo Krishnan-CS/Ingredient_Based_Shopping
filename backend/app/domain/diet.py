@@ -5,8 +5,9 @@ For each diet, in this order:
 1. "no" when the composition contains a group the diet rules out, an additive whose origin always rules it
    out, or the pack carries the non-vegetarian mark - whatever the label status;
 2. "unknown" when the label is not complete;
-3. "unknown" when an additive may be of animal origin for that diet - unless the pack's vegetarian mark
-   vouches for it (vegetarian and eggetarian only); an entry that names a plant source is not counted;
+3. "unknown" when an additive, or a hand-written food listed without its parts, may be of animal origin for that
+   diet - unless the pack's vegetarian mark vouches for it (vegetarian and eggetarian only); an additive entry
+   that names a plant source is not counted;
 4. "unknown" when Open Food Facts' own analysis contradicts the diet (reported as a disagreement);
 5. otherwise "yes".
 """
@@ -56,17 +57,18 @@ _PLANT_SOURCE = re.compile(
 )
 
 
-def additive_origins(entries: Iterable[tuple[TermId, str]], vocabulary: Vocabulary) -> dict[OriginDiet, Origin]:
+def origin_concerns(entries: Iterable[tuple[TermId, str, bool]], vocabulary: Vocabulary) -> dict[OriginDiet, Origin]:
     """The worst origin concern per diet among a product's recognised entries.
 
-    `entries` are (term id, the entry's text with its sub-entries' text). A "maybe" is dropped when the text
-    names a plant source; a "no" never is. A vegetarian concern is also a vegan concern."""
+    `entries` are (term id, the entry's text with its sub-entries' text, whether it has sub-entries). For an
+    additive, a "maybe" is dropped when the text names a plant source; a "no" never is. A hand-written food counts
+    only when its parts are not listed: then they decide. A vegetarian concern is also a vegan concern."""
     worst: dict[OriginDiet, Origin] = {}
-    for term_id, text in entries:
+    for term_id, text, has_parts in entries:
         term = vocabulary.terms.get(term_id)
-        if term is None or not term.diet_origin:
+        if term is None or not term.diet_origin or (term.hand_written and has_parts):
             continue
-        plant = bool(_PLANT_SOURCE.search(normalize(text)))
+        plant = not term.hand_written and bool(_PLANT_SOURCE.search(normalize(text)))
         for diet, value in term.diet_origin.items():
             if diet not in ("vegetarian", "vegan") or (value == "maybe" and plant):
                 continue
@@ -90,7 +92,7 @@ def diet_flags(
     origins: Mapping[OriginDiet, Origin] | None = None,
     marks: Iterable[str] = (),
 ) -> DietResult:
-    """`origins` comes from additive_origins; `marks` are the pack's diet marks ("vegetarian",
+    """`origins` comes from origin_concerns; `marks` are the pack's diet marks ("vegetarian",
     "non-vegetarian", "vegan")."""
     present = set(composition)
     contradicted = {d for tag in off_analysis_tags for d in _OFF_CONTRADICTS.get(tag, ())}

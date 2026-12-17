@@ -75,7 +75,12 @@
       "synonyms": [
         "gluten",
         "vital gluten",
-        "vital wheat gluten"
+        "vital wheat gluten",
+        "wheat protein",
+        "vital wheat protein",
+        "isolated wheat protein",
+        "hydrolysed wheat protein",
+        "hydrolyzed wheat protein"
       ],
       "offIds": [
         "en:gluten",
@@ -172,7 +177,9 @@
         "rice crispy",
         "flattened rice",
         "poha",
-        "rice starch"
+        "rice starch",
+        "flaked rice",
+        "rice flake"
       ],
       "offIds": [
         "en:brown-rice",
@@ -234,8 +241,12 @@
         "bengal gram flour besan",
         "gram pulse flour",
         "husked dew gram flour",
-        "chana dal",
-        "chana dal flour"
+        "chana dal flour",
+        "roasted bengal gram flour",
+        "bengal gram dal flour",
+        "bengal gram dhal flour",
+        "chickpeas pulse flour",
+        "gram dal flour"
       ],
       "offIds": [
         "en:chickpea-flour"
@@ -275,7 +286,43 @@
         "tepary beans",
         "tapary beans",
         "pulses",
-        "moong"
+        "moong",
+        "toor dhal",
+        "tur dal",
+        "toovar dal",
+        "thuvar dhal",
+        "tuvar dal",
+        "arhar toor dal",
+        "urad dhal",
+        "urd dal",
+        "urid dal",
+        "udad dal",
+        "urid dhal",
+        "black gram dhall",
+        "blackgram dal",
+        "black gram splits",
+        "blackgram splits",
+        "red gram",
+        "red gram dal",
+        "green gram dal",
+        "split green gram",
+        "husked green gram",
+        "split green gram dal",
+        "greengram dal",
+        "moongdal",
+        "yellow moong dal",
+        "masoor dal dhuli",
+        "masur whole",
+        "red lentil dal",
+        "red lentils",
+        "udad dal flour",
+        "urad dal flour",
+        "black gram lentil flour",
+        "black gram flour",
+        "green gram lentil flour",
+        "green gram dal flour",
+        "moong dal flour",
+        "black matpe flour"
       ],
       "offIds": [
         "en:lentils",
@@ -309,7 +356,12 @@
         "hydrolysed groundnut protein",
         "hydrolyzed groundnut protein",
         "hydrolysed peanut protein",
-        "hydrolyzed peanut protein"
+        "hydrolyzed peanut protein",
+        "ground nut",
+        "ground nuts",
+        "groundnut kernels",
+        "roasted groundnuts",
+        "roasted groundnut"
       ],
       "offIds": [
         "en:peanut",
@@ -356,7 +408,19 @@
         "raisin",
         "dried grapes",
         "black raisins",
-        "green raisins"
+        "green raisins",
+        "kishmish",
+        "kismis",
+        "long raisins",
+        "brown raisins",
+        "black raisin",
+        "seedless black raisins",
+        "seedless green raisins",
+        "yellow raisin",
+        "yellow raisins",
+        "raisins black",
+        "golden raisins",
+        "munakka"
       ],
       "offIds": [
         "en:raisin"
@@ -428,7 +492,8 @@
         "ragi flour",
         "finger millet flour",
         "nachni",
-        "ragi finger millet"
+        "ragi finger millet",
+        "ragi millet flour"
       ],
       "offIds": [
         "en:finger-millet"
@@ -442,7 +507,9 @@
         "jowar flour",
         "sorghum flour",
         "jowar soghum",
-        "jowar sorghum"
+        "jowar sorghum",
+        "jowar flakes",
+        "sorghum flakes"
       ],
       "offIds": [
         "en:sorghum",
@@ -649,9 +716,12 @@
       "name": "Groundnut oil",
       "synonyms": [
         "peanut oil",
-        "ground nut",
         "refined groundnut oil",
-        "refined edible groundnut oil"
+        "refined edible groundnut oil",
+        "filtered groundnut oil",
+        "cold pressed groundnut oil",
+        "ground nut oil",
+        "groundnut oil filtered"
       ],
       "offIds": [
         "en:peanut-oil"
@@ -726,6 +796,8 @@
         "vegetable fat",
         "vegetable fats",
         "fractionated vegetable fat",
+        "fractionated vegetable fats",
+        "fractioned vegetable fat",
         "edible vegetable fats",
         "interesterified vegetable fat",
         "edible vegetable fats",
@@ -748,7 +820,13 @@
         "hydrogenated edible vegetable oil",
         "interesterified hydrogenated vegetable fat",
         "hydrogenated oils",
-        "hydrogenated oil"
+        "hydrogenated oil",
+        "hydrogenated edible vegetable fat",
+        "hydrogenated edible vegetable fats",
+        "partially hydrogenated edible vegetable oil",
+        "partially hydrogenated vegetable fat",
+        "vanaspati ghee",
+        "vegetable ghee"
       ],
       "offIds": [
         "en:hydrogenated-vegetable-fat",
@@ -785,7 +863,13 @@
       "id": "ghee",
       "name": "Ghee",
       "synonyms": [
-        "clarified butter"
+        "clarified butter",
+        "desi ghee",
+        "cow ghee",
+        "cow milk ghee",
+        "pure ghee",
+        "buffalo ghee",
+        "pure cow ghee"
       ],
       "offIds": [
         "en:clarified-butter",
@@ -839,7 +923,10 @@
     {
       "id": "dextrose",
       "name": "Dextrose",
-      "synonyms": [],
+      "synonyms": [
+        "d glucose",
+        "dextrose monohydrate"
+      ],
       "offIds": [
         "en:dextrose"
       ]
@@ -899,7 +986,11 @@
     {
       "id": "caramel",
       "name": "Caramel",
-      "synonyms": []
+      "synonyms": [],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
     },
     {
       "id": "milk",
@@ -933,7 +1024,14 @@
         "dairy solids",
         "milk solid",
         "skim milk powder",
-        "dairy whitener"
+        "dairy whitener",
+        "milk snf",
+        "snf",
+        "solids not fat",
+        "milk solids not fat",
+        "smp",
+        "milksolids",
+        "skimmed milk powder smp"
       ],
       "offIds": [
         "en:milk-powder",
@@ -952,7 +1050,15 @@
         "whey protein",
         "lactose rich deproteinized whey permeate powder",
         "whey protein blend",
-        "whey permeate"
+        "whey permeate",
+        "whey protein concentrate",
+        "ultrafiltered whey protein concentrate",
+        "whey protein hydrolysate",
+        "hydrolysed whey protein",
+        "hydrolyzed whey protein",
+        "hydrolysed whey protein isolate",
+        "hydrolyzed whey protein isolate",
+        "whey peptides"
       ],
       "offIds": [
         "en:whey",
@@ -968,7 +1074,9 @@
       "synonyms": [
         "milk protein concentrate",
         "casein",
-        "caseinate"
+        "caseinate",
+        "milk protein isolate",
+        "milk proteins"
       ],
       "offIds": [
         "en:casein",
@@ -1036,11 +1144,28 @@
         "compound chocolate",
         "choco covering",
         "choco cream",
-        "dark chocolate"
+        "dark chocolate",
+        "dark chocolate paste"
       ],
       "offIds": [
         "en:chocolate",
         "en:dark-chocolate"
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "white-chocolate",
+      "name": "White chocolate",
+      "synonyms": [
+        "white compound",
+        "white compound chocolate",
+        "white chocolate chips"
+      ],
+      "offIds": [
+        "en:white-chocolate"
       ]
     },
     {
@@ -1082,25 +1207,41 @@
         "table salt",
         "himalayan pink salt",
         "pink salt",
-        "edible iodized salt"
+        "edible iodized salt",
+        "rock salt",
+        "sodium chloride",
+        "sendha namak",
+        "sendha salt",
+        "sainda namak",
+        "saindhava lavana",
+        "himalayan rock salt",
+        "edible iodised salt",
+        "refined iodised salt",
+        "iodised common salt",
+        "safed namak",
+        "white salt",
+        "iodised sali",
+        "iodised sat",
+        "iodised sait",
+        "iodised satt"
       ],
       "offIds": [
         "en:himalayan-pink-salt",
         "en:iodised-salt",
         "en:pink-salt",
-        "en:salt"
+        "en:salt",
+        "en:rock-salt",
+        "en:sodium-chloride"
       ]
     },
     {
       "id": "black-salt",
       "name": "Black salt",
       "synonyms": [
-        "kala namak",
-        "rock salt"
+        "kala namak"
       ],
       "offIds": [
-        "en:black-salt",
-        "en:rock-salt"
+        "en:black-salt"
       ]
     },
     {
@@ -1163,7 +1304,29 @@
         "green chillies",
         "red chili pepper",
         "jalapeno",
-        "green chili"
+        "green chili",
+        "kashmiri chilli",
+        "kashmiri chilli powder",
+        "kashmiri red chilli",
+        "kashmiri red chilli powder",
+        "kashmiri mirch",
+        "yellow chilli",
+        "yellow chilli powder",
+        "red chilly",
+        "chilly powder",
+        "green chilly",
+        "chili powder",
+        "chilli pepper",
+        "chili pepper",
+        "chilli pepper powder",
+        "green chilies",
+        "red chilli bits",
+        "chilli bits",
+        "hot chilli",
+        "chilli red long",
+        "lal mirch",
+        "hari mirch",
+        "degi mirch"
       ],
       "offIds": [
         "en:red-chili-pepper",
@@ -1178,7 +1341,10 @@
         "garlic powder",
         "garlic paste",
         "dehydrated garlic",
-        "dried garlic"
+        "dried garlic",
+        "garlic bits",
+        "garlic flakes",
+        "garlic granules"
       ],
       "offIds": [
         "en:dried-garlic",
@@ -1254,7 +1420,14 @@
       "synonyms": [
         "jeera",
         "cumin seeds",
-        "cumin powder"
+        "cumin powder",
+        "cumin seed",
+        "cumin seed bits",
+        "roasted cumin powder",
+        "cuminum cyminum",
+        "shah jeera",
+        "white cumin",
+        "jeera powder"
       ],
       "offIds": [
         "en:cumin",
@@ -1416,7 +1589,23 @@
       "id": "soy-lecithin",
       "name": "Soy lecithin",
       "synonyms": [
-        "soya lecithin"
+        "soya lecithin",
+        "e322 from soy",
+        "e322 from soya",
+        "e322 soya",
+        "emulsifier e322 from soy",
+        "soya lecithin e322",
+        "soy lecithin e322",
+        "e322i soy lecithin",
+        "soy lecithin e322i",
+        "soy lecithin 322",
+        "lecithin of soya",
+        "lecithin from soya bean",
+        "lecithin from soy",
+        "lecithin from soya",
+        "natural soy lecithin",
+        "soya lecithin 322",
+        "soy lecithin ins 322"
       ],
       "offIds": [
         "en:soya-lecithin"
@@ -1427,7 +1616,11 @@
       "name": "Protein isolate (unspecified)",
       "synonyms": [
         "protein isolate"
-      ]
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
     },
     {
       "id": "dietary-fibre",
@@ -1478,10 +1671,20 @@
       "name": "Minerals",
       "synonyms": [
         "mineral",
-        "mineral premix"
+        "mineral premix",
+        "potassium iodide",
+        "salts of magnesium",
+        "salts of calcium",
+        "salts of sodium",
+        "salt of sodium",
+        "minerals premix",
+        "mineral pre mix",
+        "magnesium salts",
+        "calcium salts"
       ],
       "offIds": [
-        "en:minerals"
+        "en:minerals",
+        "en:potassium-iodide"
       ]
     },
     {
@@ -1532,7 +1735,41 @@
         "used as flavouring agents",
         "used as flavouring agent",
         "artificial flavouring substances vanilla",
-        "artificial flavouring substances chocolate"
+        "artificial flavouring substances chocolate",
+        "natural and nature identical flavouring substance",
+        "used as natural flavouring substances",
+        "used as natural flavouring substance",
+        "natural identical flavouring substances",
+        "natural identical flavouring substance",
+        "natural flavouring agent",
+        "permitted flavours",
+        "permitted flavour",
+        "flavours natural",
+        "natural flavoring substance",
+        "natural flavoring substances",
+        "nature identical and artificial flavouring substance",
+        "synthetic flavour",
+        "synthetic flavor",
+        "synthetic flavours",
+        "vanilla flavour",
+        "vanilla flavouring substances",
+        "artificial vanilla flavour",
+        "artificial vanilla flavouring substances",
+        "chocolate flavour",
+        "natural chocolate flavour",
+        "nature identical chocolate flavor",
+        "nature identical chocolate flavour",
+        "chocolate flavouring substances",
+        "lemon flavour",
+        "orange flavour",
+        "strawberry flavouring substances",
+        "mango flavour",
+        "nature identical flavouring substance vanillin",
+        "added flavours natural",
+        "contains added flavours natural",
+        "flavours natural flavouring substances",
+        "used as part of flavouring agent",
+        "nature identical and artificial mango flavouring substances"
       ],
       "offIds": [
         "en:flavouring",
@@ -1782,7 +2019,11 @@
       ],
       "offIds": [
         "en:noodle"
-      ]
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe"
+      },
+      "handWritten": true
     },
     {
       "id": "seasoning",
@@ -1796,16 +2037,127 @@
         "sprinkler mix topping",
         "instant noodle powder",
         "topping"
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "fractionated-fat",
+      "name": "Fractionated fat (source not stated)",
+      "synonyms": [
+        "fractionated fat",
+        "fractionated fats",
+        "fractioned fat"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "taurine",
+      "name": "Taurine",
+      "synonyms": [
+        "l taurine",
+        "taurina"
+      ],
+      "offIds": [
+        "en:taurine"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "enzymes",
+      "name": "Enzymes (source not stated)",
+      "synonyms": [
+        "enzyme",
+        "enzymes",
+        "digestive enzyme",
+        "digestive enzymes",
+        "natural digestive enzymes",
+        "improver enzyme",
+        "improve enzyme",
+        "enzyme blend",
+        "proprietary enzyme blend",
+        "enzyme preparations",
+        "other enzymes",
+        "protease enzyme",
+        "neutral protease",
+        "amylase enzyme"
+      ],
+      "offIds": [
+        "en:enzyme"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "named-enzymes",
+      "name": "Enzymes (lactase, xylanase, bromelain, papain…)",
+      "synonyms": [
+        "lactase",
+        "lactase enzyme",
+        "b galactosidase enzyme",
+        "xylanase",
+        "cellulase",
+        "hemicellulase",
+        "bromelain",
+        "papain",
+        "papain powder",
+        "bromelain and papain"
+      ],
+      "offIds": [
+        "en:lactase",
+        "en:xylanase",
+        "en:cellulase"
       ]
+    },
+    {
+      "id": "margarine",
+      "name": "Margarine",
+      "synonyms": [
+        "margarin"
+      ],
+      "offIds": [
+        "en:margarine"
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "handWritten": true
+    },
+    {
+      "id": "gum-base",
+      "name": "Gum base",
+      "synonyms": [
+        "gum base",
+        "chewing gum base"
+      ],
+      "offIds": [
+        "en:gum-base"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      },
+      "handWritten": true
     },
     {
       "id": "seeds",
       "name": "Seeds (unspecified)",
       "synonyms": [
         "seeds",
-        "mixed seeds",
-        "nuts seeds",
-        "nuts and seeds"
+        "mixed seeds"
       ]
     },
     {
@@ -1833,7 +2185,10 @@
     {
       "id": "quinoa",
       "name": "Quinoa",
-      "synonyms": [],
+      "synonyms": [
+        "quinoa flakes",
+        "extruded quinoa flakes"
+      ],
       "offIds": [
         "en:quinoa"
       ]
@@ -1851,9 +2206,80 @@
       ]
     },
     {
+      "id": "curry-leaves",
+      "name": "Curry leaves",
+      "synonyms": [
+        "curry leaf",
+        "kadi patta",
+        "kari patta",
+        "curry patta",
+        "dried curry leaves",
+        "dehydrated curry leaves",
+        "curry leaves powder",
+        "curry leaf powder",
+        "fried curry leaves",
+        "roasted curry leaves"
+      ]
+    },
+    {
+      "id": "sugarcane-juice",
+      "name": "Sugarcane juice",
+      "synonyms": [
+        "sugar cane juice",
+        "ganne ka ras"
+      ],
+      "offIds": [
+        "en:sugarcane-juice"
+      ]
+    },
+    {
+      "id": "sugarcane-juice-concentrate",
+      "name": "Sugarcane juice concentrate",
+      "synonyms": [
+        "concentrated sugarcane juice",
+        "sugarcane juice concentrate",
+        "concentrated sugar cane juice"
+      ]
+    },
+    {
+      "id": "microbial-rennet",
+      "name": "Microbial rennet",
+      "synonyms": [
+        "microbial coagulating enzyme",
+        "microbial coagulant",
+        "microbial enzyme",
+        "made from microbial enzyme"
+      ],
+      "offIds": [
+        "en:microbial-rennet",
+        "en:microbial-coagulating-enzyme"
+      ]
+    },
+    {
+      "id": "nigella-seeds",
+      "name": "Nigella seeds (kalonji)",
+      "synonyms": [
+        "kalonji",
+        "kalonji seeds",
+        "kalaunji",
+        "nigella",
+        "nigella sativa"
+      ]
+    },
+    {
+      "id": "wheat-starch",
+      "name": "Wheat starch",
+      "synonyms": [],
+      "offIds": [
+        "en:wheat-starch"
+      ]
+    },
+    {
       "id": "date-syrup",
       "name": "Date syrup",
-      "synonyms": []
+      "synonyms": [
+        "dates syrup"
+      ]
     },
     {
       "id": "papaya",
@@ -1973,7 +2399,10 @@
       "id": "carrot",
       "name": "Carrot",
       "synonyms": [
-        "carrots"
+        "carrots",
+        "carrot bits",
+        "carrot pieces",
+        "carrot flakes"
       ],
       "offIds": [
         "en:carrot"
@@ -2027,7 +2456,11 @@
       "synonyms": [
         "cardamom powder",
         "green cardamom powder",
-        "elaichi"
+        "elaichi",
+        "small cardamom",
+        "green cardamom",
+        "choti elaichi",
+        "elaichi powder"
       ],
       "offIds": [
         "en:cardamom"
@@ -2061,7 +2494,10 @@
         "cassia bark",
         "cassia",
         "dalchini",
-        "cinnamomum zeylanicum"
+        "cinnamomum zeylanicum",
+        "taj",
+        "taj dalchini",
+        "dalchini taj"
       ],
       "offIds": [
         "en:cinnamon",
@@ -2426,7 +2862,23 @@
         "whole bengal gram",
         "bengal gram dal",
         "split pulse bengal gram",
-        "gram dhal"
+        "gram dhal",
+        "chana dal",
+        "bengal gram splits",
+        "bengalgram splits",
+        "roasted gram",
+        "roasted bengal gram",
+        "roasted chana",
+        "roasted chana dal",
+        "fried gram dal",
+        "roasted bengal gram dal",
+        "gram dal",
+        "bengal gram dhall",
+        "husked bengal gram",
+        "channa dal",
+        "split chick peas",
+        "split chickpeas",
+        "chick peas"
       ],
       "offIds": [
         "en:chickpea",
@@ -2554,7 +3006,11 @@
       "synonyms": [
         "milkfat",
         "butter oil",
-        "anhydrous milk fat"
+        "anhydrous milk fat",
+        "cow milk fat",
+        "cow s milk fat",
+        "milk fat from cow s milk",
+        "buffalo milk fat"
       ],
       "offIds": [
         "en:milkfat",
@@ -2631,7 +3087,8 @@
       "id": "oregano",
       "name": "Oregano",
       "synonyms": [
-        "dried oregano"
+        "dried oregano",
+        "oregano bits"
       ],
       "offIds": [
         "en:oregano"
@@ -2744,7 +3201,9 @@
         "fox nuts",
         "fox nut",
         "lotus seeds",
-        "phool makhana"
+        "phool makhana",
+        "popped lotus seeds",
+        "popped lotus seed"
       ],
       "offIds": [
         "en:makhana"
@@ -3868,7 +4327,11 @@
         "e 150 d",
         "ins 150 d",
         "150 d",
-        "Sulphite ammonia caramel"
+        "Sulphite ammonia caramel",
+        "caramel iv",
+        "caramel colour iv",
+        "food colour caramel iv",
+        "caramel colour e150d"
       ],
       "offIds": [
         "en:e150d"
@@ -4364,6 +4827,25 @@
       "offIds": [
         "en:e164"
       ]
+    },
+    {
+      "id": "e170",
+      "name": "E170 Calcium carbonates",
+      "synonyms": [
+        "e170",
+        "e 170",
+        "ins 170",
+        "ins170",
+        "170",
+        "Calcium carbonates"
+      ],
+      "offIds": [
+        "en:e170"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
     },
     {
       "id": "e170i",
@@ -4912,6 +5394,21 @@
       ],
       "offIds": [
         "en:e263"
+      ]
+    },
+    {
+      "id": "e270",
+      "name": "E270 Lactic acid",
+      "synonyms": [
+        "e270",
+        "e 270",
+        "ins 270",
+        "ins270",
+        "270",
+        "Lactic acid"
+      ],
+      "offIds": [
+        "en:e270"
       ]
     },
     {
@@ -5826,7 +6323,10 @@
         "e 341 iii",
         "ins 341 iii",
         "341 iii",
-        "Tricalcium phosphate"
+        "Tricalcium phosphate",
+        "tribasic calcium phosphate",
+        "tri basic calcium phosphate",
+        "calcium phosphate tribasic"
       ],
       "offIds": [
         "en:e341iii"
@@ -7130,7 +7630,10 @@
         "e 472 e",
         "ins 472 e",
         "472 e",
-        "Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids"
+        "Mono- and diacetyltartaric acid esters of mono- and diglycerides of fatty acids",
+        "diacetyltartaric and fatty acid esters of glycerol",
+        "diacetyl tartaric acid esters of mono and diglycerides",
+        "datem"
       ],
       "offIds": [
         "en:e472e"
@@ -8900,7 +9403,8 @@
         "fructose",
         "malt-extract",
         "caramel",
-        "date-syrup"
+        "date-syrup",
+        "sugarcane-juice-concentrate"
       ],
       "rationale": "Sugars and syrups added during manufacture, including jaggery, honey and malt extract. Maltodextrin is included because it behaves like sugar in the body. Date syrup is counted. Fruit pulp, fruit juice and milk are not."
     },
@@ -8933,6 +9437,7 @@
         "butter",
         "ghee",
         "milk-chocolate",
+        "white-chocolate",
         "milk-fat",
         "dairy-products",
         "curd",
@@ -8974,7 +9479,8 @@
         "starch",
         "noodles",
         "potato-starch",
-        "tapioca"
+        "tapioca",
+        "wheat-starch"
       ],
       "rationale": "Refined (non-wholegrain) flours and starches."
     },
@@ -8993,7 +9499,8 @@
         "semolina",
         "barley",
         "malt-extract",
-        "noodles"
+        "noodles",
+        "wheat-starch"
       ],
       "rationale": "Ingredients from wheat or barley. Oats are left out because uncontaminated oats are gluten-free.",
       "offAllergenIds": [
@@ -9183,6 +9690,7 @@
         "e163ii",
         "e163vi",
         "e164",
+        "e170",
         "e170i",
         "e171",
         "e172",
@@ -9218,6 +9726,7 @@
         "e262i",
         "e262ii",
         "e263",
+        "e270",
         "e280",
         "e281",
         "e282",
@@ -9683,6 +10192,7 @@
       "members": [
         "acidity-regulator",
         "e260",
+        "e270",
         "e296",
         "e330",
         "e331",
@@ -9824,6 +10334,7 @@
         "e1450",
         "e1451",
         "e1505",
+        "e170",
         "e170i",
         "e181",
         "e263",
@@ -10032,6 +10543,7 @@
         "e163ii",
         "e163vi",
         "e164",
+        "e170",
         "e170i",
         "e171",
         "e172",

@@ -255,6 +255,16 @@ Each additive SHALL record, for each diet it could rule out, whether it rules th
 - **WHEN** a product with a complete label contains E471, nothing in it rules out vegetarian, and its pack carries the FSSAI green dot
 - **THEN** it is marked "yes" for vegetarian and eggetarian, and "unknown" for vegan
 
+A food whose recipe or source varies (chocolate, which may contain milk; noodles, which may contain egg; taurine, which may be animal-derived) SHALL record the same kind of origin. It SHALL count only when the label lists no parts for that entry: when it does, the parts decide. A plant word in its name SHALL NOT clear it.
+
+#### Scenario: Chocolate without its parts
+- **WHEN** a product with a complete label lists "Chocolate" with no parts and nothing else that rules out vegan
+- **THEN** it is marked "unknown" for vegan
+
+#### Scenario: Chocolate with its parts
+- **WHEN** a product with a complete label lists "Dark Chocolate (Sugar, Cocoa Solids)" and nothing else that rules out vegan
+- **THEN** that entry does not stop the product from being "yes" for vegan
+
 ### Requirement: Diet marks on the pack
 A product SHALL record the diet marks its source reports for the pack: the Indian vegetarian mark (green dot), the non-vegetarian mark (brown dot), and vegetarian or vegan labels. A vegetarian mark SHALL count as the manufacturer's declaration that ingredients of uncertain origin are not animal-derived, for vegetarian and eggetarian only. It SHALL NOT override an ingredient that always rules a diet out, and SHALL NOT make a product with an incomplete label "yes". A non-vegetarian mark SHALL make the product "no" for vegetarian, eggetarian, vegan and Jain, whatever its ingredients. The product detail SHALL show a recorded mark (for example "Vegetarian mark on pack").
 

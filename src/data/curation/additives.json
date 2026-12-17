@@ -7,7 +7,8 @@
     "names: display names that replace OFF's common name. synonyms: extra names for a code.",
     "dietOrigin: overrides OFF's vegetarian/vegan flags. 'no' always rules the diet out; 'maybe' makes it unknown unless the label states a plant source or, for vegetarian, the pack has a vegetarian mark. null clears OFF's flag.",
     "dietOrigin e626 and e630 (guanylic and inosinic acid): OFF says 'no', but both are made from yeast or by fermentation as well as from fish or meat, so their origin is 'maybe', like their salts E627 and E631.",
-    "extraGroups: diet or allergen groups an additive also belongs to, so the existing diet rules cover it."
+    "extraGroups: diet or allergen groups an additive also belongs to, so the existing diet rules cover it.",
+    "dietOrigin e170: OFF says 'yes', but E170i (the same calcium carbonate) is 'maybe': it can come from shells or bone, so both are 'maybe'."
   ],
   "classGroups": [
     {
@@ -123,7 +124,9 @@
         "en:stabiliser",
         "en:gelling-agent"
       ],
-      "codes": [],
+      "codes": [
+        "e170"
+      ],
       "general": [
         "thickener",
         "stabiliser"
@@ -222,7 +225,9 @@
       "offClasses": [
         "en:colour"
       ],
-      "codes": [],
+      "codes": [
+        "e170"
+      ],
       "general": [
         "natural-colour"
       ],
@@ -341,6 +346,22 @@
       "caramel color",
       "colour caramel",
       "colour (caramel)"
+    ],
+    "e472e": [
+      "diacetyltartaric and fatty acid esters of glycerol",
+      "diacetyl tartaric acid esters of mono and diglycerides",
+      "datem"
+    ],
+    "e150d": [
+      "caramel iv",
+      "caramel colour iv",
+      "food colour caramel iv",
+      "caramel colour e150d"
+    ],
+    "e341iii": [
+      "tribasic calcium phosphate",
+      "tri basic calcium phosphate",
+      "calcium phosphate tribasic"
     ]
   },
   "dietOrigin": {
@@ -377,6 +398,10 @@
       "vegan": "maybe"
     },
     "e630": {
+      "vegetarian": "maybe",
+      "vegan": "maybe"
+    },
+    "e170": {
       "vegetarian": "maybe",
       "vegan": "maybe"
     }

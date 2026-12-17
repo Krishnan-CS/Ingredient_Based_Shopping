@@ -7,7 +7,7 @@ An HTTP API that serves the product catalog, the ingredient vocabulary and inclu
 ## Requirements
 
 ### Requirement: Filtered product search
-The API SHALL return products that match an include list and an exclude list of ingredient or group terms. The matching rules SHALL be the same as the ingredient-search capability: a product matches when it contains every included term and none of the excluded terms, counting sub-ingredients, synonyms and group membership. Terms SHALL be given by their canonical ids. Unknown term ids SHALL be ignored and listed in the response, not treated as an error.
+The API SHALL return products that match an include list and an exclude list of ingredient or group terms. The matching rules SHALL be the same as the ingredient-search capability: a product matches when it contains every included term and none of the excluded terms, counting sub-ingredients, synonyms and group membership. Terms SHALL be given by their canonical ids. Unknown term ids SHALL be ignored and listed in the response, not treated as an error. Products in the "Non-food" category SHALL NOT be returned by a search, with or without filters; they remain available by id.
 
 #### Scenario: Exclude via API
 - **WHEN** a client requests products excluding `palm-oil`
@@ -20,6 +20,10 @@ The API SHALL return products that match an include list and an exclude list of 
 #### Scenario: Same results as the browser engine
 - **WHEN** the same include and exclude lists are applied by the API and by the in-browser engine to the same catalog
 - **THEN** both return the same set of product ids
+
+#### Scenario: Non-food left out
+- **WHEN** a client requests products with no filters and the catalog holds a shampoo in the "Non-food" category
+- **THEN** the shampoo is not in the response
 
 #### Scenario: Unknown term ignored
 - **WHEN** a client requests products excluding `palm-oil` and `xyz`

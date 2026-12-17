@@ -19,6 +19,13 @@ const products = [
     traces: ['almonds', 'milk-solids', 'milk-and-dairy'],
     diets: { vegetarian: 'yes', eggetarian: 'yes', vegan: 'no', jain: 'unknown' },
   }),
+  item('paste', {
+    name: 'Chocolate muesli',
+    ingredients: [
+      { text: 'Dark Chocolate Paste', id: null, contains: [{ text: 'Sugar', id: 'sugar', contains: [] }] },
+      { text: 'Spices', id: 'spices', contains: [{ text: 'Kokum', id: null, contains: [] }] },
+    ],
+  }),
   item('missing', { name: 'Unlabelled bar', labelStatus: 'missing', ingredients: [], composition: [] }),
   item('palm', { name: 'Palm biscuit', category: 'Biscuits', composition: ['palm-oil'] }),
   item('better1', { name: 'Ragi biscuit', category: 'Biscuits' }),
@@ -57,6 +64,17 @@ describe('product detail', () => {
     const entries = screen.getAllByRole('listitem').filter((li) => li.closest('ol.ingredients'))
     expect(entries.map((li) => li.textContent)).toEqual(['Rolled oats', 'INS 476 not recognised', 'Salt'])
     expect(screen.getByText('Label').nextElementSibling).toHaveTextContent('Some ingredients not recognised')
+  })
+
+  it('flags neither a compound whose parts are all known nor a known parent of an unknown part', async () => {
+    await openDetail('#/p/paste', { products })
+    const entries = screen.getAllByRole('listitem').filter((li) => li.closest('ol.ingredients'))
+    expect(entries.map((li) => li.firstChild?.textContent)).toEqual([
+      'Dark Chocolate Paste',
+      'Sugar',
+      'Spices',
+      'Kokum not recognised',
+    ])
   })
 
   it('shows "may contain" apart from the ingredients, without repeating a group', async () => {

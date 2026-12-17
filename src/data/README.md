@@ -109,6 +109,12 @@ where it is missing or wrong:
   "no": both are also made from yeast or by fermentation.
 - **Skipped codes:** E441 is gelatin in India (OFF's E441 is a rapeseed additive) and stays the gelatin term.
 - **Lecithin:** unspecified lecithin (E322) stays in the soy group, since lecithin in India is usually soy.
+- **Hand-written terms:** a hand-written term can carry a diet origin too, in the fifth column of
+  `INGREDIENTS` (`vegan=maybe`). It is written to `vocabulary.json` with `"handWritten": true`, and counts only
+  when the label lists no parts for the entry; a plant word in the name does not clear it. Set today: chocolate,
+  caramel, seasoning, protein isolate and margarine (`vegan=maybe`: may contain milk), noodles
+  (`vegetarian=maybe`: may contain egg), and fractionated fat, taurine, unspecified enzymes and gum base (both:
+  source not stated). Named microbial and fruit enzymes (lactase, xylanase, bromelain, papain) carry none.
 
 ### Diet marks on the pack
 
