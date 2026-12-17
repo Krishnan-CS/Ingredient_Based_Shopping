@@ -40,7 +40,7 @@ oats | Oats | rolled oats; oat flakes; whole oats; whole grain oats; oat; jumbo 
 corn-meal | Corn meal | maize meal; corn grits; corn; corn flakes; corn grits; degermed corn grits; popping corn | en:corn; en:corn-flakes
 corn-starch | Corn starch | maize starch; cornflour; corn flour; white dextrin; dextrin | en:corn-flour; en:corn-starch
 starch | Starch | edible starch; modified starch; native starch | en:modified-starch; en:starch
-rice | Rice | rice meal; rice flour; rice grits; broken rice; brown rice; brown rice flakes; rice flakes; rice crispy; flattened rice; poha; rice starch | en:brown-rice; en:rice; en:rice-flakes; en:rice-flour; en:rice-meal; en:rice-starch
+rice | Rice | rice meal; rice flour; rice grits; broken rice; brown rice; brown rice flakes; rice flakes; rice crispy; flattened rice; poha; rice starch; flaked rice; rice flake | en:brown-rice; en:rice; en:rice-flakes; en:rice-flour; en:rice-meal; en:rice-starch
 puffed-rice | Puffed rice | murmura; kurmura | en:puffed-rice
 rice-crispies | Rice crispies | rice crisps; crisp rice | en:rice-crispies
 potato | Potato | potatoes; potato flakes; dehydrated potato; potato powder; dehydrated potato flakes | en:dehydrated-potato-flakes; en:potato; en:potato-flakes
@@ -48,7 +48,7 @@ chickpea-flour | Chickpea flour | besan; gram flour; bengal gram flour; gram mea
 moth-bean-flour | Moth bean flour | moth flour; matki flour; moth dal flour; moth dal flour; tepary beans flour; tepary beans moth dal flour; dew gram flour
 lentils | Lentils | dal; lentil; moong dal; masoor dal; urad dal; black gram; black gram dal; urad; green gram; toor dal; arhar dal; split pulse moong; moth dal; dew bean; tepary beans; tapary beans; pulses; moong | en:lentils; en:black-gram; en:mung-bean; en:toor-dal; en:moth-bean; en:pulse
 peas | Peas | green peas | en:green-peas
-peanuts | Peanuts | groundnuts; peanut; groundnut; roasted peanuts; roasted peanut; peanut protein; hydrolysed groundnut protein; hydrolyzed groundnut protein; hydrolysed peanut protein; hydrolyzed peanut protein; ground nut | en:peanut; en:roasted-peanuts; en:hydrolysed-groundnut-protein; en:hydrolysed-peanut-protein
+peanuts | Peanuts | groundnuts; peanut; groundnut; roasted peanuts; roasted peanut; peanut protein; hydrolysed groundnut protein; hydrolyzed groundnut protein; hydrolysed peanut protein; hydrolyzed peanut protein; ground nut; ground nuts; groundnut kernels; roasted groundnuts; roasted groundnut | en:peanut; en:roasted-peanuts; en:hydrolysed-groundnut-protein; en:hydrolysed-peanut-protein
 almonds | Almonds | almond; sliced almonds; almond; badam; almond bits | en:almond
 cashews | Cashews | cashew; cashew nuts; cashew kernels; cashew bits | en:cashew-nuts; en:cashew-bits
 raisins | Raisins | raisin; dried grapes; black raisins; green raisins | en:raisin
@@ -57,8 +57,8 @@ pumpkin-seeds | Pumpkin seeds | pumpkin
 flax-seeds | Flax seeds | flaxseeds; linseed; alsi; flax; flax seed | en:flax; en:flax-seed
 chia-seeds | Chia seeds | chia | en:chia
 sesame-seeds | Sesame seeds | sesame; til | en:sesame; en:sesame-seeds
-ragi | Ragi | finger millet; ragi flour; finger millet flour; nachni; ragi finger millet | en:finger-millet
-jowar | Jowar | sorghum; jowar flour; sorghum flour; jowar soghum; jowar sorghum | en:sorghum; en:sorghum-flour
+ragi | Ragi | finger millet; ragi flour; finger millet flour; nachni; ragi finger millet; ragi millet flour | en:finger-millet
+jowar | Jowar | sorghum; jowar flour; sorghum flour; jowar soghum; jowar sorghum; jowar flakes; sorghum flakes | en:sorghum; en:sorghum-flour
 bajra | Bajra | pearl millet; bajra flour; bajra pearl millet | en:pearl-millet
 foxtail-millet | Foxtail millet | kangni; foxtail | en:foxtail-millet
 kodo-millet | Kodo millet | kodo | en:kodo-millet
@@ -72,7 +72,7 @@ palm-kernel-oil | Palm kernel oil | hydrogenated edible vegetable oil palm kerne
 sunflower-oil | Sunflower oil | refined sunflower oil; high oleic sunflower oil; seasoning oil | en:high-oleic-sunflower-oil; en:refined-sunflower-oil; en:sunflower-oil
 rice-bran-oil | Rice bran oil | rice bran; refined rice bran oil; ricebran oil; rice brand oil; rice bran oil; refined ricebran oil | en:rice-bran-oil
 cottonseed-oil | Cottonseed oil | cotton seed oil; refined cottonseed oil; cotton seed; refined cotton seed oil | en:cottonseed-oil
-groundnut-oil | Groundnut oil | peanut oil; refined groundnut oil; refined edible groundnut oil | en:peanut-oil
+groundnut-oil | Groundnut oil | peanut oil; refined groundnut oil; refined edible groundnut oil; filtered groundnut oil; cold pressed groundnut oil; ground nut oil; groundnut oil filtered | en:peanut-oil
 soybean-oil | Soybean oil | soyabean oil; refined soybean oil; refined soyabean oil; soya oil | en:soya-oil
 sesame-oil | Sesame oil | til oil; gingelly oil | en:sesame-oil
 corn-oil | Corn oil | | en:corn-oil
@@ -87,7 +87,7 @@ ghee | Ghee | clarified butter | en:clarified-butter; en:ghee
 sugar | Sugar | refined sugar; cane sugar; sugar syrup; powdered sugar; icing sugar; unrefined sugar | en:cane-sugar; en:icing-sugar; en:sugar; en:sugar-syrup; en:unrefined-sugar
 invert-sugar | Invert sugar syrup | invert sugar; invert syrup | en:invert-sugar; en:invert-sugar-syrup
 liquid-glucose | Liquid glucose | glucose syrup; glucose; high maltose syrup | en:glucose; en:glucose-syrup
-dextrose | Dextrose | | en:dextrose
+dextrose | Dextrose | d glucose; dextrose monohydrate | en:dextrose
 maltodextrin | Maltodextrin | | en:maltodextrin
 jaggery | Jaggery | gur; jaggery powder; jaggery syrup | en:jaggery
 honey | Honey | | en:honey
@@ -107,7 +107,7 @@ chocolate | Chocolate | compound chocolate; choco covering; choco cream; dark ch
 white-chocolate | White chocolate | white compound; white compound chocolate; white chocolate chips | en:white-chocolate
 milk-chocolate | Milk chocolate | milk chocolate; milk chocolate coating | en:milk-chocolate; en:milk-chocolate-coating
 water | Water | potable water; ro purified water; purified water; drinking water; ro water | en:water; en:ro-purified-water
-salt | Salt | iodised salt; iodized salt; common salt; edible common salt; edible salt; table salt; himalayan pink salt; pink salt; edible iodized salt; rock salt; sodium chloride | en:himalayan-pink-salt; en:iodised-salt; en:pink-salt; en:salt; en:rock-salt; en:sodium-chloride
+salt | Salt | iodised salt; iodized salt; common salt; edible common salt; edible salt; table salt; himalayan pink salt; pink salt; edible iodized salt; rock salt; sodium chloride; sendha namak; sendha salt; sainda namak; saindhava lavana; himalayan rock salt; edible iodised salt; refined iodised salt; iodised common salt; safed namak; white salt; iodised sali; iodised sat; iodised sait; iodised satt | en:himalayan-pink-salt; en:iodised-salt; en:pink-salt; en:salt; en:rock-salt; en:sodium-chloride
 black-salt | Black salt | kala namak | en:black-salt
 yeast | Yeast | yeast extract; yeast extract powder | en:yeast; en:yeast-extract; en:yeast-extract-powder
 spices | Spices and condiments | spices & condiments; spices and condiments; spices; condiments; mixed spices; spice; spices condiments; mixed spices; garam masala; spice extract blend; curry spice extract blend; spices and condiments; spice extract; spice mix; masala | en:garam-masala; en:mixed-spices; en:spice; en:spice-extract
@@ -240,7 +240,7 @@ pistachios | Pistachios | pistachio; pista | en:pistachio-nuts
 sunflower-seeds | Sunflower seeds | sunflower seed | en:sunflower-seed
 saffron | Saffron | kesar | en:saffron
 paprika | Paprika | paprika powder | en:paprika
-makhana | Makhana | fox nuts; fox nut; lotus seeds; phool makhana | en:makhana
+makhana | Makhana | fox nuts; fox nut; lotus seeds; phool makhana; popped lotus seeds; popped lotus seed | en:makhana
 pea-protein | Pea protein | pea protein isolate | en:pea-protein
 walnuts | Walnuts | walnut; walnut kernels; akhrot | en:walnut; en:walnut-kernel
 amla | Amla | indian gooseberry; emblica officinalis; amalaki | en:indian-gooseberry

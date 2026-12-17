@@ -172,7 +172,9 @@
         "rice crispy",
         "flattened rice",
         "poha",
-        "rice starch"
+        "rice starch",
+        "flaked rice",
+        "rice flake"
       ],
       "offIds": [
         "en:brown-rice",
@@ -309,7 +311,11 @@
         "hydrolyzed groundnut protein",
         "hydrolysed peanut protein",
         "hydrolyzed peanut protein",
-        "ground nut"
+        "ground nut",
+        "ground nuts",
+        "groundnut kernels",
+        "roasted groundnuts",
+        "roasted groundnut"
       ],
       "offIds": [
         "en:peanut",
@@ -428,7 +434,8 @@
         "ragi flour",
         "finger millet flour",
         "nachni",
-        "ragi finger millet"
+        "ragi finger millet",
+        "ragi millet flour"
       ],
       "offIds": [
         "en:finger-millet"
@@ -442,7 +449,9 @@
         "jowar flour",
         "sorghum flour",
         "jowar soghum",
-        "jowar sorghum"
+        "jowar sorghum",
+        "jowar flakes",
+        "sorghum flakes"
       ],
       "offIds": [
         "en:sorghum",
@@ -650,7 +659,11 @@
       "synonyms": [
         "peanut oil",
         "refined groundnut oil",
-        "refined edible groundnut oil"
+        "refined edible groundnut oil",
+        "filtered groundnut oil",
+        "cold pressed groundnut oil",
+        "ground nut oil",
+        "groundnut oil filtered"
       ],
       "offIds": [
         "en:peanut-oil"
@@ -840,7 +853,10 @@
     {
       "id": "dextrose",
       "name": "Dextrose",
-      "synonyms": [],
+      "synonyms": [
+        "d glucose",
+        "dextrose monohydrate"
+      ],
       "offIds": [
         "en:dextrose"
       ]
@@ -1105,7 +1121,21 @@
         "pink salt",
         "edible iodized salt",
         "rock salt",
-        "sodium chloride"
+        "sodium chloride",
+        "sendha namak",
+        "sendha salt",
+        "sainda namak",
+        "saindhava lavana",
+        "himalayan rock salt",
+        "edible iodised salt",
+        "refined iodised salt",
+        "iodised common salt",
+        "safed namak",
+        "white salt",
+        "iodised sali",
+        "iodised sat",
+        "iodised sait",
+        "iodised satt"
       ],
       "offIds": [
         "en:himalayan-pink-salt",
@@ -2894,7 +2924,9 @@
         "fox nuts",
         "fox nut",
         "lotus seeds",
-        "phool makhana"
+        "phool makhana",
+        "popped lotus seeds",
+        "popped lotus seed"
       ],
       "offIds": [
         "en:makhana"
