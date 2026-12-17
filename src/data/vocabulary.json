@@ -4829,6 +4829,25 @@
       ]
     },
     {
+      "id": "e170",
+      "name": "E170 Calcium carbonates",
+      "synonyms": [
+        "e170",
+        "e 170",
+        "ins 170",
+        "ins170",
+        "170",
+        "Calcium carbonates"
+      ],
+      "offIds": [
+        "en:e170"
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe",
+        "vegan": "maybe"
+      }
+    },
+    {
       "id": "e170i",
       "name": "E170i Calcium carbonate",
       "synonyms": [
@@ -5375,6 +5394,21 @@
       ],
       "offIds": [
         "en:e263"
+      ]
+    },
+    {
+      "id": "e270",
+      "name": "E270 Lactic acid",
+      "synonyms": [
+        "e270",
+        "e 270",
+        "ins 270",
+        "ins270",
+        "270",
+        "Lactic acid"
+      ],
+      "offIds": [
+        "en:e270"
       ]
     },
     {
@@ -9656,6 +9690,7 @@
         "e163ii",
         "e163vi",
         "e164",
+        "e170",
         "e170i",
         "e171",
         "e172",
@@ -9691,6 +9726,7 @@
         "e262i",
         "e262ii",
         "e263",
+        "e270",
         "e280",
         "e281",
         "e282",
@@ -10156,6 +10192,7 @@
       "members": [
         "acidity-regulator",
         "e260",
+        "e270",
         "e296",
         "e330",
         "e331",
@@ -10297,6 +10334,7 @@
         "e1450",
         "e1451",
         "e1505",
+        "e170",
         "e170i",
         "e181",
         "e263",
@@ -10505,6 +10543,7 @@
         "e163ii",
         "e163vi",
         "e164",
+        "e170",
         "e170i",
         "e171",
         "e172",

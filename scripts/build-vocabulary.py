@@ -397,14 +397,17 @@ def latest_snapshot():
 
 
 def used_additive_tags(snapshot, taxonomy):
-    """OFF additive tags that appear in the snapshot's ingredients_tags."""
+    """OFF additive tags that appear in the snapshot's ingredients_tags. A tag whose taxonomy entry lacks an
+    E-number (OFF's en:e170 and en:e270) still counts when its id is a code."""
     try:
         import duckdb
     except ImportError:
         raise SystemExit("DuckDB is needed to read the snapshot: run this script in the ibs conda env") from None
     path = os.path.join(snapshot, "india.parquet").replace("'", "''")
     rows = duckdb.sql(f"SELECT DISTINCT unnest(ingredients_tags) FROM read_parquet('{path}')").fetchall()
-    return sorted(t for (t,) in rows if t in taxonomy and taxonomy[t].get("e_number"))
+    return sorted(
+        t for (t,) in rows if t in taxonomy and (taxonomy[t].get("e_number") or _CODE.match(t.split(":", 1)[1]))
+    )
 
 
 _CODE = re.compile(r"^e(\d+)([a-z]*)$")
