@@ -132,8 +132,8 @@ def test_drink_basis_selects_drink_thresholds() -> None:
 
 
 def test_compound_with_known_parts_is_complete() -> None:
-    # "Dark Chocolate Paste" is not in the vocabulary, but every part of it is.
-    paste = OffEntry("Dark Chocolate Paste", contains=[OffEntry("Sugar"), OffEntry("Cocoa Solids")])
+    # "Dark Chocolate Spread" is not in the vocabulary, but every part of it is.
+    paste = OffEntry("Dark Chocolate Spread", contains=[OffEntry("Sugar"), OffEntry("Cocoa Solids")])
     d = run([paste, OffEntry("Salt")])
     assert d.label_status == "complete"
     assert d.unrecognised == []
@@ -143,7 +143,7 @@ def test_compound_with_known_parts_is_complete() -> None:
 
 
 def test_compound_with_an_unknown_part_stays_partial() -> None:
-    paste = OffEntry("Dark Chocolate Paste", contains=[OffEntry("Sugar"), OffEntry("Kokum")])
+    paste = OffEntry("Dark Chocolate Spread", contains=[OffEntry("Sugar"), OffEntry("Kokum")])
     d = run([paste])
     assert d.label_status == "partial"
     assert [u["position"] for u in d.unrecognised] == [[0], [0, 1]]
