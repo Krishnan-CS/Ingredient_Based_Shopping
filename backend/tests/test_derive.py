@@ -164,3 +164,13 @@ def test_composite_food_with_listed_parts_is_decided_by_them() -> None:
     assert run([plain]).diets["vegan"] == "yes"
     milky = OffEntry("Dark Chocolate", contains=[OffEntry("Sugar"), OffEntry("Milk Solids")])
     assert run([milky]).diets["vegan"] == "no"
+
+
+def test_a_known_compound_named_after_dairy_or_egg_keeps_the_diet_unknown() -> None:
+    cheese = OffEntry("Cheese Seasoning", contains=[OffEntry("Salt"), OffEntry("Maltodextrin")])
+    d = run([OffEntry("Potato"), cheese])
+    assert d.label_status == "complete"
+    assert d.diets["vegan"] == "unknown"
+    assert d.diets["vegetarian"] == "yes"
+    egg = OffEntry("Egg Noodles", contains=[OffEntry("Wheat Flour"), OffEntry("Salt")])
+    assert run([egg]).diets["vegetarian"] == "unknown"

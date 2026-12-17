@@ -368,7 +368,12 @@ def get_shelves(conn: Conn, request: Request, response: Response) -> Any:
         return cached
     if load_id not in _shelf_counts:
         shelf = func.unnest(t.product.c.shelves).label("shelf")
-        inner = select(shelf, t.product.c.label_status).subquery()
+        # Counted as a search would list them: never Non-food.
+        inner = (
+            select(shelf, t.product.c.label_status)
+            .where(t.product.c.category.is_distinct_from(NON_FOOD_CATEGORY))
+            .subquery()
+        )
         counts = conn.execute(
             select(inner.c.shelf, func.count(), func.count().filter(inner.c.label_status == "complete")).group_by(
                 inner.c.shelf

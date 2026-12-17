@@ -231,7 +231,9 @@ def _load(conn: Connection, build: Build, summary: dict[str, Any]) -> LoadResult
     conn.execute(
         text(
             "INSERT INTO catalog.term_count (term_id, products) "
-            "SELECT term, count(*) FROM catalog.product, unnest(composition) AS term GROUP BY term"
+            # Counted as a search would list them: never Non-food.
+            "SELECT term, count(*) FROM catalog.product, unnest(composition) AS term "
+            "WHERE category IS DISTINCT FROM 'Non-food' GROUP BY term"
         )
     )
     _checkpoint("counts")

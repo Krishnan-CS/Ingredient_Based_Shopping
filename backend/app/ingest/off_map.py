@@ -335,7 +335,10 @@ _NOT_INGREDIENTS = frozenset(
     }
 )  # fmt: skip
 # "Numbers in brackets are as per International Numbering System", in its many wordings and spellings.
-_INS_NOTE = re.compile(r"\bnumbering system\b")
+# Only when the note is the entry's whole text: joined to an ingredient, it must not take the ingredient with it.
+_INS_NOTE = re.compile(
+    r"(?:\w{1,4} |(?:the )?numbers? (?:\w+ ){0,5})?(?:as per (?:the )?)?\w*ational numbering system(?: ins)?"
+)
 
 
 def is_fragment(text: str) -> bool:
@@ -347,7 +350,7 @@ def is_fragment(text: str) -> bool:
 def is_not_ingredient(text: str) -> bool:
     """Advisory, nutrition or packaging text: dropped together with what OFF parsed beneath it."""
     t = normalize_label_text(text)
-    return t in _NOT_INGREDIENTS or _INS_NOTE.search(t) is not None
+    return t in _NOT_INGREDIENTS or _INS_NOTE.fullmatch(t) is not None
 
 
 _OPEN, _CLOSE = "([{", ")]}"
@@ -404,11 +407,24 @@ _ALLERGEN_NAMES = frozenset(
 _JOIN = re.compile(r"(?:^|\s+)(?:and|et|or)\s+|\s*&\s*|\s*,\s*")
 
 
+_ALLERGEN_HEADING = re.compile(r"\ballerg(?:en|ens|y)\b")
+
+
 def _mentions_trace_advisory(node: Mapping[str, Any]) -> bool:
-    """The node's text, or any text OFF parsed beneath it, is a trace or facility advisory."""
+    """The node's own text is a trace or facility advisory, or it is an allergen heading ("Allergen Information")
+    with one beneath it. An advisory inside an ingredient's own list ("Choco Chips (Sugar, may contain nuts)")
+    does not count: what follows that ingredient is not part of the advisory."""
+    text = normalize_label_text(str(node.get("text") or ""))
+    if _TRACE_ADVISORY.search(text):
+        return True
+    heading = _ALLERGEN_HEADING.search(text) is not None
+    return heading and any(_advisory_beneath(c) for c in node.get("ingredients") or ())
+
+
+def _advisory_beneath(node: Mapping[str, Any]) -> bool:
     if _TRACE_ADVISORY.search(normalize_label_text(str(node.get("text") or ""))):
         return True
-    return any(_mentions_trace_advisory(c) for c in node.get("ingredients") or ())
+    return any(_advisory_beneath(c) for c in node.get("ingredients") or ())
 
 
 def _is_allergen_list(text: str) -> bool:

@@ -199,5 +199,18 @@ def test_headers_and_packaging_notes() -> None:
         {"text": "Marketed by", "ingredients": [{"text": "Some Foods Ltd"}]},
         {"text": "Numbers referred above are as per the Intermational Numbering System"},
         {"text": "10DISED SALT"},
+        {"text": "Acidity Regulator (330) Numbers in brackets as per International Numbering System"},
     ]
-    assert [e["text"] for e in _entries_of(tree)] == ["Coriander", "Sugar", "Iodised SALT"]
+    # A note joined to a real ingredient keeps the ingredient.
+    assert [e["text"] for e in _entries_of(tree)] == [
+        "Coriander",
+        "Sugar",
+        "Iodised SALT",
+        "Acidity Regulator (330) Numbers in brackets as per International Numbering System",
+    ]
+
+
+def test_an_advisory_inside_an_ingredients_own_list_does_not_drop_what_follows() -> None:
+    chips = {"text": "Choco Chips", "ingredients": [{"text": "Sugar"}, {"text": "May contain traces of nuts"}]}
+    tree = [chips, {"text": "Milk Solids"}, {"text": "Wheat"}]
+    assert [e["text"] for e in _entries_of(tree)] == ["Choco Chips", "Milk Solids", "Wheat"]

@@ -181,6 +181,12 @@ For each of the diets vegetarian, eggetarian, vegan and Jain, every product SHAL
 - **Vegan** rules out the vegetarian list plus dairy and honey.
 - **Jain** rules out the vegetarian list plus root vegetables (such as onion, garlic, potato, carrot, ginger and beetroot) and honey.
 
+A compound whose name is not a known ingredient but whose listed parts all are SHALL keep a diet "unknown", never "yes", when its name mentions something that diet rules out.
+
+#### Scenario: Cheese named, not listed
+- **WHEN** a complete label lists "Cheese Seasoning (Salt, Maltodextrin)" and nothing else rules out vegan
+- **THEN** the product is "unknown" for vegan
+
 The groups behind these rules SHALL be vocabulary groups, each with a rationale.
 
 #### Scenario: Vegetarian product

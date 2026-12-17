@@ -4,7 +4,8 @@
 For each diet, in this order:
 1. "no" when the composition contains a group the diet rules out, an additive whose origin always rules it
    out, or the pack carries the non-vegetarian mark - whatever the label status;
-2. "unknown" when the label is not complete;
+2. "unknown" when the label is not complete, or when the name of a compound whose listed parts are all known names
+   something the diet rules out ("Cheese Seasoning (Salt, Spices)": the cheese is not among the parts);
 3. "unknown" when an additive, or a hand-written food listed without its parts, may be of animal origin for that
    diet - unless the pack's vegetarian mark vouches for it (vegetarian and eggetarian only); an additive entry
    that names a plant source is not counted;
@@ -91,10 +92,12 @@ def diet_flags(
     off_analysis_tags: Iterable[str] = (),
     origins: Mapping[OriginDiet, Origin] | None = None,
     marks: Iterable[str] = (),
+    named: Iterable[str] = (),
 ) -> DietResult:
     """`origins` comes from origin_concerns; `marks` are the pack's diet marks ("vegetarian",
-    "non-vegetarian", "vegan")."""
+    "non-vegetarian", "vegan"); `named` are the terms (with their groups) that known compounds' names mention."""
     present = set(composition)
+    named = set(named)
     contradicted = {d for tag in off_analysis_tags for d in _OFF_CONTRADICTS.get(tag, ())}
     origins = origins or {}
     marks = set(marks)
@@ -104,7 +107,7 @@ def diet_flags(
         vouched = diet in ("vegetarian", "eggetarian") and "vegetarian" in marks
         if present.intersection(DIET_RULES[diet]) or origin == "no" or "non-vegetarian" in marks:
             value: DietValue = "no"
-        elif label_status != "complete" or (origin == "maybe" and not vouched):
+        elif label_status != "complete" or (origin == "maybe" and not vouched) or named.intersection(DIET_RULES[diet]):
             value = "unknown"
         elif diet in contradicted:
             value = "unknown"
