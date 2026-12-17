@@ -135,3 +135,17 @@ def test_a_list_with_an_unknown_part_or_an_advisory_is_kept_whole() -> None:
     assert _resolved("Sugar and Kokum") == [("Sugar and Kokum", None)]
     assert _resolved("Milk and Kokum") == [("Milk and Kokum", None)]
     assert _resolved("may contain wheat and soy") == [("may contain wheat and soy", None)]
+
+
+def test_a_stated_source_or_a_class_and_code_resolves() -> None:
+    def term(text: str) -> str | None:
+        return resolve_entry(OffEntry(text), REAL_VOCABULARY, {}).id
+
+    assert term("from Soyabean") == "soy"
+    assert term("from palm oil") == "palm-oil"
+    assert term("Acidity Regulator-330") == "e330"
+    assert term("Flavour enhancer 627") == "e627"
+    assert term("Colour (E150d)") == "e150d"
+    # Not a class name: a lost comma, left unrecognised.
+    assert term("Sugar 500") is None
+    assert term("from kokum") is None

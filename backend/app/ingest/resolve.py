@@ -9,7 +9,9 @@ For each entry, in order:
 4. the OFF taxonomy parents of that id, nearest first, at most `MAX_PARENT_LEVELS` up. A stop-listed parent
    (a broad concept such as "vegetable oil" or "emulsifier") ends that branch of the walk, so a specific
    ingredient is never generalised into one of them;
-5. otherwise the entry stays unrecognised, with its text - unless it is a short list OFF left whole ("627 and 631",
+5. for a leaf: a stated source ("from soyabean" → soy) or a class name followed by a code ("Flavour enhancer
+   627" → E627), by synonym;
+6. otherwise the entry stays unrecognised, with its text - unless it is a short list OFF left whole ("627 and 631",
    "Sugar. Cocoa Solids") whose every part resolves by synonym: then it is replaced by its parts.
 """
 
@@ -122,6 +124,34 @@ def _by_parents(off_id: str, vocabulary: Vocabulary, taxonomy: Taxonomy) -> Term
     return None
 
 
+_FROM = re.compile(r"^from\s+(.+)$")
+# A class name followed by an additive code: "Acidity Regulator-330", "Flavour enhancer 627", "Colour (E150d)".
+_CLASS_AND_CODE = re.compile(
+    r"^(?P<head>.*?[a-z].*?)[\s:(\-]+(?P<code>(?:e|ins)?\s*\d{3,4}\s*[a-z]?(?:\s*\(?[ivx]+\)?)?)\)?$", re.IGNORECASE
+)
+
+
+def _by_qualified_text(text: str, vocabulary: Vocabulary) -> TermId | None:
+    """A leaf named by what it is from ("from soyabean") or by its class and code ("Flavour enhancer 627")."""
+    lookup = vocabulary.ingredient_lookup
+    if (m := _FROM.match(normalize_label_text(text))) is not None:
+        return lookup.get(m.group(1))
+    if (m := _CLASS_AND_CODE.match(text.strip())) is not None and _is_additive_class(
+        lookup.get(normalize_label_text(m.group("head"))), vocabulary
+    ):
+        return lookup.get(normalize_label_text(m.group("code")))
+    return None
+
+
+_ADDITIVE_CODE = re.compile(r"^e\d")
+
+
+def _is_additive_class(term: TermId | None, vocabulary: Vocabulary) -> bool:
+    """A class name such as "acidity-regulator" or "colour": in the additives group, not an additive itself.
+    "Sugar 500" is a lost comma, not a class and a code."""
+    return term is not None and not _ADDITIVE_CODE.match(term) and "additives" in vocabulary.groups_of.get(term, [])
+
+
 # Where a list OFF left whole may be split: ",", ";", ". ", " & ", " and ".
 _LIST_SEPARATOR = re.compile(r"\s*(?:[,;]|\.\s+|\s&\s|\sand\s)\s*", re.IGNORECASE)
 _OPEN, _CLOSE = "([{", ")]}"
@@ -182,6 +212,8 @@ def resolve_entry(entry: OffEntry, vocabulary: Vocabulary, taxonomy: Taxonomy) -
             via = "taxonomy"
         elif (term := _by_parents(entry.off_id, vocabulary, taxonomy)) is not None:
             via = "parent"
+    if term is None and not entry.contains and (term := _by_qualified_text(entry.text, vocabulary)) is not None:
+        via = "synonym"
     return ResolvedEntry(text=entry.text, id=term, via=via, off_id=entry.off_id, contains=contains)
 
 
