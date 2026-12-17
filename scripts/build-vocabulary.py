@@ -152,7 +152,7 @@ seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix
 seeds | Seeds (unspecified) | seeds; mixed seeds; nuts seeds; nuts and seeds
 cereal-mix | Cereal mix | cereal; cereal products | en:cereal
 flour-mix | Flour mix | flour blend; multigrain flour | en:flour-blend
-quinoa | Quinoa | | en:quinoa
+quinoa | Quinoa | quinoa flakes; extruded quinoa flakes | en:quinoa
 cranberry | Cranberry | sliced cranberry; sweetened dried cranberry; dried cranberry | en:cranberry
 date-syrup | Date syrup |
 papaya | Papaya | papaya pulp; dehydrated papaya; dried papaya | en:papaya

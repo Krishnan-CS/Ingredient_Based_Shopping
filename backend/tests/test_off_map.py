@@ -86,3 +86,34 @@ def test_export_row(case: dict[str, Any]) -> None:
         return
     assert isinstance(result, MappedProduct)
     assert_subset(as_json(result), case["expected"])
+
+
+def _entries_of(tree: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    product = {"code": "123", "product_name": "Muesli", "ingredients": tree}
+    result = map_record(record_from_api(product), "2026-12-01")
+    assert isinstance(result, MappedProduct) and result.entries is not None
+    return [entry_json(e) for e in result.entries]
+
+
+def test_unsplit_list_is_split_at_top_level_commas() -> None:
+    tree = [
+        {"text": "Rolled Oats, Millet Flakes (Jowar, Ragi), Quinoa Flakes", "id": "en:rolled-oats-millet-flakes"},
+        {"text": "Sugar", "id": "en:sugar"},
+    ]
+    assert _entries_of(tree) == [
+        {"text": "Rolled Oats"},
+        {"text": "Millet Flakes (Jowar, Ragi)"},
+        {"text": "Quinoa Flakes"},
+        {"text": "Sugar", "offId": "en:sugar"},
+    ]
+
+
+def test_additive_code_list_is_split_and_decimal_scraps_dropped() -> None:
+    assert _entries_of([{"text": "412,466"}, {"text": "0,1"}]) == [{"text": "412"}, {"text": "466"}]
+
+
+def test_what_off_parsed_or_an_advisory_is_not_split() -> None:
+    parsed = {"text": "Seeds, mixed", "ingredients": [{"text": "Flax"}]}
+    advisory = {"text": "Rolled Oat Flakes allergen advice: may contain wheat, barley"}
+    got = _entries_of([parsed, advisory])
+    assert [e["text"] for e in got] == ["Seeds, mixed", "Rolled Oat Flakes allergen advice: may contain wheat, barley"]

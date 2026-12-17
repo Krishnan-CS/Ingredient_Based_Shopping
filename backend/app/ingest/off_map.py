@@ -342,6 +342,40 @@ def is_not_ingredient(text: str) -> bool:
     return normalize_label_text(text) in _NOT_INGREDIENTS
 
 
+_OPEN, _CLOSE = "([{", ")]}"
+# Advisory wording: a list that contains it is never split, so "may contain wheat, barley" cannot turn the
+# barley into an ingredient.
+_ADVISORY = re.compile(r"\b(?:may contain|contains?|allergens?|traces?)\b")
+
+
+def split_top_level_commas(text: str) -> list[str]:
+    """Split at commas outside brackets: "Rolled Oats, Rice Flakes (Jowar, Ragi)" → two parts."""
+    parts: list[str] = []
+    depth = 0
+    current: list[str] = []
+    for ch in text:
+        if ch in _OPEN:
+            depth += 1
+        elif ch in _CLOSE:
+            depth = max(0, depth - 1)
+        if ch == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+    parts.append("".join(current))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _unsplit_list(text: str, contains: list[OffEntry]) -> list[str] | None:
+    """The parts of a list OFF's parser left as one ingredient ("Rolled Oats, Rice Flakes, Quinoa Flakes" or
+    "412,466"), or None when the entry is not one. Only a leaf is split: OFF parsed what has sub-ingredients."""
+    if contains or "," not in text or _ADVISORY.search(normalize_label_text(text)):
+        return None
+    parts = split_top_level_commas(text)
+    return parts if len(parts) > 1 else None
+
+
 def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffEntry]:
     out: list[OffEntry] = []
     for node in tree:
@@ -358,6 +392,12 @@ def _entries(tree: Sequence[Mapping[str, Any]], dropped: list[str]) -> list[OffE
             # Not an ingredient: drop it, keeping anything OFF parsed beneath it.
             dropped.append(text)
             out.extend(contains)
+            continue
+        parts = _unsplit_list(text, contains)
+        if parts is not None:
+            # OFF's id for such an entry is the whole list ("en:rolled-oats-rice-flakes-quinoa-flakes"), so the
+            # parts carry none: each is resolved by its own text.
+            out.extend(_entries([{"text": p} for p in parts], dropped))
             continue
         out.append(OffEntry(text=text or str(off_id), off_id=off_id, contains=contains))
     return out

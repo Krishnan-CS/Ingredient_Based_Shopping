@@ -1833,7 +1833,10 @@
     {
       "id": "quinoa",
       "name": "Quinoa",
-      "synonyms": [],
+      "synonyms": [
+        "quinoa flakes",
+        "extruded quinoa flakes"
+      ],
       "offIds": [
         "en:quinoa"
       ]
