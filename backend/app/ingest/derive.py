@@ -188,6 +188,8 @@ def derive(
     ]
     # The names of known compounds are searched too: "Dark Chocolate Paste" still names chocolate.
     text_hits = matcher.hits(e.text for e in walk(entries or ()) if e.id is None)
+    # What those names mention keeps a diet "unknown": "Cheese Seasoning (Salt, Spices)" lists no milk, but names it.
+    named = matcher.hits(e.text for e in walk(entries or ()) if e.id is None and known(e))
     allergens, unmapped_a = map_tags(allergen_tags, vocabulary)
     # "May contain" is kept apart: never part of the composition.
     traces, unmapped_t = map_tags(trace_tags, vocabulary)
@@ -199,7 +201,7 @@ def derive(
         ),
         vocabulary,
     )
-    diet = diet_flags(composition, status, analysis_tags, origins, diet_marks)
+    diet = diet_flags(composition, status, analysis_tags, origins, diet_marks, named)
     drink = nutrition.get("basis") == "100ml"
     return Derived(
         label_status=status,
