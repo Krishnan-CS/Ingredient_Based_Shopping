@@ -8,8 +8,10 @@ export interface VocabularyInput {
     synonyms?: string[]
     offIds?: string[]
     offAllergenIds?: string[]
-    /** Additives only: diets this ingredient may rule out ("no" always, "maybe" depending on source). Used by the backend's diet rules. */
+    /** Diets this ingredient may rule out ("no" always, "maybe" depending on source): additives, and composite foods whose recipe varies. Used by the backend's diet rules. */
     dietOrigin?: Record<string, string | undefined>
+    /** A composite food (chocolate, noodles): its dietOrigin counts only when the label lists no parts. */
+    composite?: boolean
   }[]
   groups: {
     id: string

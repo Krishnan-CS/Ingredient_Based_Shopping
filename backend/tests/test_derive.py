@@ -149,3 +149,18 @@ def test_compound_with_an_unknown_part_stays_partial() -> None:
     assert [u["position"] for u in d.unrecognised] == [[0], [0, 1]]
     # An unknown name with nothing beneath it is not made known.
     assert run([OffEntry("Kokum", contains=[])]).label_status == "partial"
+
+
+def test_composite_food_without_parts_makes_the_diet_unknown() -> None:
+    # Quality Street: a label that says only "chocolate" may hide milk.
+    d = run([OffEntry("Chocolate"), OffEntry("Sugar")])
+    assert d.label_status == "complete"
+    assert d.diets["vegan"] == "unknown"
+    assert d.diets["vegetarian"] == "yes"
+
+
+def test_composite_food_with_listed_parts_is_decided_by_them() -> None:
+    plain = OffEntry("Dark Chocolate", contains=[OffEntry("Sugar"), OffEntry("Cocoa Solids")])
+    assert run([plain]).diets["vegan"] == "yes"
+    milky = OffEntry("Dark Chocolate", contains=[OffEntry("Sugar"), OffEntry("Milk Solids")])
+    assert run([milky]).diets["vegan"] == "no"

@@ -10,7 +10,7 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from app.domain.diet import Diet, DietValue, LabelStatus, additive_origins, diet_flags
+from app.domain.diet import Diet, DietValue, LabelStatus, diet_flags, origin_concerns
 from app.domain.normalize import normalize, normalize_label_text
 from app.domain.types import TermId, Vocabulary
 from app.ingest.resolve import ResolvedEntry, walk
@@ -191,8 +191,12 @@ def derive(
     allergens, unmapped_a = map_tags(allergen_tags, vocabulary)
     # "May contain" is kept apart: never part of the composition.
     traces, unmapped_t = map_tags(trace_tags, vocabulary)
-    origins = additive_origins(
-        ((e.id, " ".join([e.text, *(c.text for c in walk(e.contains))])) for e in resolved if e.id is not None),
+    origins = origin_concerns(
+        (
+            (e.id, " ".join([e.text, *(c.text for c in walk(e.contains))]), bool(e.contains))
+            for e in resolved
+            if e.id is not None
+        ),
         vocabulary,
     )
     diet = diet_flags(composition, status, analysis_tags, origins, diet_marks)

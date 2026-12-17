@@ -1,10 +1,13 @@
 """Generate src/data/vocabulary.json from a compact table.
 
 Edit the tables below, then run:  python3 scripts/build-vocabulary.py
-Each ingredient line is:  id | Display name | synonym; synonym; ... [| en:off-id; en:off-id; ...]
+Each ingredient line is:  id | Display name | synonym; synonym; ... [| en:off-id; ... [| diet=origin; ...]]
 Synonyms are matched after normalization (case, punctuation and percentages ignored).
-The optional last field lists Open Food Facts ingredient-taxonomy ids that mean this ingredient;
+The optional fourth field lists Open Food Facts ingredient-taxonomy ids that mean this ingredient;
 the catalog importer uses them when a label's text matches no synonym.
+The optional fifth field is the diet origin of a composite food whose recipe varies: "vegan=maybe" for
+chocolate, which may contain milk. It applies only when the label lists no parts ("Chocolate", not
+"Chocolate (sugar, cocoa solids)"), and makes the diet "unknown" ("maybe") or "no".
 OFF_ALLERGENS maps OFF allergen tags to our terms; OFF_STOP_LIST names broad OFF taxonomy parents
 that must never be used to resolve an ingredient (see the importer's parent walk).
 Every OFF id may map to one term only; the script refuses to write a vocabulary that breaks this.
@@ -90,7 +93,7 @@ honey | Honey | | en:honey
 brown-sugar | Brown sugar | | en:brown-sugar
 fructose | Fructose | fructose syrup | en:fructose; en:fructose-syrup
 maltitol | Maltitol |
-caramel | Caramel
+caramel | Caramel | | | vegan=maybe
 milk | Milk | toned milk; whole milk; fresh milk; double toned milk; skimmed milk; standardised milk; skim milk; pasteurized double toned milk; pasteurised toned milk; pasteurized toned milk | en:milk; en:whole-milk; en:double-toned-milk; en:skimmed-milk
 milk-solids | Milk solids | milk powder; skimmed milk powder; whole milk powder; dairy solids; milk solid; skim milk powder; dairy whitener | en:milk-powder; en:milk-solids; en:skimmed-milk-powder; en:whole-milk-powder
 whey | Whey | whey powder; whey solids; whey protein isolate; whey protein; lactose rich deproteinized whey permeate powder; whey protein blend; whey permeate | en:whey; en:whey-powder; en:whey-protein; en:whey-protein-isolate; en:whey-protein-blend
@@ -99,7 +102,7 @@ cheese | Cheese | cheese powder | en:cheese; en:cheese-powder
 cream | Cream | | en:cream
 egg | Egg | eggs; egg yolk; egg powder; egg white; egg albumen; dried egg; whole egg powder | en:egg; en:egg-powder; en:egg-white; en:egg-yolk
 cocoa-solids | Cocoa solids | cocoa powder; cocoa; cocoa mass; cocoa liquor | en:cocoa; en:cocoa-powder; en:cocoa-solids
-chocolate | Chocolate | compound chocolate; choco covering; choco cream; dark chocolate | en:chocolate; en:dark-chocolate
+chocolate | Chocolate | compound chocolate; choco covering; choco cream; dark chocolate | en:chocolate; en:dark-chocolate | vegan=maybe
 white-chocolate | White chocolate | white compound; white compound chocolate; white chocolate chips | en:white-chocolate
 milk-chocolate | Milk chocolate | milk chocolate; milk chocolate coating | en:milk-chocolate; en:milk-chocolate-coating
 water | Water | potable water; ro purified water; purified water; drinking water; ro water | en:water; en:ro-purified-water
@@ -124,7 +127,7 @@ vinegar | Vinegar | natural vinegar; synthetic vinegar | en:vinegar
 soy-sauce | Soy sauce | soybean sauce; soya sauce; soya sauce powder; soy sauce powder | en:soy-sauce
 soy | Soy | soya; soybean; soya flour; soy flour; soya protein; soy protein; soya flakes; defatted soya; soy protein isolate; soya protein isolate; soyabean; soya bean; texturized soy protein; soy nuggets; soyabeans; soya chunks | en:soy-protein; en:soy-protein-isolate; en:soya; en:soya-flour; en:soybean
 soy-lecithin | Soy lecithin | soya lecithin | en:soya-lecithin
-protein-isolate | Protein isolate (unspecified) | protein isolate
+protein-isolate | Protein isolate (unspecified) | protein isolate | | vegan=maybe
 dietary-fibre | Dietary fibre | inulin; oat fibre; fibre; dietary fiber; oligofructose; fructooligosaccharides; fructo oligosaccharides | en:inulin; en:oat-fibre; en:fiber; en:oligofructose; en:fructooligosaccharide
 vitamins | Vitamins | vitamin; vitamins and minerals; vitamin premix; vitamins mineral; vitamins minerals; fortified with vitamin a d; vitamin a d; vitamin b2; vitamin b3; riboflavin; niacinamide; niacin; tocopheryl acetate | en:vitamins; en:niacinamide; en:tocopheryl-acetate
 minerals | Minerals | mineral; mineral premix; potassium iodide | en:minerals; en:potassium-iodide
@@ -148,8 +151,8 @@ vanilla | Vanilla | | en:vanilla
 coconut | Coconut | desiccated coconut; coconut powder | en:coconut; en:desiccated-coconut
 nuts | Nuts (unspecified) | mixed nuts; nut; nuts | en:nut; en:tree-nut
 
-noodles | Noodles | instant noodles; noodls; noodle | en:noodle
-seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix; sprinkler mix; sprinkler mix topping; instant noodle powder; topping
+noodles | Noodles | instant noodles; noodls; noodle | en:noodle | vegetarian=maybe
+seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix; sprinkler mix; sprinkler mix topping; instant noodle powder; topping | | vegan=maybe
 seeds | Seeds (unspecified) | seeds; mixed seeds; nuts seeds; nuts and seeds
 cereal-mix | Cereal mix | cereal; cereal products | en:cereal
 flour-mix | Flour mix | flour blend; multigrain flour | en:flour-blend
@@ -314,6 +317,13 @@ def parse_ingredients(text):
         item = {"id": parts[0], "name": parts[1], "synonyms": _list(parts[2]) if len(parts) > 2 else []}
         if len(parts) > 3 and _list(parts[3]):
             item["offIds"] = _list(parts[3])
+        if len(parts) > 4 and _list(parts[4]):
+            origin = dict(pair.split("=", 1) for pair in _list(parts[4]))
+            for diet, value in origin.items():
+                if diet not in ("vegetarian", "vegan") or value not in ("no", "maybe"):
+                    raise SystemExit(f'{parts[0]}: diet origin "{diet}={value}" is not vegetarian|vegan=no|maybe')
+            item["dietOrigin"] = origin
+            item["composite"] = True
         out.append(item)
     return out
 

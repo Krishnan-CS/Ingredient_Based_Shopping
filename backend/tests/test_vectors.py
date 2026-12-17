@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from app.domain.catalog import validate_catalog
-from app.domain.diet import additive_origins, diet_flags
+from app.domain.diet import diet_flags, origin_concerns
 from app.domain.match import composition_of, matches
 from app.domain.normalize import normalize, normalize_label_text
 from app.domain.types import IngredientEntry
@@ -121,7 +121,7 @@ def test_diet_flags(case: dict[str, Any]) -> None:
         term = resolve_ingredient(REAL_VOCABULARY, name)
         assert term is not None, f"{name!r} does not resolve in src/data/vocabulary.json"
         entries.append(IngredientEntry(text=text, id=term))
-    origins = additive_origins(((e.id, e.text) for e in entries if e.id is not None), REAL_VOCABULARY)
+    origins = origin_concerns(((e.id, e.text, False) for e in entries if e.id is not None), REAL_VOCABULARY)
     result = diet_flags(
         composition_of(entries, REAL_VOCABULARY), case["status"], case.get("off", []), origins, case.get("marks", [])
     )

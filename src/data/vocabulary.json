@@ -898,7 +898,11 @@
     {
       "id": "caramel",
       "name": "Caramel",
-      "synonyms": []
+      "synonyms": [],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "composite": true
     },
     {
       "id": "milk",
@@ -1040,7 +1044,11 @@
       "offIds": [
         "en:chocolate",
         "en:dark-chocolate"
-      ]
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "composite": true
     },
     {
       "id": "white-chocolate",
@@ -1440,7 +1448,11 @@
       "name": "Protein isolate (unspecified)",
       "synonyms": [
         "protein isolate"
-      ]
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "composite": true
     },
     {
       "id": "dietary-fibre",
@@ -1797,7 +1809,11 @@
       ],
       "offIds": [
         "en:noodle"
-      ]
+      ],
+      "dietOrigin": {
+        "vegetarian": "maybe"
+      },
+      "composite": true
     },
     {
       "id": "seasoning",
@@ -1811,7 +1827,11 @@
         "sprinkler mix topping",
         "instant noodle powder",
         "topping"
-      ]
+      ],
+      "dietOrigin": {
+        "vegan": "maybe"
+      },
+      "composite": true
     },
     {
       "id": "seeds",

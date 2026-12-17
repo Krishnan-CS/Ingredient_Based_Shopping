@@ -23,7 +23,11 @@ class Term:
     off_allergen_ids: tuple[str, ...] = ()
     """Open Food Facts allergen tags that mean this term (e.g. "en:milk")."""
     diet_origin: Mapping[str, str] = field(default_factory=dict)
-    """Additives only: diets ("vegetarian", "vegan") this ingredient may rule out, as "no" (always) or "maybe"."""
+    """Diets ("vegetarian", "vegan") this ingredient may rule out, as "no" (always) or "maybe". Set for additives
+    and for composite foods whose recipe varies."""
+    composite: bool = False
+    """A composite food (chocolate, noodles): its diet origin counts only when the label lists no parts, and a
+    plant word in its name does not clear it ("vegetable seasoning" may still contain milk)."""
 
 
 @dataclass
