@@ -836,6 +836,26 @@
     "en:open-pet-food-facts": {
       "category": "Non-food",
       "priority": 100
+    },
+    "en:suncare": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:sunscreen": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:in-sun-protections": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:soap": {
+      "category": "Non-food",
+      "priority": 100
+    },
+    "en:Soap": {
+      "category": "Non-food",
+      "priority": 100
     }
   }
 }

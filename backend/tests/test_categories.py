@@ -44,7 +44,10 @@ def test_a_non_food_tag_wins_over_any_food_tag() -> None:
 def test_cosmetic_ingredient_lists() -> None:
     assert looks_like_cosmetic(["Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Parfum"])
     assert looks_like_cosmetic(["Calcium carbonate, Sorbitol, Sodium monofluorophosphate"])
-    assert looks_like_cosmetic(["Aqua, Glycerin, Dimethicone"])  # two weaker markers
+    assert looks_like_cosmetic(["Aqua, Glycerin, Parfum"])  # two weaker markers
     # "Aqua" alone is a sauce's water; parabens are permitted food preservatives.
     assert not looks_like_cosmetic(["Aqua, Red chilli, Salt, Acetic acid"])
     assert not looks_like_cosmetic(["Sugar, Liquid glucose, Methylparaben, Propylparaben"])
+    # Food additives that cosmetics share: fluoridated salt, E900 in frying oil, E385 in a sauce.
+    assert not looks_like_cosmetic(["Salt, Potassium iodate, Sodium fluoride"])
+    assert not looks_like_cosmetic(["Aqua, Tomato, Sugar, Dimethicone, Disodium EDTA"])

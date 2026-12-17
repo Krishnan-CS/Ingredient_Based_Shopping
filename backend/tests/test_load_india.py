@@ -262,3 +262,27 @@ def test_non_food_products_are_loaded_but_not_searched_or_counted(clean_db: Engi
     assert "off-8900000000001" in found
     assert summary["nonFood"] == 2
     assert summary["labelStatus"] == {"complete": 1, "partial": 3, "missing": 1}  # as without them
+
+
+def test_shelf_and_term_counts_leave_non_food_out(clean_db: Engine, api_db: Engine, tmp_path: Path) -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    soap = product_row(
+        "8900000000012",
+        "Butter Cookie Soap",
+        [e("Coconut Oil"), e("Parfum")],
+        categories_tags=["en:biscuits", "en:soaps"],
+    )
+    load_build(clean_db, build_from(tmp_path, "2026-12-01", [*rows_v1(), soap]))
+    with clean_db.connect() as conn:
+        soap_row = conn.execute(
+            text("SELECT category, shelves FROM catalog.product WHERE id = 'off-8900000000012'")
+        ).one()
+        coconut = conn.execute(text("SELECT products FROM catalog.term_count WHERE term_id = 'coconut-oil'")).all()
+    assert soap_row.category == "Non-food" and "biscuits-cookies" in soap_row.shelves
+    assert coconut == []  # only the soap has coconut oil
+    with TestClient(create_app(api_db), raise_server_exceptions=False) as client:
+        shelves = {s["id"]: s for s in client.get("/api/v1/shelves").json()["shelves"]}
+    assert shelves["biscuits-cookies"]["products"] == 2  # as without the soap

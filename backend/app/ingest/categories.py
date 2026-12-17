@@ -29,14 +29,15 @@ def load_category_map(path: Path = CATEGORY_MAP_PATH) -> dict[str, CategoryRule]
 
 
 # Cosmetic (INCI) ingredient names. One of these marks a cosmetic or toothpaste on its own; the others ("aqua",
-# "parfum"...) only in pairs, since a sauce may list "aqua" for water. Parabens are left out: India allows them
-# as food preservatives.
+# "parfum"...) only in pairs, since a sauce may list "aqua" for water. Names that foods also carry are left out:
+# parabens (food preservatives in India), sodium fluoride (fluoridated salt), dimethicone (E900, in frying oils)
+# and disodium EDTA (E385, in sauces).
 _INCI_STRONG = re.compile(
-    r"\b(?:phenoxyethanol|sodium laur(?:yl|eth) sul(?:f|ph)ate|cocamidopropyl betaine|sodium fluoride"
+    r"\b(?:phenoxyethanol|sodium laur(?:yl|eth) sul(?:f|ph)ate|cocamidopropyl betaine"
     r"|sodium monofluorophosphate|paraffinum liquidum)\b"
 )
 _INCI_WEAK = re.compile(
-    r"\b(?:aqua|parfum|dimethicone|cetearyl alcohol|disodium edta|carbomer|glyceryl stearate|cetyl alcohol"
+    r"\b(?:aqua|parfum|cetearyl alcohol|carbomer|glyceryl stearate|cetyl alcohol"
     r"|triethanolamine)\b"
 )
 
