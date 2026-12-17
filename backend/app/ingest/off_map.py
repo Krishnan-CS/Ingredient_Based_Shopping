@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from app.domain.normalize import normalize_label_text
-from app.ingest.categories import OTHER, CategoryRule, map_category
+from app.ingest.categories import NON_FOOD, OTHER, CategoryRule, looks_like_cosmetic, map_category
 
 OFF_PRODUCT_URL = "https://world.openfoodfacts.org/product/{code}"
 DRINK_CATEGORY = "Beverages"
@@ -529,6 +529,8 @@ def map_record(
         return Skipped(r.code, "no-name")
     brand = clean_text((r.brands or "").split(",")[0]) or None
     category = map_category(r.categories, category_rules) if category_rules is not None else OTHER
+    if looks_like_cosmetic(r.texts.values()):
+        category = NON_FOOD
     quantity = parse_quantity(r)
     drink = (quantity is not None and quantity[1] == "ml") or category == DRINK_CATEGORY
     dropped: list[str] = []

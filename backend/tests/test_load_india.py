@@ -241,3 +241,24 @@ def test_orphan_overrides_and_off_disagreements_are_reported(tmp_path: Path) -> 
     summary = summarise(build_snapshot(directory, VOCABULARY, VOCAB_JSON, overrides_dir=overrides))
     assert summary["orphanOverrides"] == ["8999999999999"]
     assert summary["dietDisagreements"] == {"products": 1, "gtins": ["8900000000007"]}
+
+
+def test_non_food_products_are_loaded_but_not_searched_or_counted(clean_db: Engine, tmp_path: Path) -> None:
+    from app.api.catalog import Filters, search
+
+    rows = [
+        *rows_v1(),
+        product_row("8900000000010", "Herbal Shampoo", [e("Aqua"), e("Sodium Laureth Sulfate")]),
+        product_row("8900000000011", "Hair Oil", [e("Coconut Oil")], categories_tags=["en:hair-oil"]),
+    ]
+    build = build_from(tmp_path, "2026-12-01", rows)
+    summary = summarise(build)
+    load_build(clean_db, build)
+    with clean_db.connect() as conn:
+        categories = dict(conn.execute(text("SELECT id, category FROM catalog.product")).all())
+        found = {p.id for p in search(conn, Filters(), 100, 0, None).items}
+    assert categories["off-8900000000010"] == categories["off-8900000000011"] == "Non-food"
+    assert "off-8900000000010" not in found and "off-8900000000011" not in found
+    assert "off-8900000000001" in found
+    assert summary["nonFood"] == 2
+    assert summary["labelStatus"] == {"complete": 1, "partial": 3, "missing": 1}  # as without them

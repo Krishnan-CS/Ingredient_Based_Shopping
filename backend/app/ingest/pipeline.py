@@ -22,7 +22,7 @@ from app.domain.catalog import Product, validate_catalog
 from app.domain.shelves import assign_shelves, load_shelves
 from app.domain.types import CatalogError, IngredientEntry, Vocabulary
 from app.domain.vocabulary import build_vocabulary
-from app.ingest.categories import load_category_map
+from app.ingest.categories import NON_FOOD, load_category_map
 from app.ingest.derive import Derived, TextMatcher, derive
 from app.ingest.off_export import TAXONOMY_FILE, raw_dir
 from app.ingest.off_map import MappedProduct, Skipped, map_record, nutrition_complete, record_from_row
@@ -257,14 +257,16 @@ def build_snapshot(
 
 
 def summarise(build: Build, top: int | None = None) -> dict[str, Any]:
-    statuses = Counter(r.derived.label_status for r in build.records)
-    entries = [e for r in build.records for e in walk(r.entries or ())]
+    # Non-food products are loaded but left out of every coverage figure: they are not what the vocabulary is for.
+    records = [r for r in build.records if r.category != NON_FOOD]
+    statuses = Counter(r.derived.label_status for r in records)
+    entries = [e for r in records for e in walk(r.entries or ())]
     recognised = sum(1 for e in entries if e.id is not None)
     texts: dict[str, Counter[str]] = {}
     text_products: Counter[str] = Counter()
     off_ids: Counter[str] = Counter()
     allergen_tags: Counter[str] = Counter()
-    for r in build.records:
+    for r in records:
         seen_text: set[str] = set()
         seen_ids: set[str] = set()
         for u in r.derived.unrecognised:
@@ -286,17 +288,18 @@ def summarise(build: Build, top: int | None = None) -> dict[str, Any]:
         {"text": texts[row["key"]].most_common(1)[0][0], "products": row["products"]}
         for row in ranked(text_products, "key")
     ]
-    disagreements = sorted(r.gtin or r.id for r in build.records if r.derived.diet_disagreements)
-    on_shelf = Counter(s for r in build.records for s in r.shelves)
-    complete_on_shelf = Counter(s for r in build.records if r.derived.label_status == "complete" for s in r.shelves)
+    disagreements = sorted(r.gtin or r.id for r in records if r.derived.diet_disagreements)
+    on_shelf = Counter(s for r in records for s in r.shelves)
+    complete_on_shelf = Counter(s for r in records if r.derived.label_status == "complete" for s in r.shelves)
     return {
         "source": build.source,
         "snapshot": build.snapshot,
         "extract": build.extract_counts,
         "skipped": dict(sorted(build.skipped.items())),
         "loaded": len(build.records),
+        "nonFood": len(build.records) - len(records),
         "labelStatus": {s: statuses.get(s, 0) for s in ("complete", "partial", "missing")},
-        "nutritionComplete": sum(1 for r in build.records if r.nutrition_complete),
+        "nutritionComplete": sum(1 for r in records if r.nutrition_complete),
         "ingredientEntries": len(entries),
         "droppedFragments": build.dropped_fragments,
         "recognisedEntries": recognised,
@@ -307,7 +310,7 @@ def summarise(build: Build, top: int | None = None) -> dict[str, Any]:
         "orphanOverrides": build.orphan_overrides,
         "dietDisagreements": {"products": len(disagreements), "gtins": disagreements[:top]},
         "shelves": {s.id: {"products": on_shelf[s.id], "complete": complete_on_shelf[s.id]} for s in load_shelves()},
-        "dietMarks": dict(sorted(Counter(m for r in build.records for m in r.diet_marks).items())),
+        "dietMarks": dict(sorted(Counter(m for r in records for m in r.diet_marks).items())),
         "unrecognisedTexts": unrecognised_texts,
         "unmappedOffIds": ranked(off_ids, "offId"),
         "unmappedAllergenTags": ranked(allergen_tags, "tag"),

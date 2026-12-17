@@ -46,6 +46,16 @@ Ingestion SHALL map each product's source categories to one of the app's categor
 - **WHEN** a product is tagged both "snacks" and "biscuits", and both are mapped
 - **THEN** its category is the one mapped from "biscuits"
 
+Products that are not food for people (cosmetics, toiletries, household goods, tobacco, pet food) SHALL get the category "Non-food", whatever food categories they also carry. A product SHALL also be "Non-food" when its ingredient list is a cosmetic's: it names an ingredient used only in cosmetics or toothpaste (such as phenoxyethanol or sodium lauryl sulfate), or two weaker cosmetic names together (such as "aqua" and "parfum").
+
+#### Scenario: Shampoo tagged as food
+- **WHEN** a product is tagged both "shampoos" and "plant-based foods"
+- **THEN** its category is "Non-food"
+
+#### Scenario: Water in a sauce
+- **WHEN** a chilli sauce lists "Aqua" for water and no other cosmetic ingredient
+- **THEN** its category comes from its tags as usual
+
 ### Requirement: Curated overrides survive refreshes
 Hand-made corrections (to names, ingredient text, explicit ingredient ids, or categories) SHALL be kept in files keyed by barcode, and SHALL be applied over the source data on every load. A refresh SHALL NOT discard a correction. A correction whose barcode is no longer in the extract SHALL be reported, not applied.
 
@@ -69,7 +79,7 @@ Loading the same snapshot twice SHALL give the same catalog. A load from a newer
 - **THEN** the previously loaded catalog is still served unchanged
 
 ### Requirement: Ingredient coverage report
-Ingestion SHALL produce a coverage report that lists every unrecognised ingredient text and unmapped taxonomy identifier, with how many products use each, sorted by that count. The report SHALL also give the share of ingredient entries recognised and the number of products in each label status.
+Ingestion SHALL produce a coverage report that lists every unrecognised ingredient text and unmapped taxonomy identifier, with how many products use each, sorted by that count. The report SHALL also give the share of ingredient entries recognised and the number of products in each label status. "Non-food" products SHALL be left out of these figures and counted separately.
 
 #### Scenario: Most common gaps first
 - **WHEN** "INS 471" is unrecognised in 900 products and "kokum" in 12

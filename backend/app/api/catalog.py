@@ -27,6 +27,8 @@ DEFAULT_LIMIT = 50
 MAX_LIMIT = 100
 UNKNOWN_BRAND = "Unknown brand"
 OTHER_CATEGORY = "Other"
+NON_FOOD_CATEGORY = "Non-food"
+"""Cosmetics, household goods and the like (app.ingest.categories.NON_FOOD): never listed by a search."""
 
 
 def _split(value: str | None) -> list[str]:
@@ -180,7 +182,7 @@ def _base_clause(f: Filters) -> list[ColumnElement[bool]]:
     """ingredient-search, "Include and exclude filtering": containment is judged on recognised ingredients
     only; a missing label never passes a filter; an excluded name in unrecognised text fails the product."""
     p = t.product.c
-    where: list[ColumnElement[bool]] = []
+    where: list[ColumnElement[bool]] = [p.category.is_distinct_from(NON_FOOD_CATEGORY)]
     if f.include or f.exclude:
         where.append(p.label_status != "missing")
     if f.include:
