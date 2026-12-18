@@ -191,3 +191,5 @@ def test_a_flavour_name_under_a_flavouring_is_known() -> None:
     assert run([OffEntry("Spices", contains=[OffEntry("Cola")])]).label_status == "partial"
     assert run([OffEntry("Flavours", contains=[OffEntry("Levulose")])]).label_status == "partial"
     assert run([OffEntry("Flavours", contains=[OffEntry("Kesar Badam")])]).label_status == "partial"
+    # A sweet usually made with milk keeps the label partial too.
+    assert run([OffEntry("Flavours", contains=[OffEntry("Kulfi")])]).label_status == "partial"

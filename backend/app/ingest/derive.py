@@ -146,15 +146,15 @@ def _positions(
 FLAVOURING: TermId = "flavouring"
 # Names of a taste under a flavouring entry: "Flavours (Cola)", "Artificial (Butterscotch) Flavouring Substances".
 # They say what it tastes of, not what is in it. Only this list counts: a name with an animal or allergen word
-# ("chicken", "almond", "milk", "kesar badam") stays unrecognised, and so does a substance OFF nested under
-# flavours ("levulose", "brahmi"). The qualifiers are pieces of "Natural and Nature Identical Flavouring".
+# ("chicken", "almond", "milk", "kesar badam") stays unrecognised, and so does a dish or sweet usually made with
+# milk, egg, nuts or wheat ("kulfi", "custard", "butterscotch", "cookie", "kesar pista"): its name is all that keeps
+# the diet unknown. So does a substance OFF nested under flavours ("levulose", "brahmi"). The qualifiers are
+# pieces of "Natural and Nature Identical Flavouring".
 FLAVOUR_NAMES = frozenset(
     normalize_label_text(n)
     for n in (
-        "cola", "rose", "kulfi", "butterscotch", "butter scotch", "tutti frutti", "cappuccino", "khus", "paan",
-        "red velvet", "waffle cone", "cookie", "custard", "tiramisu", "brownie", "tandoori", "peppermint",
-        "creamy vanilla", "mix fruit", "mixfruit", "lemon lime", "cream caramel", "kesar elaichi", "kesar pista",
-        "identical", "natural identical", "natural and nature", "nature identical and natural",
+        "cola", "rose", "tutti frutti", "khus", "paan", "peppermint", "mix fruit", "mixfruit", "lemon lime",
+        "kesar elaichi", "identical", "natural identical", "natural and nature", "nature identical and natural",
     )
 )  # fmt: skip
 

@@ -121,7 +121,8 @@ where it is missing or wrong:
   match an exclusion of the oil itself or its group.
 - **Flavour names:** a flavour's name under a flavouring ("Flavours (Cola)", "(Butterscotch)") counts as known
   when it is on the list in `FLAVOUR_NAMES` (`backend/app/ingest/derive.py`). Names with an animal or allergen
-  word ("chicken", "almond", "kesar badam") are left off, so they keep the label partial and still give text hits.
+  word ("chicken", "almond", "kesar badam"), or of a sweet usually made with milk, egg, nuts or wheat ("kulfi",
+  "butterscotch", "cookie"), are left off, so they keep the label partial and still give text hits.
 
 ### Diet marks on the pack
 
