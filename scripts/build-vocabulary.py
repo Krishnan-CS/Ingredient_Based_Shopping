@@ -257,7 +257,7 @@ pistachios | Pistachios | pistachio; pista | en:pistachio-nuts
 sunflower-seeds | Sunflower seeds | sunflower seed | en:sunflower-seed
 saffron | Saffron | kesar | en:saffron
 paprika | Paprika | paprika powder | en:paprika
-capsicum-extract | Capsicum extract | | en:capsicum-extract
+capsicum-extract | Capsicum extract | | en:capsicum-extract | as=e160c
 makhana | Makhana | fox nuts; fox nut; lotus seeds; phool makhana; popped lotus seeds; popped lotus seed | en:makhana
 pea-protein | Pea protein | pea protein isolate | en:pea-protein
 walnuts | Walnuts | walnut; walnut kernels; akhrot | en:walnut; en:walnut-kernel

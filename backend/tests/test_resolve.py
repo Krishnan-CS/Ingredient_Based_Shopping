@@ -159,5 +159,7 @@ def test_specific_terms_win_over_broad_parents() -> None:
         taxonomy,
     )
     assert [e.id for e in got] == ["black-cardamom", "capsicum-extract"]
+    # Named for what it is, but still counted as the colour E160c (with its groups) to keep filters cautious.
+    assert {"e160c", "natural-colours", "additives"} <= set(REAL_VOCABULARY.groups_of["capsicum-extract"])
     words = [OffEntry(t) for t in ("Rice Bran", "Seasoning Oil", "Dextrin", "Topping")]
     assert [e.id for e in resolve_entries(words, REAL_VOCABULARY, {})] == ["rice-bran", "vegetable-oil", "e1400", None]
