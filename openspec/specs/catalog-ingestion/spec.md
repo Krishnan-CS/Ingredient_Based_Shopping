@@ -29,7 +29,7 @@ Each ingestion run SHALL keep the India extract as an unmodified, dated snapshot
 - **THEN** the load succeeds and gives the same catalog as the original run
 
 ### Requirement: Field mapping
-Ingestion SHALL map each product's barcode, name, brand, quantity, ingredient list (with sub-ingredients and the source's ingredient taxonomy identifiers), nutrition per 100 g or 100 ml, allergens, traces, NOVA group, categories and popularity into the product record. Sodium SHALL be converted to milligrams. Values that are absent SHALL stay unknown. English text SHALL be preferred, falling back to the product's main language.
+Ingestion SHALL map each product's barcode, name, brand, quantity, ingredient list (with sub-ingredients and the source's ingredient taxonomy identifiers), nutrition per 100 g or 100 ml, allergens, traces, NOVA group, categories and popularity into the product record. Sodium SHALL be converted to milligrams. Values that are absent SHALL stay unknown. English text SHALL be preferred, falling back to the product's main language. A product with no name SHALL take its generic name ("Roasted Bengal gram") instead, and only one with neither SHALL be skipped.
 
 #### Scenario: Sodium unit
 - **WHEN** the export gives sodium as 0.4 g per 100 g

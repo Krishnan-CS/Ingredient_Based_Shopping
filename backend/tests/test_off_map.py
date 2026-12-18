@@ -214,3 +214,20 @@ def test_an_advisory_inside_an_ingredients_own_list_does_not_drop_what_follows()
     chips = {"text": "Choco Chips", "ingredients": [{"text": "Sugar"}, {"text": "May contain traces of nuts"}]}
     tree = [chips, {"text": "Milk Solids"}, {"text": "Wheat"}]
     assert [e["text"] for e in _entries_of(tree)] == ["Choco Chips", "Milk Solids", "Wheat"]
+
+
+def test_a_product_with_no_name_falls_back_to_its_generic_name() -> None:
+    row = {
+        "code": "00034872",
+        "lang": "en",
+        "product_name": [],
+        "generic_name": [{"lang": "en", "text": "Roasted chana"}],
+    }
+    result = map_record(record_from_row(row), "2026-12-01")
+    assert isinstance(result, MappedProduct) and result.name == "Roasted chana"
+    # A product name, when there is one, wins.
+    named = {**row, "product_name": [{"lang": "main", "text": "Chana Jor"}]}
+    assert (r := map_record(record_from_row(named), "2026-12-01")) and isinstance(r, MappedProduct)
+    assert r.name == "Chana Jor"
+    # Neither: still skipped.
+    assert isinstance(map_record(record_from_row({**row, "generic_name": None}), "2026-12-01"), Skipped)

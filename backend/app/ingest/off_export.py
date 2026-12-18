@@ -46,6 +46,7 @@ COLUMNS = (
     "code",
     "lang",
     "product_name",
+    "generic_name",
     "brands",
     "quantity",
     "product_quantity",
