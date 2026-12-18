@@ -621,6 +621,11 @@ export interface components {
         };
         /** VocabularyIngredient */
         VocabularyIngredient: {
+            /**
+             * Countsas
+             * @default []
+             */
+            countsAs: string[];
             /** Id */
             id: string;
             /** Name */

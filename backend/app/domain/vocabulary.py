@@ -37,6 +37,7 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
                 off_allergen_ids=tuple(i.get("offAllergenIds") or ()),
                 diet_origin=dict(i.get("dietOrigin") or {}),
                 hand_written=bool(i.get("handWritten")),
+                counts_as=tuple(i.get("countsAs") or ()),
             )
         )
     for g in data.get("groups", []):
@@ -81,6 +82,16 @@ def build_vocabulary(data: Mapping[str, Any]) -> tuple[Vocabulary, list[CatalogE
                 errors.append(CatalogError(f'Group "{term.id}" lists "{m}", which is not a known ingredient'))
                 continue
             groups_of.setdefault(m, []).append(term.id)
+
+    # "Hydrogenated palm oil" counts as palm oil too, with palm oil's groups: one label entry, both terms.
+    for term in terms.values():
+        for other in term.counts_as:
+            target = terms.get(other)
+            if target is None or target.kind != "ingredient":
+                errors.append(CatalogError(f'"{term.id}" counts as "{other}", which is not a known ingredient'))
+                continue
+            own = groups_of.setdefault(term.id, [])
+            own.extend(t for t in (other, *groups_of.get(other, ())) if t not in own)
 
     # Every OFF taxonomy id and allergen tag must point to exactly one term.
     off_lookup: dict[str, TermId] = {}

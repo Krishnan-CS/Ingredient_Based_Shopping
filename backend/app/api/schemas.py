@@ -167,6 +167,8 @@ class VocabularyIngredient(Model):
     id: str
     name: str
     synonyms: list[str]
+    counts_as: list[str] = []
+    """Plainer ingredients this one also counts as, with their groups: "Hydrogenated palm oil" is palm oil too."""
 
 
 class VocabularyGroup(Model):

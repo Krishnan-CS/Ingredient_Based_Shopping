@@ -8,6 +8,8 @@ export interface OffProduct {
   code: string
   product_name?: string
   product_name_en?: string
+  generic_name?: string
+  generic_name_en?: string
   brands?: string
   quantity?: string
   product_quantity?: number | string
@@ -38,6 +40,8 @@ export const OFF_PRODUCT_FIELDS = [
   'code',
   'product_name',
   'product_name_en',
+  'generic_name',
+  'generic_name_en',
   'brands',
   'quantity',
   'product_quantity',
@@ -356,7 +360,9 @@ export function mapNutrition(p: OffProduct, basis: Nutrition['basis']): { nutrit
 // ---------------------------------------------------------------------------
 
 export function mapOffProduct(p: OffProduct, category: string, fetchedAt: string): MapResult {
-  const name = cleanText(p.product_name_en || p.product_name || '')
+  // A product with no name falls back to its generic name ("Roasted chana"), as the backend importer does.
+  const name =
+    cleanText(p.product_name_en || p.product_name || '') || cleanText(p.generic_name_en || p.generic_name || '')
   const brand = cleanText((p.brands ?? '').split(',')[0] ?? '')
   const ingredientsText = p.ingredients_text_en || p.ingredients_text || ''
   if (!name) return { ok: false, reason: 'no product name' }

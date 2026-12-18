@@ -67,6 +67,8 @@ class OffRecord:
     categories: list[str] = field(default_factory=list)
     nova_group: int | None = None
     popularity: int | None = None
+    generic_names: dict[str, str] = field(default_factory=dict)
+    """Language code (or "main") → generic name ("Roasted Bengal gram"): the name when the product has none."""
 
 
 @dataclass
@@ -147,6 +149,7 @@ def record_from_row(row: Mapping[str, Any]) -> OffRecord:
         categories=list(row.get("categories_tags") or ()),
         nova_group=nova if nova in (1, 2, 3, 4) else None,
         popularity=_int(row.get("unique_scans_n")),
+        generic_names=_lang_texts(row.get("generic_name")),
     )
 
 
@@ -190,6 +193,7 @@ def record_from_api(product: Mapping[str, Any]) -> OffRecord:
         categories=list(product.get("categories_tags") or ()),
         nova_group=nova if nova in (1, 2, 3, 4) else None,
         popularity=_int(product.get("unique_scans_n")),
+        generic_names=_suffixed(product, "generic_name"),
     )
 
 
@@ -539,8 +543,12 @@ def diet_marks(labels: Iterable[str]) -> list[str]:
 def map_record(
     r: OffRecord, fetched_at: str, category_rules: Mapping[str, CategoryRule] | None = None
 ) -> MappedProduct | Skipped:
-    picked = pick_language(r.names, r.lang)
-    name = clean_text(picked[1]) if picked else ""
+    # A product with no name falls back to its generic name ("Roasted chana") rather than being skipped.
+    name = ""
+    for values in (r.names, r.generic_names):
+        picked = pick_language(values, r.lang)
+        if name := clean_text(picked[1]) if picked else "":
+            break
     if not name:
         return Skipped(r.code, "no-name")
     brand = clean_text((r.brands or "").split(",")[0]) or None

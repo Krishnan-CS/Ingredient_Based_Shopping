@@ -261,6 +261,7 @@ def _replace_vocabulary(conn: Connection, vocabulary: Vocabulary) -> None:
                 "synonyms": list(term.synonyms),
                 "rationale": term.rationale,
                 "position": i,
+                "counts_as": list(term.counts_as),
             }
             for i, term in enumerate(terms)
         ],

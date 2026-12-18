@@ -78,6 +78,10 @@ The vocabulary SHALL support named ingredient groups (for example "Added sugars"
 - **WHEN** a product contains "jaggery" and the group "Added sugars" includes jaggery
 - **THEN** the product is treated as containing "Added sugars"
 
+#### Scenario: An ingredient that also counts as a plainer one
+- **WHEN** a label lists "Hydrogenated palm oil", an ingredient in "Hydrogenated fats" that counts as palm oil
+- **THEN** the product is treated as containing hydrogenated palm oil, palm oil, "Palm oil and derivatives" and "Hydrogenated fats", so excluding any of them filters it out
+
 ### Requirement: Nutrition facts
 Each product SHALL have nutrition facts for a stated reference amount (per 100 g or per 100 ml). The facts SHALL cover energy (kcal), protein (g), carbohydrate (g), total sugars (g), total fat (g), saturated fat (g), and sodium (mg), and MAY include added sugars (g), trans fat (g), dietary fibre (g), and cholesterol (mg). Any nutrient missing from the source SHALL be recorded as unknown, not zero. A product SHALL be marked as having complete nutrition only when all seven core nutrients are known.
 
@@ -157,7 +161,7 @@ Data fetched from an external source SHALL be kept as an unmodified snapshot wit
 - **THEN** the catalog is restored from the stored snapshots and curation files
 
 ### Requirement: Label status
-Every product SHALL have a label status derived from its ingredient entries: "complete" when it has at least one entry and every entry, including sub-ingredients, resolves to a canonical ingredient; "partial" when at least one entry is unrecognised; "missing" when it has no ingredient list. The status SHALL be recomputed whenever the vocabulary changes. Every product in the bundled sample catalog SHALL be "complete".
+Every product SHALL have a label status derived from its ingredient entries: "complete" when it has at least one entry and every entry, including sub-ingredients, resolves to a canonical ingredient; "partial" when at least one entry is unrecognised; "missing" when it has no ingredient list. A flavour's name listed under a flavouring ("Flavours (Cola)"), when it is on a curated list of flavour names that neither contain an animal or allergen word nor name a dish usually made with milk, egg, nuts or wheat ("Kulfi", "Butterscotch"), SHALL count as known without being recognised. The status SHALL be recomputed whenever the vocabulary changes. Every product in the bundled sample catalog SHALL be "complete".
 
 #### Scenario: Complete label
 - **WHEN** every entry of a product resolves
@@ -166,6 +170,10 @@ Every product SHALL have a label status derived from its ingredient entries: "co
 #### Scenario: Status improves after vocabulary growth
 - **WHEN** a product is "partial" because of one unrecognised entry, and a synonym for that entry is added and the catalog is reloaded
 - **THEN** its label status becomes "complete"
+
+#### Scenario: Flavour name under a flavouring
+- **WHEN** every entry resolves except "Cola", listed under "Artificial Flavouring Substances"
+- **THEN** its label status is "complete"; "Almond", "Kesar badam" or "Kulfi" in the same place keeps it "partial"
 
 ### Requirement: Allergens and "may contain" information
 A product SHALL record the allergens its source declares as present and, separately, the ones declared as possible traces ("may contain"). Both SHALL be expressed as canonical vocabulary terms when they map to one. Traces SHALL NOT be counted as part of the product's composition.

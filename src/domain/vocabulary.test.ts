@@ -61,6 +61,22 @@ describe('buildVocabulary', () => {
     expect(errors.some((e) => e.message.includes('"millets" is used more than once'))).toBe(true)
   })
 
+  it('lets an ingredient count as a plainer one, with its groups', () => {
+    const { vocabulary, errors } = buildVocabulary({
+      ingredients: [
+        { id: 'palm-oil', name: 'Palm oil' },
+        { id: 'hydrogenated-palm-oil', name: 'Hydrogenated palm oil', countsAs: ['palm-oil'] },
+        { id: 'odd', name: 'Odd', countsAs: ['nope'] },
+      ],
+      groups: [
+        { id: 'palm-oil-group', name: 'Palm oils', members: ['palm-oil'] },
+        { id: 'hydrogenated-fats', name: 'Hydrogenated fats', members: ['hydrogenated-palm-oil'] },
+      ],
+    })
+    expect(vocabulary.groupsOf.get('hydrogenated-palm-oil')).toEqual(['hydrogenated-fats', 'palm-oil', 'palm-oil-group'])
+    expect(errors.map((e) => e.message)).toEqual([expect.stringContaining('"nope"')])
+  })
+
   it('rejects group members that are not ingredients', () => {
     const { errors } = buildVocabulary({ ingredients: [], groups: [{ id: 'g', name: 'G', members: ['nope'] }] })
     expect(errors.some((e) => e.message.includes('"nope"'))).toBe(true)

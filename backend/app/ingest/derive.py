@@ -135,18 +135,41 @@ class Derived:
 
 
 def _positions(
-    entries: Sequence[ResolvedEntry], prefix: tuple[int, ...] = ()
-) -> Iterator[tuple[tuple[int, ...], ResolvedEntry]]:
+    entries: Sequence[ResolvedEntry], prefix: tuple[int, ...] = (), parent: TermId | None = None
+) -> Iterator[tuple[tuple[int, ...], ResolvedEntry, TermId | None]]:
+    """Every entry with its label position and the term its parent entry resolved to."""
     for i, e in enumerate(entries):
-        yield (*prefix, i), e
-        yield from _positions(e.contains, (*prefix, i))
+        yield (*prefix, i), e, parent
+        yield from _positions(e.contains, (*prefix, i), e.id)
 
 
-def known(e: ResolvedEntry) -> bool:
+FLAVOURING: TermId = "flavouring"
+# Names of a taste under a flavouring entry: "Flavours (Cola)", "Artificial (Butterscotch) Flavouring Substances".
+# They say what it tastes of, not what is in it. Only this list counts: a name with an animal or allergen word
+# ("chicken", "almond", "milk", "kesar badam") stays unrecognised, and so does a dish or sweet usually made with
+# milk, egg, nuts or wheat ("kulfi", "custard", "butterscotch", "cookie", "kesar pista"): its name is all that keeps
+# the diet unknown. So does a substance OFF nested under flavours ("levulose", "brahmi"). The qualifiers are
+# pieces of "Natural and Nature Identical Flavouring".
+FLAVOUR_NAMES = frozenset(
+    normalize_label_text(n)
+    for n in (
+        "cola", "rose", "tutti frutti", "khus", "paan", "peppermint", "mix fruit", "mixfruit", "lemon lime",
+        "kesar elaichi", "identical", "natural identical", "natural and nature", "nature identical and natural",
+    )
+)  # fmt: skip
+
+
+def _flavour_name(e: ResolvedEntry, parent: TermId | None) -> bool:
+    return parent == FLAVOURING and e.id is None and not e.contains and normalize_label_text(e.text) in FLAVOUR_NAMES
+
+
+def known(e: ResolvedEntry, parent: TermId | None = None) -> bool:
     """Every part of it is known: recognised (with known parts, if any), or a compound whose parts are all known.
     "Dark Chocolate Paste (sugar, cocoa solids)" tells us what it is made of though its name is not in the
-    vocabulary."""
-    return (e.id is not None or bool(e.contains)) and all(known(c) for c in e.contains)
+    vocabulary. A flavour's name under a flavouring ("Flavours (Cola)") is known too, though not recognised."""
+    if _flavour_name(e, parent):
+        return True
+    return (e.id is not None or bool(e.contains)) and all(known(c, e.id) for c in e.contains)
 
 
 def label_status(entries: Sequence[ResolvedEntry] | None) -> LabelStatus:
@@ -183,13 +206,13 @@ def derive(
     composition = with_groups((e.id for e in resolved if e.id is not None), vocabulary)
     unrecognised = [
         {"position": list(pos), "text": e.text, "offId": e.off_id}
-        for pos, e in _positions(entries or ())
-        if e.id is None and not known(e)
+        for pos, e, parent in _positions(entries or ())
+        if e.id is None and not known(e, parent)
     ]
     # The names of known compounds are searched too: "Dark Chocolate Paste" still names chocolate.
     text_hits = matcher.hits(e.text for e in walk(entries or ()) if e.id is None)
     # What those names mention keeps a diet "unknown": "Cheese Seasoning (Salt, Spices)" lists no milk, but names it.
-    named = matcher.hits(e.text for e in walk(entries or ()) if e.id is None and known(e))
+    named = matcher.hits(e.text for _, e, parent in _positions(entries or ()) if e.id is None and known(e, parent))
     allergens, unmapped_a = map_tags(allergen_tags, vocabulary)
     # "May contain" is kept apart: never part of the composition.
     traces, unmapped_t = map_tags(trace_tags, vocabulary)

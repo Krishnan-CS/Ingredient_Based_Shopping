@@ -14,7 +14,7 @@ def _row(code: str, countries: list[str], obsolete: bool | None, name: str = "Te
     tags = ", ".join(f"'{c}'" for c in countries)
     obs = "NULL" if obsolete is None else str(obsolete).upper()
     return f"""SELECT '{code}' AS code, 'en' AS lang,
-        [{{'lang': 'main', 'text': '{name}'}}]::{_NAME} AS product_name,
+        [{{'lang': 'main', 'text': '{name}'}}]::{_NAME} AS product_name, []::{_NAME} AS generic_name,
         'Brand' AS brands, '100 g' AS quantity, '100' AS product_quantity, 'g' AS product_quantity_unit,
         [{{'lang': 'en', 'text': 'Sugar, salt'}}]::{_NAME} AS ingredients_text,
         '[{{"id":"en:sugar","text":"Sugar"}},{{"id":"en:salt","text":"salt"}}]' AS ingredients,
@@ -43,6 +43,7 @@ _TYPES = {
     "code": "VARCHAR",
     "lang": "VARCHAR",
     "product_name": _NAME,
+    "generic_name": _NAME,
     "brands": "VARCHAR",
     "quantity": "VARCHAR",
     "product_quantity": "VARCHAR",
@@ -73,6 +74,7 @@ def product_row(code: str, name: str | None, tree: list[dict] | None, **extra: o
         "code": code,
         "lang": "en",
         "product_name": [{"lang": "main", "text": name}] if name else [],
+        "generic_name": [],
         "brands": "Brand",
         "quantity": "100 g",
         "product_quantity": "100",
