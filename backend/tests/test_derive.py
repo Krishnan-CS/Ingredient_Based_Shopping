@@ -174,3 +174,20 @@ def test_a_known_compound_named_after_dairy_or_egg_keeps_the_diet_unknown() -> N
     assert d.diets["vegetarian"] == "yes"
     egg = OffEntry("Egg Noodles", contains=[OffEntry("Wheat Flour"), OffEntry("Salt")])
     assert run([egg]).diets["vegetarian"] == "unknown"
+
+
+def test_a_named_hydrogenated_oil_is_both_that_oil_and_a_hydrogenated_fat() -> None:
+    comp = set(run([OffEntry("Hydrogenated Palm Oil")]).composition)
+    assert {"hydrogenated-palm-oil", "palm-oil", "palm-oil-group", "hydrogenated-fats"} <= comp
+    comp = set(run([OffEntry("Hydrogenated Soyabean Oil")]).composition)
+    assert {"hydrogenated-soybean-oil", "soybean-oil", "soy-group", "hydrogenated-fats"} <= comp
+    assert "hydrogenated-fats" not in run([OffEntry("Palm Oil")]).composition
+
+
+def test_a_flavour_name_under_a_flavouring_is_known() -> None:
+    d = run([OffEntry("Sugar"), OffEntry("Flavours", contains=[OffEntry("Cola")])])
+    assert d.label_status == "complete" and d.unrecognised == []
+    # Only under a flavouring, and only names on the list: "Almond" is an allergen, "Levulose" a sugar.
+    assert run([OffEntry("Spices", contains=[OffEntry("Cola")])]).label_status == "partial"
+    assert run([OffEntry("Flavours", contains=[OffEntry("Levulose")])]).label_status == "partial"
+    assert run([OffEntry("Flavours", contains=[OffEntry("Kesar Badam")])]).label_status == "partial"

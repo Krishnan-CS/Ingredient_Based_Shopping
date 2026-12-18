@@ -161,7 +161,7 @@ Data fetched from an external source SHALL be kept as an unmodified snapshot wit
 - **THEN** the catalog is restored from the stored snapshots and curation files
 
 ### Requirement: Label status
-Every product SHALL have a label status derived from its ingredient entries: "complete" when it has at least one entry and every entry, including sub-ingredients, resolves to a canonical ingredient; "partial" when at least one entry is unrecognised; "missing" when it has no ingredient list. The status SHALL be recomputed whenever the vocabulary changes. Every product in the bundled sample catalog SHALL be "complete".
+Every product SHALL have a label status derived from its ingredient entries: "complete" when it has at least one entry and every entry, including sub-ingredients, resolves to a canonical ingredient; "partial" when at least one entry is unrecognised; "missing" when it has no ingredient list. A flavour's name listed under a flavouring ("Flavours (Cola)"), when it is on a curated list of flavour names with no animal or allergen word, SHALL count as known without being recognised. The status SHALL be recomputed whenever the vocabulary changes. Every product in the bundled sample catalog SHALL be "complete".
 
 #### Scenario: Complete label
 - **WHEN** every entry of a product resolves
@@ -170,6 +170,10 @@ Every product SHALL have a label status derived from its ingredient entries: "co
 #### Scenario: Status improves after vocabulary growth
 - **WHEN** a product is "partial" because of one unrecognised entry, and a synonym for that entry is added and the catalog is reloaded
 - **THEN** its label status becomes "complete"
+
+#### Scenario: Flavour name under a flavouring
+- **WHEN** every entry resolves except "Butterscotch", listed under "Artificial Flavouring Substances"
+- **THEN** its label status is "complete"; "Almond" or "Kesar badam" in the same place keeps it "partial"
 
 ### Requirement: Allergens and "may contain" information
 A product SHALL record the allergens its source declares as present and, separately, the ones declared as possible traces ("may contain"). Both SHALL be expressed as canonical vocabulary terms when they map to one. Traces SHALL NOT be counted as part of the product's composition.
