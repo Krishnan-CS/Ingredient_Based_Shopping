@@ -179,3 +179,15 @@ describe('mergeProduct', () => {
     expect(mergeProduct(curated, fresh.product, true).ingredients).toEqual(fresh.product.ingredients)
   })
 })
+
+describe('mapOffProduct: name', () => {
+  const base: OffProduct = { code: '1', brands: 'Brand', quantity: '100 g', ingredients_text: 'Sugar, salt', nutriments: {} }
+  it('falls back to the generic name when the product has no name', () => {
+    // Past the name check, it stops at the next missing field (nutrients), not at "no product name".
+    const got = mapOffProduct({ ...base, generic_name: 'Roasted chana' }, 'Snacks', '2026-12-01')
+    expect(got).toMatchObject({ ok: false, reason: expect.stringContaining('missing nutrients') })
+  })
+  it('skips a product with neither', () => {
+    expect(mapOffProduct(base, 'Snacks', '2026-12-01')).toMatchObject({ ok: false, reason: 'no product name' })
+  })
+})
