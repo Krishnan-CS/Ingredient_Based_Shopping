@@ -94,7 +94,7 @@ Parquet export on Hugging Face ([`openfoodfacts/product-database`](https://huggi
 
 ### Additives
 
-`scripts/build-vocabulary.py` generates one term per additive used by an India product (354 in snapshot
+`scripts/build-vocabulary.py` generates one term per additive used by an India product (356 in snapshot
 2026-12-08) from OFF's additives taxonomy in the snapshot. Each is recognised by its E number, INS number and
 common name ("E500ii", "INS 500(ii)", "sodium bicarbonate"), and joins a class group: emulsifiers, raising
 agents, acidity regulators, antioxidants, preservatives, thickeners and stabilisers, flavour enhancers,
@@ -115,6 +115,13 @@ where it is missing or wrong:
   caramel, seasoning, protein isolate and margarine (`vegan=maybe`: may contain milk), noodles
   (`vegetarian=maybe`: may contain egg), and fractionated fat, taurine, unspecified enzymes and gum base (both:
   source not stated). Named microbial and fruit enzymes (lactase, xylanase, bromelain, papain) carry none.
+- **Counts as:** the same column can say `as=palm-oil`. The term then also counts as that plainer ingredient,
+  with its groups (`"countsAs"` in `vocabulary.json`). A label entry maps to one term, so this is how
+  hydrogenated palm, palm kernel, soybean, coconut and cottonseed oil are in "Hydrogenated fats" and still
+  match an exclusion of the oil itself or its group.
+- **Flavour names:** a flavour's name under a flavouring ("Flavours (Cola)", "(Butterscotch)") counts as known
+  when it is on the list in `FLAVOUR_NAMES` (`backend/app/ingest/derive.py`). Names with an animal or allergen
+  word ("chicken", "almond", "kesar badam") are left off, so they keep the label partial and still give text hits.
 
 ### Diet marks on the pack
 

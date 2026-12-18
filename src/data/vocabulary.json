@@ -141,9 +141,7 @@
       "synonyms": [
         "maize starch",
         "cornflour",
-        "corn flour",
-        "white dextrin",
-        "dextrin"
+        "corn flour"
       ],
       "offIds": [
         "en:corn-flour",
@@ -622,14 +620,12 @@
         "refined palmolein oil",
         "palm fat",
         "edible vegetable fat palm",
-        "hydrogenated vegetable fat palm",
         "palm",
         "edible vegetable oil palmolein",
         "palm oil",
         "olein oil",
         "olein",
         "refined palmolien oil",
-        "hydrogenated palm oil",
         "palmolien",
         "refined palmolien",
         "palmolien oil",
@@ -652,21 +648,47 @@
         "en:palm-fat",
         "en:palm-oil",
         "en:refined-palm-oil",
-        "en:refined-palmolein-oil",
-        "en:hydrogenated-palm-oil"
+        "en:refined-palmolein-oil"
       ]
     },
     {
       "id": "palm-kernel-oil",
       "name": "Palm kernel oil",
+      "synonyms": [],
+      "offIds": [
+        "en:palm-kernel-oil"
+      ]
+    },
+    {
+      "id": "hydrogenated-palm-oil",
+      "name": "Hydrogenated palm oil",
+      "synonyms": [
+        "hydrogenated palm fat",
+        "hydrogenated vegetable fat palm",
+        "hydrogenated palmolein",
+        "hydrogenated palmolein oil",
+        "edible vegetable hydrogenated fat palm oil"
+      ],
+      "offIds": [
+        "en:hydrogenated-palm-oil",
+        "en:hydrogenated-palm-fat"
+      ],
+      "countsAs": [
+        "palm-oil"
+      ]
+    },
+    {
+      "id": "hydrogenated-palm-kernel-oil",
+      "name": "Hydrogenated palm kernel oil",
       "synonyms": [
         "hydrogenated edible vegetable oil palm kernel oil",
-        "hydrogenated palm kernel oil",
         "hydrogenated edible vegetable oil palm kernel"
       ],
       "offIds": [
-        "en:palm-kernel-oil",
         "en:hydrogenated-palm-kernel-oil"
+      ],
+      "countsAs": [
+        "palm-kernel-oil"
       ]
     },
     {
@@ -674,8 +696,7 @@
       "name": "Sunflower oil",
       "synonyms": [
         "refined sunflower oil",
-        "high oleic sunflower oil",
-        "seasoning oil"
+        "high oleic sunflower oil"
       ],
       "offIds": [
         "en:high-oleic-sunflower-oil",
@@ -684,10 +705,17 @@
       ]
     },
     {
+      "id": "rice-bran",
+      "name": "Rice bran",
+      "synonyms": [],
+      "offIds": [
+        "en:rice-bran"
+      ]
+    },
+    {
       "id": "rice-bran-oil",
       "name": "Rice bran oil",
       "synonyms": [
-        "rice bran",
         "refined rice bran oil",
         "ricebran oil",
         "rice brand oil",
@@ -709,6 +737,19 @@
       ],
       "offIds": [
         "en:cottonseed-oil"
+      ]
+    },
+    {
+      "id": "hydrogenated-cottonseed-oil",
+      "name": "Hydrogenated cottonseed oil",
+      "synonyms": [
+        "hydrogenated cotton seed oil"
+      ],
+      "offIds": [
+        "en:hydrogenated-cottonseed-oil"
+      ],
+      "countsAs": [
+        "cottonseed-oil"
       ]
     },
     {
@@ -738,6 +779,24 @@
       ],
       "offIds": [
         "en:soya-oil"
+      ]
+    },
+    {
+      "id": "hydrogenated-soybean-oil",
+      "name": "Hydrogenated soybean oil",
+      "synonyms": [
+        "hydrogenated soyabean oil",
+        "hydrogenated soya oil",
+        "hydrogenated soy oil",
+        "hydrogenated soya bean oil",
+        "partially hydrogenated soybean oil",
+        "partially hydrogenated soyabean oil"
+      ],
+      "offIds": [
+        "en:hydrogenated-soy-oil"
+      ],
+      "countsAs": [
+        "soybean-oil"
       ]
     },
     {
@@ -781,7 +840,8 @@
         "refined vegetable oil",
         "edible vegetable oils",
         "edible oil",
-        "refined edible oil"
+        "refined edible oil",
+        "seasoning oil"
       ],
       "offIds": [
         "en:refined-vegetable-oil",
@@ -2035,8 +2095,7 @@
         "masala mix",
         "sprinkler mix",
         "sprinkler mix topping",
-        "instant noodle powder",
-        "topping"
+        "instant noodle powder"
       ],
       "dietOrigin": {
         "vegan": "maybe"
@@ -2350,6 +2409,18 @@
       ]
     },
     {
+      "id": "orange-oil",
+      "name": "Orange oil (essential oil)",
+      "synonyms": [
+        "orange essential oil",
+        "sweet orange oil",
+        "orange peel oil"
+      ],
+      "offIds": [
+        "en:orange-essential-oil"
+      ]
+    },
+    {
       "id": "grape",
       "name": "Grape",
       "synonyms": [
@@ -2464,6 +2535,26 @@
       ],
       "offIds": [
         "en:cardamom"
+      ]
+    },
+    {
+      "id": "black-cardamom",
+      "name": "Black cardamom",
+      "synonyms": [
+        "big cardamom",
+        "large cardamom",
+        "badi elaichi",
+        "badi elaichi powder",
+        "kali elaichi",
+        "moti elaichi",
+        "black cardamom powder",
+        "big cardamom powder",
+        "large cardamom powder"
+      ],
+      "offIds": [
+        "en:black-cardamom",
+        "en:big-cardamom",
+        "en:large-cardamom"
       ]
     },
     {
@@ -2938,6 +3029,20 @@
       ]
     },
     {
+      "id": "hydrogenated-coconut-oil",
+      "name": "Hydrogenated coconut oil",
+      "synonyms": [
+        "hydrogenated coconut oils",
+        "partially hydrogenated coconut oil"
+      ],
+      "offIds": [
+        "en:hydrogenated-coconut-oil"
+      ],
+      "countsAs": [
+        "coconut-oil"
+      ]
+    },
+    {
       "id": "olive-oil",
       "name": "Olive oil",
       "synonyms": [
@@ -3192,6 +3297,14 @@
       ],
       "offIds": [
         "en:paprika"
+      ]
+    },
+    {
+      "id": "capsicum-extract",
+      "name": "Capsicum extract",
+      "synonyms": [],
+      "offIds": [
+        "en:capsicum-extract"
       ]
     },
     {
@@ -3930,7 +4043,9 @@
         "e 1400",
         "ins 1400",
         "ins1400",
-        "1400"
+        "1400",
+        "Dextrin",
+        "white dextrin"
       ],
       "offIds": [
         "en:e1400"
@@ -9416,9 +9531,11 @@
       ],
       "members": [
         "palm-oil",
-        "palm-kernel-oil"
+        "palm-kernel-oil",
+        "hydrogenated-palm-oil",
+        "hydrogenated-palm-kernel-oil"
       ],
-      "rationale": "Palm oil, palmolein and palm kernel oil. Unspecified \"vegetable oil/fat\" is not included because the label does not say it is palm."
+      "rationale": "Palm oil, palmolein and palm kernel oil, hydrogenated or not. Unspecified \"vegetable oil/fat\" is not included because the label does not say it is palm."
     },
     {
       "id": "milk-and-dairy",
@@ -9514,9 +9631,14 @@
         "trans fat sources"
       ],
       "members": [
-        "hydrogenated-vegetable-fat"
+        "hydrogenated-vegetable-fat",
+        "hydrogenated-palm-oil",
+        "hydrogenated-palm-kernel-oil",
+        "hydrogenated-soybean-oil",
+        "hydrogenated-coconut-oil",
+        "hydrogenated-cottonseed-oil"
       ],
-      "rationale": "Hydrogenated fats can contain trans fats. Hydrogenated palm oil counts as palm oil instead, because each label entry maps to one ingredient and excluding palm oil matters more."
+      "rationale": "Hydrogenated fats can contain trans fats. A named hydrogenated oil, such as hydrogenated palm oil, also counts as that oil."
     },
     {
       "id": "whole-grains",
@@ -9574,6 +9696,7 @@
         "soy-lecithin",
         "soy-sauce",
         "soybean-oil",
+        "hydrogenated-soybean-oil",
         "e322",
         "e322i"
       ],

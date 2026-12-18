@@ -39,6 +39,7 @@ term = Table(
     Column("synonyms", ARRAY(Text), nullable=False, server_default="{}"),
     Column("rationale", Text),
     Column("position", Integer, nullable=False),
+    Column("counts_as", ARRAY(Text), nullable=False, server_default="{}"),
     CheckConstraint("kind in ('ingredient', 'group')", name="term_kind"),
     schema="catalog",
 )

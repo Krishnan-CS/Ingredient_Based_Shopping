@@ -41,7 +41,7 @@ def test_upgrade_is_idempotent(db_url: str, loader_db: Engine) -> None:
     command.upgrade(alembic_config(db_url), "head")
     assert sorted(inspect(loader_db).get_table_names(schema="catalog")) == before
     with loader_db.connect() as conn:
-        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0005"
+        assert conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0006"
 
 
 def test_india_migration_downgrades_and_upgrades_with_the_sample_loaded(db_url: str, sample_db: Engine) -> None:

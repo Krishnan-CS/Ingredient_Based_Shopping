@@ -78,6 +78,10 @@ The vocabulary SHALL support named ingredient groups (for example "Added sugars"
 - **WHEN** a product contains "jaggery" and the group "Added sugars" includes jaggery
 - **THEN** the product is treated as containing "Added sugars"
 
+#### Scenario: An ingredient that also counts as a plainer one
+- **WHEN** a label lists "Hydrogenated palm oil", an ingredient in "Hydrogenated fats" that counts as palm oil
+- **THEN** the product is treated as containing hydrogenated palm oil, palm oil, "Palm oil and derivatives" and "Hydrogenated fats", so excluding any of them filters it out
+
 ### Requirement: Nutrition facts
 Each product SHALL have nutrition facts for a stated reference amount (per 100 g or per 100 ml). The facts SHALL cover energy (kcal), protein (g), carbohydrate (g), total sugars (g), total fat (g), saturated fat (g), and sodium (mg), and MAY include added sugars (g), trans fat (g), dietary fibre (g), and cholesterol (mg). Any nutrient missing from the source SHALL be recorded as unknown, not zero. A product SHALL be marked as having complete nutrition only when all seven core nutrients are known.
 

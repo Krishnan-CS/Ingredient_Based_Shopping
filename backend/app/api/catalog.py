@@ -407,7 +407,11 @@ def get_vocabulary(conn: Conn, request: Request, response: Response) -> Any:
     ingredients, groups = [], []
     for term in conn.execute(select(t.term).order_by(t.term.c.position)).mappings():
         if term["kind"] == "ingredient":
-            ingredients.append(s.VocabularyIngredient(id=term["id"], name=term["name"], synonyms=term["synonyms"]))
+            ingredients.append(
+                s.VocabularyIngredient(
+                    id=term["id"], name=term["name"], synonyms=term["synonyms"], counts_as=term["counts_as"]
+                )
+            )
         else:
             groups.append(
                 s.VocabularyGroup(

@@ -12,6 +12,8 @@ export interface VocabularyInput {
     dietOrigin?: Record<string, string | undefined>
     /** A hand-written term (chocolate, taurine): its dietOrigin counts only when the label lists no parts. */
     handWritten?: boolean
+    /** Plainer ingredients this one also counts as: "Hydrogenated palm oil" is palm oil too. */
+    countsAs?: string[]
   }[]
   groups: {
     id: string
@@ -128,6 +130,19 @@ export function buildVocabulary(input: VocabularyInput): { vocabulary: Vocabular
         continue
       }
       groupsOf.set(m, [...(groupsOf.get(m) ?? []), term.id])
+    }
+  }
+
+  // "Hydrogenated palm oil" counts as palm oil too, with palm oil's groups: one label entry, both terms.
+  for (const i of input.ingredients) {
+    for (const other of i.countsAs ?? []) {
+      if (terms.get(other)?.kind !== 'ingredient') {
+        errors.push({ message: `"${i.id}" counts as "${other}", which is not a known ingredient` })
+        continue
+      }
+      const own = groupsOf.get(i.id) ?? []
+      for (const t of [other, ...(groupsOf.get(other) ?? [])]) if (!own.includes(t)) own.push(t)
+      groupsOf.set(i.id, own)
     }
   }
 

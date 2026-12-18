@@ -9,6 +9,9 @@ The optional fifth field is the diet origin of a food whose recipe or source var
 chocolate, which may contain milk, or taurine, which may be animal-derived. It applies only when the label
 lists no parts ("Chocolate", not "Chocolate (sugar, cocoa solids)"), and makes the diet "unknown" ("maybe")
 or "no".
+The same field may name, with "as=id", a plainer ingredient that the term also counts as: "Hydrogenated palm oil"
+is in hydrogenated fats and still matches an exclusion of "Palm oil" (with its groups). A label entry maps to one
+term, so this is how one entry belongs to both.
 OFF_ALLERGENS maps OFF allergen tags to our terms; OFF_STOP_LIST names broad OFF taxonomy parents
 that must never be used to resolve an ingredient (see the importer's parent walk).
 Every OFF id may map to one term only; the script refuses to write a vocabulary that breaks this.
@@ -38,7 +41,7 @@ wheat-gluten | Wheat gluten | gluten; vital gluten; vital wheat gluten; wheat pr
 semolina | Semolina | suji; sooji; rava; rawa | en:semolina
 oats | Oats | rolled oats; oat flakes; whole oats; whole grain oats; oat; jumbo oats; instant oats | en:oat; en:oat-flakes
 corn-meal | Corn meal | maize meal; corn grits; corn; corn flakes; corn grits; degermed corn grits; popping corn | en:corn; en:corn-flakes
-corn-starch | Corn starch | maize starch; cornflour; corn flour; white dextrin; dextrin | en:corn-flour; en:corn-starch
+corn-starch | Corn starch | maize starch; cornflour; corn flour | en:corn-flour; en:corn-starch
 starch | Starch | edible starch; modified starch; native starch | en:modified-starch; en:starch
 rice | Rice | rice meal; rice flour; rice grits; broken rice; brown rice; brown rice flakes; rice flakes; rice crispy; flattened rice; poha; rice starch; flaked rice; rice flake | en:brown-rice; en:rice; en:rice-flakes; en:rice-flour; en:rice-meal; en:rice-starch
 puffed-rice | Puffed rice | murmura; kurmura | en:puffed-rice
@@ -67,17 +70,22 @@ barnyard-millet | Barnyard millet | sanwa | en:barnyard-millet
 millet | Millet (unspecified) | millet flour; multi millet; mixed millets; millet grain | en:millet-flour; en:millet
 barley | Barley | barley malt | en:barley
 malt-extract | Malt extract | malt; malted barley; barley malt extract; malt extract powder; malted barley extract; malt product | en:barley-malt-extract; en:malt; en:malt-extract; en:malted-barley
-palm-oil | Palm oil | refined palm oil; palmolein; refined palmolein; palmolein oil; refined palmolein oil; palm fat; edible vegetable fat palm; hydrogenated vegetable fat palm; palm; edible vegetable oil palmolein; palm oil; olein oil; olein; refined palmolien oil; hydrogenated palm oil; palmolien; refined palmolien; palmolien oil; palmolen; paimolein; palmoelin; palmoline; palmonien; palmofein; faimolein; palmnolein; almolein; palm and palm kernel oil; palm oil and palm kernel oil; palm oil palm kernel oil | en:palm-olein; en:palm; en:palm-fat; en:palm-oil; en:refined-palm-oil; en:refined-palmolein-oil; en:hydrogenated-palm-oil
-palm-kernel-oil | Palm kernel oil | hydrogenated edible vegetable oil palm kernel oil; hydrogenated palm kernel oil; hydrogenated edible vegetable oil palm kernel | en:palm-kernel-oil; en:hydrogenated-palm-kernel-oil
-sunflower-oil | Sunflower oil | refined sunflower oil; high oleic sunflower oil; seasoning oil | en:high-oleic-sunflower-oil; en:refined-sunflower-oil; en:sunflower-oil
-rice-bran-oil | Rice bran oil | rice bran; refined rice bran oil; ricebran oil; rice brand oil; rice bran oil; refined ricebran oil | en:rice-bran-oil
+palm-oil | Palm oil | refined palm oil; palmolein; refined palmolein; palmolein oil; refined palmolein oil; palm fat; edible vegetable fat palm; palm; edible vegetable oil palmolein; palm oil; olein oil; olein; refined palmolien oil; palmolien; refined palmolien; palmolien oil; palmolen; paimolein; palmoelin; palmoline; palmonien; palmofein; faimolein; palmnolein; almolein; palm and palm kernel oil; palm oil and palm kernel oil; palm oil palm kernel oil | en:palm-olein; en:palm; en:palm-fat; en:palm-oil; en:refined-palm-oil; en:refined-palmolein-oil
+palm-kernel-oil | Palm kernel oil | | en:palm-kernel-oil
+hydrogenated-palm-oil | Hydrogenated palm oil | hydrogenated palm fat; hydrogenated vegetable fat palm; hydrogenated palmolein; hydrogenated palmolein oil; edible vegetable hydrogenated fat palm oil | en:hydrogenated-palm-oil; en:hydrogenated-palm-fat | as=palm-oil
+hydrogenated-palm-kernel-oil | Hydrogenated palm kernel oil | hydrogenated edible vegetable oil palm kernel oil; hydrogenated edible vegetable oil palm kernel | en:hydrogenated-palm-kernel-oil | as=palm-kernel-oil
+sunflower-oil | Sunflower oil | refined sunflower oil; high oleic sunflower oil | en:high-oleic-sunflower-oil; en:refined-sunflower-oil; en:sunflower-oil
+rice-bran | Rice bran | | en:rice-bran
+rice-bran-oil | Rice bran oil | refined rice bran oil; ricebran oil; rice brand oil; rice bran oil; refined ricebran oil | en:rice-bran-oil
 cottonseed-oil | Cottonseed oil | cotton seed oil; refined cottonseed oil; cotton seed; refined cotton seed oil | en:cottonseed-oil
+hydrogenated-cottonseed-oil | Hydrogenated cottonseed oil | hydrogenated cotton seed oil | en:hydrogenated-cottonseed-oil | as=cottonseed-oil
 groundnut-oil | Groundnut oil | peanut oil; refined groundnut oil; refined edible groundnut oil; filtered groundnut oil; cold pressed groundnut oil; ground nut oil; groundnut oil filtered | en:peanut-oil
 soybean-oil | Soybean oil | soyabean oil; refined soybean oil; refined soyabean oil; soya oil | en:soya-oil
+hydrogenated-soybean-oil | Hydrogenated soybean oil | hydrogenated soyabean oil; hydrogenated soya oil; hydrogenated soy oil; hydrogenated soya bean oil; partially hydrogenated soybean oil; partially hydrogenated soyabean oil | en:hydrogenated-soy-oil | as=soybean-oil
 sesame-oil | Sesame oil | til oil; gingelly oil | en:sesame-oil
 corn-oil | Corn oil | | en:corn-oil
 canola-oil | Canola oil | rapeseed oil; low erucic rapeseed oil | en:canola-oil; en:rapeseed-oil
-vegetable-oil | Vegetable oil (unspecified) | edible vegetable oil; vegetable oil; edible vegetable oils; refined vegetable oil; edible vegetable oils; edible oil; refined edible oil | en:refined-vegetable-oil; en:vegetable-oil
+vegetable-oil | Vegetable oil (unspecified) | edible vegetable oil; vegetable oil; edible vegetable oils; refined vegetable oil; edible vegetable oils; edible oil; refined edible oil; seasoning oil | en:refined-vegetable-oil; en:vegetable-oil
 vegetable-fat | Vegetable fat (unspecified) | edible vegetable fat; vegetable fat; vegetable fats; fractionated vegetable fat; fractionated vegetable fats; fractioned vegetable fat; edible vegetable fats; interesterified vegetable fat; edible vegetable fats; interesterified; bakery shortening | en:vegetable-fat; en:bakery-shortening
 hydrogenated-vegetable-fat | Hydrogenated vegetable fat | hydrogenated vegetable fats; hydrogenated vegetable oil; vanaspati; partially hydrogenated vegetable oil; hydrogenated edible vegetable oil; interesterified hydrogenated vegetable fat; hydrogenated oils; hydrogenated oil; hydrogenated edible vegetable fat; hydrogenated edible vegetable fats; partially hydrogenated edible vegetable oil; partially hydrogenated vegetable fat; vanaspati ghee; vegetable ghee | en:hydrogenated-vegetable-fat; en:hydrogenated-vegetable-oil; en:partially-hydrogenated-vegetable-oil; en:hydrogenated-oil
 sal-fat | Sal fat | | en:sal-fat
@@ -153,7 +161,7 @@ coconut | Coconut | desiccated coconut; coconut powder | en:coconut; en:desiccat
 nuts | Nuts (unspecified) | mixed nuts; nut; nuts | en:nut; en:tree-nut
 
 noodles | Noodles | instant noodles; noodls; noodle | en:noodle | vegetarian=maybe
-seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix; sprinkler mix; sprinkler mix topping; instant noodle powder; topping | | vegan=maybe
+seasoning | Seasoning mix | seasoning; tastemaker; masala tastemaker; masala mix; sprinkler mix; sprinkler mix topping; instant noodle powder | | vegan=maybe
 fractionated-fat | Fractionated fat (source not stated) | fractionated fat; fractionated fats; fractioned fat | | vegetarian=maybe; vegan=maybe
 taurine | Taurine | l taurine; taurina | en:taurine | vegetarian=maybe; vegan=maybe
 enzymes | Enzymes (source not stated) | enzyme; enzymes; digestive enzyme; digestive enzymes; natural digestive enzymes; improver enzyme; improve enzyme; enzyme blend; proprietary enzyme blend; enzyme preparations; other enzymes; protease enzyme; neutral protease; amylase enzyme | en:enzyme | vegetarian=maybe; vegan=maybe
@@ -178,6 +186,7 @@ pear | Pear | pear pulp | en:pear
 apple | Apple | apple juice; apple pulp | en:apple; en:apple-juice; en:apple-pulp
 pineapple | Pineapple | pineapple juice; pineapple pulp | en:pineapple; en:pineapple-juice
 orange | Orange | orange juice | en:orange; en:orange-juice
+orange-oil | Orange oil (essential oil) | orange essential oil; sweet orange oil; orange peel oil | en:orange-essential-oil
 grape | Grape | grape juice | en:grape; en:grape-juice
 guava | Guava | guava pulp; gauva pulp | en:guava
 strawberry | Strawberry | strawberry pulp | en:strawberry
@@ -188,6 +197,7 @@ beans | Beans | green beans; french beans | en:beans; en:green-bean
 celery | Celery | | en:celery
 clove | Clove | cloves; clove powder | en:clove
 cardamom | Cardamom | cardamom powder; green cardamom powder; elaichi; small cardamom; green cardamom; choti elaichi; elaichi powder | en:cardamom
+black-cardamom | Black cardamom | big cardamom; large cardamom; badi elaichi; badi elaichi powder; kali elaichi; moti elaichi; black cardamom powder; big cardamom powder; large cardamom powder | en:black-cardamom; en:big-cardamom; en:large-cardamom
 nutmeg | Nutmeg | nutmeg powder | en:nutmeg
 mace | Mace | mace powder | en:mace
 cinnamon | Cinnamon | cinnamon powder; cassia bark; cassia; dalchini; cinnamomum zeylanicum; taj; taj dalchini; dalchini taj | en:cinnamon; en:cinnamon-powder; en:cassia-bark
@@ -224,6 +234,7 @@ tamarind | Tamarind | imli; tamarind pulp; tamarind paste; tamarind extract | en
 mustard | Mustard | mustard seeds; mustard seed; rai; mustard powder; yellow mustard | en:mustard; en:mustard-seed
 mustard-oil | Mustard oil | kachi ghani mustard oil; sarson oil; mustard seed oil | en:mustard-oil
 coconut-oil | Coconut oil | refined coconut oil; virgin coconut oil | en:coconut-oil
+hydrogenated-coconut-oil | Hydrogenated coconut oil | hydrogenated coconut oils; partially hydrogenated coconut oil | en:hydrogenated-coconut-oil | as=coconut-oil
 olive-oil | Olive oil | extra virgin olive oil; virgin olive oil | en:olive-oil
 coffee | Coffee | coffee beans; coffee powder; instant coffee; instant coffee powder; roasted coffee; coffee extract | en:coffee; en:coffee-beans; en:coffee-powder; en:instant-coffee
 caffeine | Caffeine | | en:caffeine
@@ -246,6 +257,7 @@ pistachios | Pistachios | pistachio; pista | en:pistachio-nuts
 sunflower-seeds | Sunflower seeds | sunflower seed | en:sunflower-seed
 saffron | Saffron | kesar | en:saffron
 paprika | Paprika | paprika powder | en:paprika
+capsicum-extract | Capsicum extract | | en:capsicum-extract
 makhana | Makhana | fox nuts; fox nut; lotus seeds; phool makhana; popped lotus seeds; popped lotus seed | en:makhana
 pea-protein | Pea protein | pea protein isolate | en:pea-protein
 walnuts | Walnuts | walnut; walnut kernels; akhrot | en:walnut; en:walnut-kernel
@@ -273,15 +285,15 @@ poppy-seeds | Poppy seeds | khus khus; poppy seed | en:poppyseed
 # Group id | name | synonyms ; ... | members (ingredient ids, space-separated) | rationale
 GROUPS = """
 added-sugars | Added sugars | sugars | sugar invert-sugar liquid-glucose dextrose maltodextrin jaggery honey brown-sugar fructose malt-extract caramel date-syrup sugarcane-juice-concentrate | Sugars and syrups added during manufacture, including jaggery, honey and malt extract. Maltodextrin is included because it behaves like sugar in the body. Date syrup is counted. Fruit pulp, fruit juice and milk are not.
-palm-oil-group | Palm oil and derivatives | palm oil derivatives | palm-oil palm-kernel-oil | Palm oil, palmolein and palm kernel oil. Unspecified "vegetable oil/fat" is not included because the label does not say it is palm.
+palm-oil-group | Palm oil and derivatives | palm oil derivatives | palm-oil palm-kernel-oil hydrogenated-palm-oil hydrogenated-palm-kernel-oil | Palm oil, palmolein and palm kernel oil, hydrogenated or not. Unspecified "vegetable oil/fat" is not included because the label does not say it is palm.
 milk-and-dairy | Milk and dairy | dairy; milk products | milk milk-solids whey milk-protein cheese cream butter ghee milk-chocolate white-chocolate milk-fat dairy-products curd lactose khoya | Ingredients made from milk. Relevant for lactose or milk-protein avoidance and vegan diets.
 millets | Millets | millet grains | ragi jowar bajra foxtail-millet kodo-millet little-millet barnyard-millet millet | Small-grained cereals promoted as traditional Indian grains.
 refined-flours | Refined flours | refined grains | refined-wheat-flour corn-starch starch noodles potato-starch tapioca wheat-starch | Refined (non-wholegrain) flours and starches.
 gluten-sources | Gluten sources | gluten containing cereals | refined-wheat-flour whole-wheat-flour wheat whole-wheat-flakes wheat-gluten semolina barley malt-extract noodles wheat-starch | Ingredients from wheat or barley. Oats are left out because uncontaminated oats are gluten-free.
-hydrogenated-fats | Hydrogenated fats | trans fat sources | hydrogenated-vegetable-fat | Hydrogenated fats can contain trans fats. Hydrogenated palm oil counts as palm oil instead, because each label entry maps to one ingredient and excluding palm oil matters more.
+hydrogenated-fats | Hydrogenated fats | trans fat sources | hydrogenated-vegetable-fat hydrogenated-palm-oil hydrogenated-palm-kernel-oil hydrogenated-soybean-oil hydrogenated-coconut-oil hydrogenated-cottonseed-oil | Hydrogenated fats can contain trans fats. A named hydrogenated oil, such as hydrogenated palm oil, also counts as that oil.
 whole-grains | Whole grains | wholegrains | whole-wheat-flour wheat whole-wheat-flakes oats ragi jowar bajra foxtail-millet kodo-millet little-millet barnyard-millet millet barley | Whole cereal grains and their whole flours.
 nuts-and-peanuts | Nuts and peanuts | tree nuts; nut allergens | almonds cashews peanuts nuts groundnut-oil hazelnuts pistachios walnuts | Tree nuts and peanuts, for allergy avoidance. Includes groundnut (peanut) oil, which the Peanuts ingredient alone does not; hydrolysed groundnut protein counts as Peanuts.
-soy-group | Soy and soy products | soy products | soy soy-lecithin soy-sauce soybean-oil | Ingredients from soybeans. Highly refined soybean oil is included to be cautious.
+soy-group | Soy and soy products | soy products | soy soy-lecithin soy-sauce soybean-oil hydrogenated-soybean-oil | Ingredients from soybeans. Highly refined soybean oil is included to be cautious.
 additives | Additives (any) | food additives | emulsifier raising-agent acidity-regulator stabiliser thickener preservative antioxidant colour humectant flavour-enhancer flour-treatment-agent anticaking-agent glazing-agent sweetener sequestrant antifoaming-agent | Any additive class listed on the label.
 meat-and-poultry | Meat and poultry | meat products; poultry | chicken mutton beef pork meat | Flesh of land animals and birds, and fats rendered from them (such as lard). Ruled out for vegetarian, eggetarian, vegan and Jain diets.
 fish-and-seafood | Fish and seafood | seafood; fish products | fish prawn fish-oil | Fish, crustaceans and their oils, sauces and extracts. Ruled out for vegetarian, eggetarian, vegan and Jain diets.
@@ -332,11 +344,14 @@ def parse_ingredients(text):
             item["offIds"] = _list(parts[3])
         if len(parts) > 4 and _list(parts[4]):
             origin = dict(pair.split("=", 1) for pair in _list(parts[4]))
+            if "as" in origin:
+                item["countsAs"] = origin.pop("as").split()
             for diet, value in origin.items():
                 if diet not in ("vegetarian", "vegan") or value not in ("no", "maybe"):
                     raise SystemExit(f'{parts[0]}: diet origin "{diet}={value}" is not vegetarian|vegan=no|maybe')
-            item["dietOrigin"] = origin
-            item["handWritten"] = True
+            if origin:
+                item["dietOrigin"] = origin
+                item["handWritten"] = True
         out.append(item)
     return out
 
@@ -524,6 +539,10 @@ def build():
     by_id["additives"]["members"] += [t["id"] for t in additives]
     vocab["additivesFrom"] = snapshot
     terms = {t["id"]: t for t in vocab["ingredients"] + vocab["groups"]}
+    for t in vocab["ingredients"]:
+        for other in t.get("countsAs", []):
+            if other not in terms or "members" in terms[other] or terms[other].get("countsAs"):
+                raise SystemExit(f'{t["id"]}: "as={other}" must name a plain ingredient')
     for g in vocab["groups"]:
         unknown = [m for m in g["members"] if m not in terms]
         if unknown:

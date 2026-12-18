@@ -25,6 +25,8 @@ class Term:
     diet_origin: Mapping[str, str] = field(default_factory=dict)
     """Diets ("vegetarian", "vegan") this ingredient may rule out, as "no" (always) or "maybe". Set for additives
     and for hand-written foods whose recipe or source varies."""
+    counts_as: tuple[TermId, ...] = ()
+    """Plainer ingredients this one also counts as: "Hydrogenated palm oil" is palm oil too."""
     hand_written: bool = False
     """A hand-written term (chocolate, noodles, taurine): its diet origin counts only when the label lists no
     parts, and a plant word in its name does not clear it ("vegetable seasoning" may still contain milk)."""
@@ -36,7 +38,7 @@ class Vocabulary:
     ingredient_lookup: dict[str, TermId]
     """Normalised ingredient name or synonym → ingredient id (groups excluded)."""
     groups_of: dict[TermId, list[TermId]]
-    """Ingredient id → ids of the groups it belongs to."""
+    """Ingredient id → ids of the groups it belongs to, and of the ingredients it also counts as (`countsAs`)."""
     off_lookup: dict[str, TermId] = field(default_factory=dict)
     """OFF ingredient-taxonomy id → ingredient id."""
     off_allergen_lookup: dict[str, TermId] = field(default_factory=dict)

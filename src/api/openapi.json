@@ -1285,6 +1285,14 @@
       },
       "VocabularyIngredient": {
         "properties": {
+          "countsAs": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Countsas",
+            "type": "array"
+          },
           "id": {
             "title": "Id",
             "type": "string"

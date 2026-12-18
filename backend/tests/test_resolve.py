@@ -149,3 +149,15 @@ def test_a_stated_source_or_a_class_and_code_resolves() -> None:
     # Not a class name: a lost comma, left unrecognised.
     assert term("Sugar 500") is None
     assert term("from kokum") is None
+
+
+def test_specific_terms_win_over_broad_parents() -> None:
+    taxonomy = {"en:black-cardamom": ["en:cardamom"], "en:capsicum-extract": ["en:e160c"]}
+    got = resolve_entries(
+        [OffEntry("Black Cardamom", "en:black-cardamom"), OffEntry("Capsicum Extract", "en:capsicum-extract")],
+        REAL_VOCABULARY,
+        taxonomy,
+    )
+    assert [e.id for e in got] == ["black-cardamom", "capsicum-extract"]
+    words = [OffEntry(t) for t in ("Rice Bran", "Seasoning Oil", "Dextrin", "Topping")]
+    assert [e.id for e in resolve_entries(words, REAL_VOCABULARY, {})] == ["rice-bran", "vegetable-oil", "e1400", None]
